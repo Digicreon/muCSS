@@ -13,12 +13,6 @@ button {
 	overflow: visible;
 	font-family: inherit;
 	text-transform: none;
-}
-
-button,
-[type=submit],
-[type=reset],
-[type=button] {
 	-webkit-appearance: button;
 }
 
@@ -26,7 +20,6 @@ button,
 [type=submit],
 [type=reset],
 [type=button],
-[type=file]::file-selector-button,
 [role=button] {
 	--mu-background-color: var(--mu-primary-background);
 	--mu-border-color: var(--mu-primary-border);
@@ -50,33 +43,41 @@ button,
 	user-select: none;
 	transition: background-color var(--mu-transition), border-color var(--mu-transition), color var(--mu-transition), box-shadow var(--mu-transition);
 }
-button:is([aria-current]:not([aria-current=false])), button:is(:hover, :active, :focus),
-[type=submit]:is([aria-current]:not([aria-current=false])),
-[type=submit]:is(:hover, :active, :focus),
-[type=reset]:is([aria-current]:not([aria-current=false])),
-[type=reset]:is(:hover, :active, :focus),
-[type=button]:is([aria-current]:not([aria-current=false])),
-[type=button]:is(:hover, :active, :focus),
-[type=file]::file-selector-button:is([aria-current]:not([aria-current=false])),
-[type=file]::file-selector-button:is(:hover, :active, :focus),
-[role=button]:is([aria-current]:not([aria-current=false])),
-[role=button]:is(:hover, :active, :focus) {
+button[aria-current]:not([aria-current=false]),
+button:hover,
+button:active,
+button:focus,
+[type=submit][aria-current]:not([aria-current=false]),
+[type=submit]:hover,
+[type=submit]:active,
+[type=submit]:focus,
+[type=reset][aria-current]:not([aria-current=false]),
+[type=reset]:hover,
+[type=reset]:active,
+[type=reset]:focus,
+[type=button][aria-current]:not([aria-current=false]),
+[type=button]:hover,
+[type=button]:active,
+[type=button]:focus,
+[role=button][aria-current]:not([aria-current=false]),
+[role=button]:hover,
+[role=button]:active,
+[role=button]:focus {
 	--mu-background-color: var(--mu-primary-hover-background);
 	--mu-border-color: var(--mu-primary-hover-border);
 	--mu-box-shadow: var(--mu-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0));
 	--mu-color: var(--mu-primary-inverse);
 }
-button:focus, button:is([aria-current]:not([aria-current=false])):focus,
+button:focus,
+button[aria-current]:not([aria-current=false]):focus,
 [type=submit]:focus,
-[type=submit]:is([aria-current]:not([aria-current=false])):focus,
+[type=submit][aria-current]:not([aria-current=false]):focus,
 [type=reset]:focus,
-[type=reset]:is([aria-current]:not([aria-current=false])):focus,
+[type=reset][aria-current]:not([aria-current=false]):focus,
 [type=button]:focus,
-[type=button]:is([aria-current]:not([aria-current=false])):focus,
-[type=file]::file-selector-button:focus,
-[type=file]::file-selector-button:is([aria-current]:not([aria-current=false])):focus,
+[type=button][aria-current]:not([aria-current=false]):focus,
 [role=button]:focus,
-[role=button]:is([aria-current]:not([aria-current=false])):focus {
+[role=button][aria-current]:not([aria-current=false]):focus {
 	--mu-box-shadow: var(--mu-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0)), 0 0 0 var(--mu-outline-width) var(--mu-primary-focus);
 }
 
@@ -86,80 +87,246 @@ button:focus, button:is([aria-current]:not([aria-current=false])):focus,
 	margin-bottom: var(--mu-spacing);
 }
 
-:is(button, [type=submit], [type=button], [role=button]).secondary,
-[type=reset],
-[type=file]::file-selector-button {
+button.secondary,
+[type=submit].secondary,
+[type=button].secondary,
+[role=button].secondary,
+[type=reset] {
 	--mu-background-color: var(--mu-secondary-background);
 	--mu-border-color: var(--mu-secondary-border);
 	--mu-color: var(--mu-secondary-inverse);
 	cursor: pointer;
 }
-:is(button, [type=submit], [type=button], [role=button]).secondary:is([aria-current]:not([aria-current=false]), :hover, :active, :focus),
-[type=reset]:is([aria-current]:not([aria-current=false]), :hover, :active, :focus),
-[type=file]::file-selector-button:is([aria-current]:not([aria-current=false]), :hover, :active, :focus) {
+button.secondary[aria-current]:not([aria-current=false]),
+button.secondary:hover,
+button.secondary:active,
+button.secondary:focus,
+[type=submit].secondary[aria-current]:not([aria-current=false]),
+[type=submit].secondary:hover,
+[type=submit].secondary:active,
+[type=submit].secondary:focus,
+[type=button].secondary[aria-current]:not([aria-current=false]),
+[type=button].secondary:hover,
+[type=button].secondary:active,
+[type=button].secondary:focus,
+[role=button].secondary[aria-current]:not([aria-current=false]),
+[role=button].secondary:hover,
+[role=button].secondary:active,
+[role=button].secondary:focus,
+[type=reset][aria-current]:not([aria-current=false]),
+[type=reset]:hover,
+[type=reset]:active,
+[type=reset]:focus {
 	--mu-background-color: var(--mu-secondary-hover-background);
 	--mu-border-color: var(--mu-secondary-hover-border);
 	--mu-color: var(--mu-secondary-inverse);
 }
-:is(button, [type=submit], [type=button], [role=button]).secondary:focus, :is(button, [type=submit], [type=button], [role=button]).secondary:is([aria-current]:not([aria-current=false])):focus,
+button.secondary:focus,
+button.secondary[aria-current]:not([aria-current=false]):focus,
+[type=submit].secondary:focus,
+[type=submit].secondary[aria-current]:not([aria-current=false]):focus,
+[type=button].secondary:focus,
+[type=button].secondary[aria-current]:not([aria-current=false]):focus,
+[role=button].secondary:focus,
+[role=button].secondary[aria-current]:not([aria-current=false]):focus,
 [type=reset]:focus,
-[type=reset]:is([aria-current]:not([aria-current=false])):focus,
-[type=file]::file-selector-button:focus,
-[type=file]::file-selector-button:is([aria-current]:not([aria-current=false])):focus {
+[type=reset][aria-current]:not([aria-current=false]):focus {
 	--mu-box-shadow: var(--mu-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0)), 0 0 0 var(--mu-outline-width) var(--mu-secondary-focus);
 }
 
-:is(button, [type=submit], [type=button], [role=button]).contrast {
+button.contrast,
+[type=submit].contrast,
+[type=button].contrast,
+[role=button].contrast {
 	--mu-background-color: var(--mu-contrast-background);
 	--mu-border-color: var(--mu-contrast-border);
 	--mu-color: var(--mu-contrast-inverse);
 }
-:is(button, [type=submit], [type=button], [role=button]).contrast:is([aria-current]:not([aria-current=false]), :hover, :active, :focus) {
+button.contrast[aria-current]:not([aria-current=false]),
+button.contrast:hover,
+button.contrast:active,
+button.contrast:focus,
+[type=submit].contrast[aria-current]:not([aria-current=false]),
+[type=submit].contrast:hover,
+[type=submit].contrast:active,
+[type=submit].contrast:focus,
+[type=button].contrast[aria-current]:not([aria-current=false]),
+[type=button].contrast:hover,
+[type=button].contrast:active,
+[type=button].contrast:focus,
+[role=button].contrast[aria-current]:not([aria-current=false]),
+[role=button].contrast:hover,
+[role=button].contrast:active,
+[role=button].contrast:focus {
 	--mu-background-color: var(--mu-contrast-hover-background);
 	--mu-border-color: var(--mu-contrast-hover-border);
 	--mu-color: var(--mu-contrast-inverse);
 }
-:is(button, [type=submit], [type=button], [role=button]).contrast:focus, :is(button, [type=submit], [type=button], [role=button]).contrast:is([aria-current]:not([aria-current=false])):focus {
+button.contrast:focus,
+button.contrast[aria-current]:not([aria-current=false]):focus,
+[type=submit].contrast:focus,
+[type=submit].contrast[aria-current]:not([aria-current=false]):focus,
+[type=button].contrast:focus,
+[type=button].contrast[aria-current]:not([aria-current=false]):focus,
+[role=button].contrast:focus,
+[role=button].contrast[aria-current]:not([aria-current=false]):focus {
 	--mu-box-shadow: var(--mu-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0)), 0 0 0 var(--mu-outline-width) var(--mu-contrast-focus);
 }
 
-:is(button, [type=submit], [type=button], [role=button]).outline,
+button.outline,
+[type=submit].outline,
+[type=button].outline,
+[role=button].outline,
 [type=reset].outline {
 	--mu-background-color: transparent;
 	--mu-color: var(--mu-primary);
 	--mu-border-color: var(--mu-primary);
 }
-:is(button, [type=submit], [type=button], [role=button]).outline:is([aria-current]:not([aria-current=false]), :hover, :active, :focus),
-[type=reset].outline:is([aria-current]:not([aria-current=false]), :hover, :active, :focus) {
+button.outline[aria-current]:not([aria-current=false]),
+button.outline:hover,
+button.outline:active,
+button.outline:focus,
+[type=submit].outline[aria-current]:not([aria-current=false]),
+[type=submit].outline:hover,
+[type=submit].outline:active,
+[type=submit].outline:focus,
+[type=button].outline[aria-current]:not([aria-current=false]),
+[type=button].outline:hover,
+[type=button].outline:active,
+[type=button].outline:focus,
+[role=button].outline[aria-current]:not([aria-current=false]),
+[role=button].outline:hover,
+[role=button].outline:active,
+[role=button].outline:focus,
+[type=reset].outline[aria-current]:not([aria-current=false]),
+[type=reset].outline:hover,
+[type=reset].outline:active,
+[type=reset].outline:focus {
 	--mu-background-color: transparent;
 	--mu-color: var(--mu-primary-hover);
 	--mu-border-color: var(--mu-primary-hover);
 }
 
-:is(button, [type=submit], [type=button], [role=button]).outline.secondary,
+button.outline.secondary,
+[type=submit].outline.secondary,
+[type=button].outline.secondary,
+[role=button].outline.secondary,
 [type=reset].outline {
 	--mu-color: var(--mu-secondary);
 	--mu-border-color: var(--mu-secondary);
 }
-:is(button, [type=submit], [type=button], [role=button]).outline.secondary:is([aria-current]:not([aria-current=false]), :hover, :active, :focus),
-[type=reset].outline:is([aria-current]:not([aria-current=false]), :hover, :active, :focus) {
+button.outline.secondary[aria-current]:not([aria-current=false]),
+button.outline.secondary:hover,
+button.outline.secondary:active,
+button.outline.secondary:focus,
+[type=submit].outline.secondary[aria-current]:not([aria-current=false]),
+[type=submit].outline.secondary:hover,
+[type=submit].outline.secondary:active,
+[type=submit].outline.secondary:focus,
+[type=button].outline.secondary[aria-current]:not([aria-current=false]),
+[type=button].outline.secondary:hover,
+[type=button].outline.secondary:active,
+[type=button].outline.secondary:focus,
+[role=button].outline.secondary[aria-current]:not([aria-current=false]),
+[role=button].outline.secondary:hover,
+[role=button].outline.secondary:active,
+[role=button].outline.secondary:focus,
+[type=reset].outline[aria-current]:not([aria-current=false]),
+[type=reset].outline:hover,
+[type=reset].outline:active,
+[type=reset].outline:focus {
 	--mu-color: var(--mu-secondary-hover);
 	--mu-border-color: var(--mu-secondary-hover);
 }
 
-:is(button, [type=submit], [type=button], [role=button]).outline.contrast {
+button.outline.contrast,
+[type=submit].outline.contrast,
+[type=button].outline.contrast,
+[role=button].outline.contrast {
 	--mu-color: var(--mu-contrast);
 	--mu-border-color: var(--mu-contrast);
 }
-:is(button, [type=submit], [type=button], [role=button]).outline.contrast:is([aria-current]:not([aria-current=false]), :hover, :active, :focus) {
+button.outline.contrast[aria-current]:not([aria-current=false]),
+button.outline.contrast:hover,
+button.outline.contrast:active,
+button.outline.contrast:focus,
+[type=submit].outline.contrast[aria-current]:not([aria-current=false]),
+[type=submit].outline.contrast:hover,
+[type=submit].outline.contrast:active,
+[type=submit].outline.contrast:focus,
+[type=button].outline.contrast[aria-current]:not([aria-current=false]),
+[type=button].outline.contrast:hover,
+[type=button].outline.contrast:active,
+[type=button].outline.contrast:focus,
+[role=button].outline.contrast[aria-current]:not([aria-current=false]),
+[role=button].outline.contrast:hover,
+[role=button].outline.contrast:active,
+[role=button].outline.contrast:focus {
 	--mu-color: var(--mu-contrast-hover);
 	--mu-border-color: var(--mu-contrast-hover);
 }
 
-:where(button, [type=submit], [type=reset], [type=button], [role=button])[disabled],
-:where(fieldset[disabled]) :is(button, [type=submit], [type=button], [type=reset], [role=button]) {
+button[disabled],
+[type=submit][disabled],
+[type=reset][disabled],
+[type=button][disabled],
+[role=button][disabled],
+fieldset[disabled] button,
+fieldset[disabled] [type=submit],
+fieldset[disabled] [type=button],
+fieldset[disabled] [type=reset],
+fieldset[disabled] [role=button] {
 	opacity: 0.5;
 	pointer-events: none;
+}
+
+/* @mu-comfort: button of the file fields, in its own rules (an unknown pseudo-element invalidates the whole list) */
+[type=file]::file-selector-button {
+	--mu-background-color: var(--mu-secondary-background);
+	--mu-border-color: var(--mu-secondary-border);
+	--mu-color: var(--mu-secondary-inverse);
+	--mu-box-shadow: var(--mu-button-box-shadow, 0 0 0 rgba(0, 0, 0, 0));
+	padding: var(--mu-form-element-spacing-vertical) var(--mu-form-element-spacing-horizontal);
+	border: var(--mu-border-width) solid var(--mu-border-color);
+	border-radius: var(--mu-border-radius);
+	outline: none;
+	background-color: var(--mu-background-color);
+	box-shadow: var(--mu-box-shadow);
+	color: var(--mu-color);
+	font-weight: var(--mu-font-weight);
+	font-size: 1rem;
+	line-height: var(--mu-line-height);
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	user-select: none;
+	transition: background-color var(--mu-transition), border-color var(--mu-transition), color var(--mu-transition), box-shadow var(--mu-transition);
+}
+/* @mu-comfort */
+[type=file]::file-selector-button:hover,
+[type=file]::file-selector-button:active,
+[type=file]::file-selector-button:focus {
+	--mu-background-color: var(--mu-secondary-hover-background);
+	--mu-border-color: var(--mu-secondary-hover-border);
+}
+/* @mu-comfort */
+[type=file]::file-selector-button:focus {
+	--mu-box-shadow: var(--mu-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0)), 0 0 0 var(--mu-outline-width) var(--mu-secondary-focus);
+}
+@supports not (accent-color: red) {
+	[type=file]::-webkit-file-upload-button {
+		margin-right: calc(var(--mu-spacing) / 2);
+		padding: calc(var(--mu-form-element-spacing-vertical) * 0.5) var(--mu-form-element-spacing-horizontal);
+		border: var(--mu-border-width) solid var(--mu-secondary-border);
+		border-radius: var(--mu-border-radius);
+		background-color: var(--mu-secondary-background);
+		color: var(--mu-secondary-inverse);
+		font-size: 1rem;
+		line-height: var(--mu-line-height);
+		cursor: pointer;
+	}
 }
 
 /**
@@ -169,7 +336,6 @@ button:focus, button:is([aria-current]:not([aria-current=false])):focus,
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 0.5em;
 	padding: 0.5rem 1rem;
 	font-size: 1rem;
 	font-weight: 600;
@@ -181,6 +347,18 @@ button:focus, button:is([aria-current]:not([aria-current=false])):focus,
 	border-radius: 0.375rem;
 	cursor: pointer;
 	transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out;
+}
+/* Space between an icon and the text: gap, or margins on older browsers */
+@supports (accent-color: red) {
+	.btn {
+		gap: 0.5em;
+	}
+}
+@supports not (accent-color: red) {
+	.btn > * {
+		margin-right: 0.25em;
+		margin-left: 0.25em;
+	}
 }
 .btn:focus-visible {
 	outline: 2px solid var(--mu-primary-focus);

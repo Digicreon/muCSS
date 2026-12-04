@@ -26,7 +26,7 @@ details.dropdown > a::after {
 	display: block;
 	width: 1rem;
 	height: calc(1rem * var(--mu-line-height, 1.5));
-	margin-inline-start: 0.25rem;
+	margin-left: 0.25rem;
 	float: right;
 	transform: rotate(0deg) translateX(0.2rem);
 	background-image: var(--mu-icon-chevron);
@@ -34,6 +34,12 @@ details.dropdown > a::after {
 	background-size: 1rem auto;
 	background-repeat: no-repeat;
 	content: "";
+}
+[dir=rtl] details.dropdown > summary::after,
+[dir=rtl] details.dropdown > button::after,
+[dir=rtl] details.dropdown > a::after {
+	margin-right: 0.25rem;
+	margin-left: 0;
 }
 
 nav details.dropdown {
@@ -59,10 +65,8 @@ details.dropdown > summary:not([role]):active, details.dropdown > summary:not([r
 	background-color: var(--mu-form-element-active-background-color);
 }
 details.dropdown > summary:not([role]):focus {
-	box-shadow: 0 0 0 var(--mu-outline-width) var(--mu-form-element-focus-color);
-}
-details.dropdown > summary:not([role]):focus-visible {
 	outline: none;
+	box-shadow: 0 0 0 var(--mu-outline-width) var(--mu-form-element-focus-color);
 }
 details.dropdown > summary:not([role])[aria-invalid=false] {
 	--mu-form-element-border-color: var(--mu-form-element-valid-border-color);
@@ -98,8 +102,6 @@ details.dropdown > summary + ul {
 	left: 0;
 	flex-direction: column;
 	width: 100%;
-	min-width: -moz-fit-content;
-	min-width: fit-content;
 	margin: 0;
 	margin-top: var(--mu-outline-width);
 	padding: 0;
@@ -111,6 +113,11 @@ details.dropdown > summary + ul {
 	white-space: nowrap;
 	opacity: 0;
 	transition: opacity var(--mu-transition), transform 0s ease-in-out 1s;
+}
+/* @mu-comfort: the menu is at least as wide as its items */
+details.dropdown > summary + ul {
+	min-width: -moz-fit-content;
+	min-width: fit-content;
 }
 details.dropdown > summary + ul[dir=rtl] {
 	right: 0;
@@ -138,12 +145,13 @@ details.dropdown > summary + ul li a {
 	text-decoration: none;
 	text-overflow: ellipsis;
 }
-details.dropdown > summary + ul li a:hover, details.dropdown > summary + ul li a:focus, details.dropdown > summary + ul li a:active, details.dropdown > summary + ul li a:focus-visible, details.dropdown > summary + ul li a[aria-current]:not([aria-current=false]) {
+details.dropdown > summary + ul li a:hover, details.dropdown > summary + ul li a:focus, details.dropdown > summary + ul li a:active, details.dropdown > summary + ul li a[aria-current]:not([aria-current=false]) {
 	background-color: var(--mu-dropdown-hover-background-color);
 }
 details.dropdown > summary + ul li label {
 	width: 100%;
 }
+/* @mu-comfort: hover color of the items containing a checkbox */
 details.dropdown > summary + ul li:has(label):hover {
 	background-color: var(--mu-dropdown-hover-background-color);
 }
@@ -164,7 +172,10 @@ details.dropdown[open] > summary::before {
 	position: fixed;
 	width: 100vw;
 	height: 100vh;
-	inset: 0;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
 	background: none;
 	content: "";
 	cursor: default;

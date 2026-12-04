@@ -76,7 +76,8 @@
 	-ms-transition: background-color var(--mu-transition), transform var(--mu-transition);
 	transition: background-color var(--mu-transition), transform var(--mu-transition);
 }
-[type=range]:active, [type=range]:focus-within {
+[type=range]:active,
+[type=range]:focus {
 	--mu-range-border-color: var(--mu-range-active-border-color);
 	--mu-range-thumb-color: var(--mu-range-thumb-active-color);
 }

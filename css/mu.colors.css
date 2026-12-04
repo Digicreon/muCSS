@@ -33,9 +33,17 @@
 
 /* Links, headings and text containers inside filled backgrounds inherit inverse color.
    The typography rules set color directly on p, pre, table, ul, which would otherwise short-circuit inheritance. */
-:is(.bg-primary, .bg-secondary, .bg-tertiary, .bg-contrast,
-.bg-accent, .bg-success, .bg-info, .bg-warning,
-.bg-error, .bg-pop, .bg-spark) :is(a, p, pre, table, ul, h1, h2, h3, h4, h5, h6) {
+.bg-primary a, .bg-primary p, .bg-primary pre, .bg-primary table, .bg-primary ul, .bg-primary h1, .bg-primary h2, .bg-primary h3, .bg-primary h4, .bg-primary h5, .bg-primary h6,
+.bg-secondary a, .bg-secondary p, .bg-secondary pre, .bg-secondary table, .bg-secondary ul, .bg-secondary h1, .bg-secondary h2, .bg-secondary h3, .bg-secondary h4, .bg-secondary h5, .bg-secondary h6,
+.bg-tertiary a, .bg-tertiary p, .bg-tertiary pre, .bg-tertiary table, .bg-tertiary ul, .bg-tertiary h1, .bg-tertiary h2, .bg-tertiary h3, .bg-tertiary h4, .bg-tertiary h5, .bg-tertiary h6,
+.bg-contrast a, .bg-contrast p, .bg-contrast pre, .bg-contrast table, .bg-contrast ul, .bg-contrast h1, .bg-contrast h2, .bg-contrast h3, .bg-contrast h4, .bg-contrast h5, .bg-contrast h6,
+.bg-accent a, .bg-accent p, .bg-accent pre, .bg-accent table, .bg-accent ul, .bg-accent h1, .bg-accent h2, .bg-accent h3, .bg-accent h4, .bg-accent h5, .bg-accent h6,
+.bg-success a, .bg-success p, .bg-success pre, .bg-success table, .bg-success ul, .bg-success h1, .bg-success h2, .bg-success h3, .bg-success h4, .bg-success h5, .bg-success h6,
+.bg-info a, .bg-info p, .bg-info pre, .bg-info table, .bg-info ul, .bg-info h1, .bg-info h2, .bg-info h3, .bg-info h4, .bg-info h5, .bg-info h6,
+.bg-warning a, .bg-warning p, .bg-warning pre, .bg-warning table, .bg-warning ul, .bg-warning h1, .bg-warning h2, .bg-warning h3, .bg-warning h4, .bg-warning h5, .bg-warning h6,
+.bg-error a, .bg-error p, .bg-error pre, .bg-error table, .bg-error ul, .bg-error h1, .bg-error h2, .bg-error h3, .bg-error h4, .bg-error h5, .bg-error h6,
+.bg-pop a, .bg-pop p, .bg-pop pre, .bg-pop table, .bg-pop ul, .bg-pop h1, .bg-pop h2, .bg-pop h3, .bg-pop h4, .bg-pop h5, .bg-pop h6,
+.bg-spark a, .bg-spark p, .bg-spark pre, .bg-spark table, .bg-spark ul, .bg-spark h1, .bg-spark h2, .bg-spark h3, .bg-spark h4, .bg-spark h5, .bg-spark h6 {
 	color: inherit;
 }
 

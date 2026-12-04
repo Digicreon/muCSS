@@ -10,7 +10,7 @@
 - `build/mu.manifest.json`: ordered list of the CSS files concatenated by the build (`@colors` marks where the generated theme colors go); the order decides the cascade (tooltip must precede button and modal; the grid must follow the forms; nav must follow mu.colors and hero, breadcrumb must follow nav; accordion precedes nav, and has more specific rules for what it keeps inside it; card must follow modal and dropdown; mu.utilities comes last); every `css/mu.*.css` file must be listed
 - `build/mu-color-gen.php` — Color generator, reads PicoCSS palette + theme → CSS variables
 - `build/mu.theme.json` — Array of 20 theme definitions (one per PicoCSS color)
-- `build/mu-compat.php`: reports CSS features that break the 2.0 browser baseline (Chrome 49+, Firefox 31+, Safari 10+, Edge 16+); `--strict` fails
+- `build/mu-compat.php`: reports CSS features that break the 2.0 browser baseline (Chrome 49+, Firefox 31+, Safari 10+, Edge 16+); the build runs it with `--strict` on every theme and fails on a baseline finding (`--no-check` skips it)
 - `build/pico.colors.css`: Pico palette, still read by `mu-color-gen.php` until the new palette exists
 - `tests/visual/mu-visual.php`: visual regression tool (captures every example page in light/dark at 390/768/1280/1536 px with headless Chrome, compares two sets); captures in `tests/visual/shots/` (git-ignored)
 - `css/mu.base.css`: root variables, document, landmarks, embedded content
@@ -51,6 +51,9 @@ php tests/visual/mu-visual.php compare <ref> <set>    # Pixel comparison + HTML 
 - PHP tooling only, no Node.js/SASS dependencies
 - Examples load `../dist/mu.css` (or `../dist/mu.{color}.css` for theme pages)
 - Each example page: HTML5, `<main class="container">`, dark mode toggle, back link to index
+- Browser baseline: rules use simple selectors only (no `:is()`, `:where()`, `:has()`, list in `:not()`, `:host`), no logical properties, `inset`, `aspect-ratio`, flex `gap` nor `color-mix()`; keep specificity low: style all the fields on `input`, then undo for the types that differ, instead of chaining `:not()`
+- A recent feature goes in its own rule, preceded by a `/* @mu-comfort: ... */` comment, or in an `@supports` block. Fallbacks for older browsers go in `@supports not (accent-color: red)`: every browser knowing `accent-color` also knows `:focus-visible`, `:where()`, `:is()` and flex `gap`
+- Right to left: physical properties plus a `[dir=rtl]` rule
 - After modifying CSS, always rebuild with `php build/mu-build.php`
 
 ## Design choices
@@ -59,11 +62,12 @@ Choices that differ from Pico CSS, the code µCSS is derived from. The former Pi
 
 - Cards: the last content element of an `article` has no bottom margin; colored cards shade their `header`/`footer` with `color-mix()`
 - `.tabs li { list-style: none }` and `.breadcrumb li` / `.breadcrumb li a` reset the generic list and nav spacing
-- `.table-hover` / `.table-striped` color `th`/`td`, not `tr` (cells have their own `background-color`); `.table-bordered` uses a `color-mix()` blend for lighter borders
+- `.table-hover` / `.table-striped` color `th`/`td`, not `tr` (cells have their own `background-color`)
+- `color-mix()` (tables, cards, hero, nav) is in `@supports` blocks with a flat fallback, until the new color engine computes these colors
 - Tables are full width by default (`:where(table) { width: 100% }`), no `.table-fullwidth` class
 - `nav a { text-decoration: none }`, even on hover; nav/header with `.bg-*` get a gradient via `color-mix(in oklch)` (same as hero)
 - Nested lists have no bottom margin
-- `:where(nav li)::before` uses a plain space without float (the float broke dropdown text in Safari 18.2+)
+- `nav li::before` uses a plain space without float (the float broke dropdown text in Safari 18.2+)
 - `nav details.dropdown { display: inline-block }` (full-width nav dropdowns in Firefox)
 - Helper text (`<small>`) after a `[role=group]` / `[role=search]` is styled like after a field
 - Tooltips: `[data-tooltip]` is `inline-block` (Chromium misplaced inline ones); they use `--mu-inverted-background` / `--mu-inverted-color` (the themed contrast color is not always readable); text wraps (`white-space: pre-line`, explicit line breaks allowed) up to `max-width: 20rem`

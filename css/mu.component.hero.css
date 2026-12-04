@@ -52,8 +52,13 @@
 .hero {
 	text-align: center;
 	padding: 4rem 0 3rem;
-	background: linear-gradient(135deg, color-mix(in oklch, var(--hero-color) 80%, #000) 0%, color-mix(in oklch, var(--hero-color) 50%, #000) 100%);
+	background: var(--hero-color);
 	color: var(--hero-text);
+}
+@supports (color: color-mix(in oklch, red, blue)) {
+	.hero {
+		background: linear-gradient(135deg, color-mix(in oklch, var(--hero-color) 80%, #000) 0%, color-mix(in oklch, var(--hero-color) 50%, #000) 100%);
+	}
 }
 
 /* --- Title --- */
@@ -64,11 +69,18 @@
 	letter-spacing: -0.02em;
 }
 /* Inherit hero text color on text containers; the typography rules set color directly on p, pre, table, ul. */
-.hero :is(p, pre, table, ul) {
+.hero p,
+.hero pre,
+.hero table,
+.hero ul {
 	color: inherit;
 }
 /* Defensive reset: prevent outside heading styles (borders, backgrounds) from leaking into the hero. */
-.hero :is(h2, h3, h4, h5, h6) {
+.hero h2,
+.hero h3,
+.hero h4,
+.hero h5,
+.hero h6 {
 	color: inherit;
 	background: none;
 	border: none;
@@ -93,7 +105,6 @@
 .hero-badges {
 	display: flex;
 	justify-content: center;
-	gap: 1rem;
 	margin-bottom: 2rem;
 	flex-wrap: wrap;
 }
@@ -109,7 +120,6 @@
 .hero-actions {
 	display: flex;
 	justify-content: center;
-	gap: 1rem;
 	flex-wrap: wrap;
 }
 .hero-actions .btn-primary {
@@ -127,6 +137,27 @@
 }
 .hero-actions .btn-secondary:hover {
 	background-color: rgba(255, 255, 255, 0.25);
+}
+
+/* Space between the badges and between the actions: gap, or margins on older browsers */
+@supports (accent-color: red) {
+	.hero-badges,
+	.hero-actions {
+		gap: 1rem;
+	}
+}
+@supports not (accent-color: red) {
+	.hero-badges,
+	.hero-actions {
+		margin: -0.5rem;
+	}
+	.hero-badges {
+		margin-bottom: 1.5rem;
+	}
+	.hero-badges > *,
+	.hero-actions > * {
+		margin: 0.5rem;
+	}
 }
 
 /* --- Modifiers --- */

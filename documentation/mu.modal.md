@@ -152,6 +152,12 @@ Modals rely on the native `<dialog>` API. No JavaScript is bundled with µCSS --
 
 ---
 
+## Older browsers
+
+Modals use the native `<dialog>` element. Browsers older than Chrome 37, Firefox 98, Safari 15.4 and Edge 79 need a JavaScript polyfill.
+
+---
+
 ## Accessibility
 
 - Always include `aria-label="Close"` on the `.modal-close` button.

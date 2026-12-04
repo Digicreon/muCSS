@@ -8,7 +8,6 @@
 	padding: 0;
 	margin: 0 0 1rem 0;
 	border-bottom: 2px solid var(--mu-secondary-background);
-	gap: 0;
 }
 .tabs li {
 	list-style: none;
@@ -34,7 +33,17 @@
 /* Pills variant */
 .tabs-pills {
 	border-bottom: none;
-	gap: 0.25rem;
+}
+/* Space between the pills: gap, or margins on older browsers */
+@supports (accent-color: red) {
+	.tabs-pills {
+		gap: 0.25rem;
+	}
+}
+@supports not (accent-color: red) {
+	.tabs-pills li:not(:last-child) {
+		margin-right: 0.25rem;
+	}
 }
 .tabs-pills li {
 	margin-bottom: 0;

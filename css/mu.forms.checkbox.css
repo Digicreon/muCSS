@@ -17,6 +17,7 @@
 	--mu-border-width: 0.1875rem;
 }
 
+/* @mu-comfort: the labels of checkboxes and radio buttons are as wide as their text */
 label:has([type=checkbox], [type=radio]) {
 	width: -moz-fit-content;
 	width: fit-content;
@@ -31,10 +32,15 @@ label:has([type=checkbox], [type=radio]) {
 	width: 1.25em;
 	height: 1.25em;
 	margin-top: -0.125em;
-	margin-inline-end: 0.5em;
+	margin-right: 0.5em;
 	border-width: var(--mu-border-width);
 	vertical-align: middle;
 	cursor: pointer;
+}
+[dir=rtl] [type=checkbox],
+[dir=rtl] [type=radio] {
+	margin-right: 0;
+	margin-left: 0.5em;
 }
 [type=checkbox]::-ms-check,
 [type=radio]::-ms-check {
@@ -59,7 +65,12 @@ label:has([type=checkbox], [type=radio]) {
 }
 [type=checkbox] ~ label:not(:last-of-type),
 [type=radio] ~ label:not(:last-of-type) {
-	margin-inline-end: 1em;
+	margin-right: 1em;
+}
+[dir=rtl] [type=checkbox] ~ label:not(:last-of-type),
+[dir=rtl] [type=radio] ~ label:not(:last-of-type) {
+	margin-right: 0;
+	margin-left: 1em;
 }
 
 [type=checkbox]:indeterminate {
@@ -95,13 +106,20 @@ label:has([type=checkbox], [type=radio]) {
 }
 [type=checkbox][role=switch]:before {
 	display: block;
-	aspect-ratio: 1;
+	width: calc(1.25em - var(--mu-border-width) * 2);
 	height: 100%;
 	border-radius: 50%;
 	background-color: var(--mu-color);
 	box-shadow: var(--mu-switch-thumb-box-shadow);
 	content: "";
 	transition: margin 0.1s ease-in-out;
+}
+/* Exact circle: the width above ignores the rounding of the borders */
+@supports (aspect-ratio: 1) {
+	[type=checkbox][role=switch]:before {
+		width: auto;
+		aspect-ratio: 1;
+	}
 }
 [type=checkbox][role=switch]:focus {
 	--mu-background-color: var(--mu-switch-background-color);
@@ -113,7 +131,11 @@ label:has([type=checkbox], [type=radio]) {
 	background-image: none;
 }
 [type=checkbox][role=switch]:checked::before {
-	margin-inline-start: calc(2.25em - 1.25em);
+	margin-left: calc(2.25em - 1.25em);
+}
+[dir=rtl] [type=checkbox][role=switch]:checked::before {
+	margin-right: calc(2.25em - 1.25em);
+	margin-left: 0;
 }
 [type=checkbox][role=switch][disabled] {
 	--mu-background-color: var(--mu-border-color);

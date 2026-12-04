@@ -8,10 +8,10 @@
 /**
  * Loading ([aria-busy=true])
  */
-[aria-busy=true]:not(input, select, textarea, html, form) {
+[aria-busy=true]:not(input):not(select):not(textarea):not(html):not(form) {
 	white-space: nowrap;
 }
-[aria-busy=true]:not(input, select, textarea, html, form)::before {
+[aria-busy=true]:not(input):not(select):not(textarea):not(html):not(form)::before {
 	display: inline-block;
 	width: 1em;
 	height: 1em;
@@ -21,10 +21,14 @@
 	content: "";
 	vertical-align: -0.125em;
 }
-[aria-busy=true]:not(input, select, textarea, html, form):not(:empty)::before {
-	margin-inline-end: calc(var(--mu-spacing) * 0.5);
+[aria-busy=true]:not(input):not(select):not(textarea):not(html):not(form):not(:empty)::before {
+	margin-right: calc(var(--mu-spacing) * 0.5);
 }
-[aria-busy=true]:not(input, select, textarea, html, form):empty {
+[dir=rtl] [aria-busy=true]:not(input):not(select):not(textarea):not(html):not(form):not(:empty)::before {
+	margin-right: 0;
+	margin-left: calc(var(--mu-spacing) * 0.5);
+}
+[aria-busy=true]:not(input):not(select):not(textarea):not(html):not(form):empty {
 	text-align: center;
 }
 
@@ -37,7 +41,11 @@ a[aria-busy=true] {
 	pointer-events: none;
 }
 
-[aria-busy=true]:not(input, select, textarea):is(button, [type=submit], [type=button], [type=reset], [role=button]):not(.outline)::before {
+button[aria-busy=true]:not(.outline)::before,
+[type=submit][aria-busy=true]:not(.outline)::before,
+[type=button][aria-busy=true]:not(.outline)::before,
+[type=reset][aria-busy=true]:not(.outline)::before,
+[role=button][aria-busy=true]:not(.outline)::before {
 	filter: brightness(0) invert(1);
 }
 

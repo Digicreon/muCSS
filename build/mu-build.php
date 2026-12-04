@@ -20,11 +20,12 @@
  *   --no-minify         keep the output readable (it is minified by default)
  *   --minify            minify the output (default)
  *   --no-banner         no µCSS banner (the license notice of the Pico CSS code is always kept)
+ *   --no-check          do not run mu-compat.php (by default, the build fails if a rule breaks the browser baseline)
  *   --list              list the themes and the CSS files, without building
  *   --help              show this help
  */
 
-const OPTIONS = ['dir:', 'css-dir:', 'dist-dir:', 'manifest:', 'output:', 'pico-colors:', 'theme:', 'minify', 'no-minify', 'no-banner', 'list', 'help'];
+const OPTIONS = ['dir:', 'css-dir:', 'dist-dir:', 'manifest:', 'output:', 'pico-colors:', 'theme:', 'minify', 'no-minify', 'no-banner', 'no-check', 'list', 'help'];
 
 /**
  * Prints an error and exits.
@@ -81,6 +82,7 @@ $picoColors = $opts['pico-colors'] ?? $dir . '/pico.colors.css';
 $themeFile  = $opts['theme'] ?? $dir . '/mu.theme.json';
 $minify     = !isset($opts['no-minify']);
 $noBanner   = isset($opts['no-banner']);
+$noCheck    = isset($opts['no-check']);
 $listOnly   = isset($opts['list']);
 
 // License notice of the Pico CSS code, kept in every generated file ("/*!" survives minifiers)
@@ -169,6 +171,22 @@ function minify(string $css) : string {
 	return preg_replace_callback('/\x01(\d+)\x02/', fn($m) => $kept[(int)$m[1]], $css);
 }
 
+/**
+ * Checks that a readable CSS text respects the browser baseline, and stops the build otherwise.
+ * @param	string	$css	CSS text.
+ * @param	string	$theme	Name of the theme.
+ */
+function checkCompatibility(string $css, string $theme) : void {
+	$tmp = tempnam(sys_get_temp_dir(), 'mu-compat-');
+	file_put_contents($tmp, $css);
+	exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__DIR__ . '/mu-compat.php') . ' --strict --verbose ' . escapeshellarg($tmp) . ' 2>&1', $log, $status);
+	unlink($tmp);
+	if ($status !== 0) {
+		fwrite(STDERR, implode("\n", preg_grep('/, comfort\]/', $log, PREG_GREP_INVERT)) . "\n");
+		fail("the theme '$theme' breaks the browser baseline (see mu-compat.php; --no-check to build anyway)");
+	}
+}
+
 function formatSize(int $b): string {
 	if ($b < 1024) return $b . ' B';
 	if ($b < 1048576) return round($b / 1024, 1) . ' KB';
@@ -195,6 +213,8 @@ if ($listOnly) {
 }
 
 // --- Build ---
+// The scripts run by the build would be much slower with Xdebug
+putenv('XDEBUG_MODE=off');
 $genScript = __DIR__ . '/mu-color-gen.php';
 if (!is_file($genScript)) {
 	fail("mu-color-gen.php not found");
@@ -263,6 +283,9 @@ foreach ($themes as $i => $theme) {
 	}
 
 	$output = implode('', $parts);
+	if (!$noCheck) {
+		checkCompatibility($output, $primary);
+	}
 
 	if ($minify) {
 		$output = minify($output);

@@ -34,7 +34,7 @@ details summary::after {
 	display: block;
 	width: 1rem;
 	height: 1rem;
-	margin-inline-start: calc(var(--mu-spacing, 1rem) * 0.5);
+	margin-left: calc(var(--mu-spacing, 1rem) * 0.5);
 	float: right;
 	transform: rotate(-90deg);
 	background-image: var(--mu-icon-chevron);
@@ -76,6 +76,8 @@ details[open] > summary::after {
 	text-align: right;
 }
 [dir=rtl] details summary::after {
+	margin-right: calc(var(--mu-spacing, 1rem) * 0.5);
+	margin-left: 0;
 	float: left;
 	background-position: left center;
 }

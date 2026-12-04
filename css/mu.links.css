@@ -15,7 +15,8 @@ a.secondary, a.contrast {
 	--mu-text-decoration: underline;
 }
 
-:where(a:not([role=button])),
+/* The role=button links are restyled by the buttons */
+a,
 [role=link] {
 	--mu-color: var(--mu-primary);
 	--mu-background-color: transparent;
@@ -31,33 +32,52 @@ a.secondary, a.contrast {
 	transition: background-color var(--mu-transition), color var(--mu-transition), text-decoration var(--mu-transition), box-shadow var(--mu-transition);
 	transition: background-color var(--mu-transition), color var(--mu-transition), text-decoration var(--mu-transition), box-shadow var(--mu-transition), -webkit-text-decoration var(--mu-transition);
 }
-:where(a:not([role=button])):is([aria-current]:not([aria-current=false]), :hover, :active, :focus),
-[role=link]:is([aria-current]:not([aria-current=false]), :hover, :active, :focus) {
+a[aria-current]:not([aria-current=false]),
+a:hover,
+a:active,
+a:focus,
+[role=link][aria-current]:not([aria-current=false]),
+[role=link]:hover,
+[role=link]:active,
+[role=link]:focus {
 	--mu-color: var(--mu-primary-hover);
 	--mu-underline: var(--mu-primary-hover-underline);
 	--mu-text-decoration: underline;
 }
+/* @mu-comfort: see the fallback in mu.accessibility.css */
 :where(a:not([role=button])):focus-visible,
 [role=link]:focus-visible {
 	box-shadow: 0 0 0 var(--mu-outline-width) var(--mu-primary-focus);
 }
-:where(a:not([role=button])).secondary,
+a.secondary,
 [role=link].secondary {
 	--mu-color: var(--mu-secondary);
 	--mu-underline: var(--mu-secondary-underline);
 }
-:where(a:not([role=button])).secondary:is([aria-current]:not([aria-current=false]), :hover, :active, :focus),
-[role=link].secondary:is([aria-current]:not([aria-current=false]), :hover, :active, :focus) {
+a.secondary[aria-current]:not([aria-current=false]),
+a.secondary:hover,
+a.secondary:active,
+a.secondary:focus,
+[role=link].secondary[aria-current]:not([aria-current=false]),
+[role=link].secondary:hover,
+[role=link].secondary:active,
+[role=link].secondary:focus {
 	--mu-color: var(--mu-secondary-hover);
 	--mu-underline: var(--mu-secondary-hover-underline);
 }
-:where(a:not([role=button])).contrast,
+a.contrast,
 [role=link].contrast {
 	--mu-color: var(--mu-contrast);
 	--mu-underline: var(--mu-contrast-underline);
 }
-:where(a:not([role=button])).contrast:is([aria-current]:not([aria-current=false]), :hover, :active, :focus),
-[role=link].contrast:is([aria-current]:not([aria-current=false]), :hover, :active, :focus) {
+a.contrast[aria-current]:not([aria-current=false]),
+a.contrast:hover,
+a.contrast:active,
+a.contrast:focus,
+[role=link].contrast[aria-current]:not([aria-current=false]),
+[role=link].contrast:hover,
+[role=link].contrast:active,
+[role=link].contrast:focus {
 	--mu-color: var(--mu-contrast-hover);
 	--mu-underline: var(--mu-contrast-hover-underline);
 }

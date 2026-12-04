@@ -8,8 +8,7 @@
 /**
  * Modal (<dialog>)
  */
-:root,
-:host {
+:root {
 	--mu-scrollbar-width: 0px;
 }
 
@@ -53,7 +52,9 @@ dialog > article {
 dialog > article > header > * {
 	margin-bottom: 0;
 }
-dialog > article > header .close, dialog > article > header :is(a, button)[rel=prev] {
+dialog > article > header .close,
+dialog > article > header a[rel=prev],
+dialog > article > header button[rel=prev] {
 	margin: 0;
 	margin-left: var(--mu-spacing);
 	padding: 0;
@@ -70,7 +71,9 @@ dialog > article > footer button:not(:first-of-type),
 dialog > article > footer [role=button]:not(:first-of-type) {
 	margin-left: calc(var(--mu-spacing) * 0.5);
 }
-dialog > article .close, dialog > article :is(a, button)[rel=prev] {
+dialog > article .close,
+dialog > article a[rel=prev],
+dialog > article button[rel=prev] {
 	display: block;
 	width: 1rem;
 	height: 1rem;
@@ -86,7 +89,18 @@ dialog > article .close, dialog > article :is(a, button)[rel=prev] {
 	opacity: 0.5;
 	transition: opacity var(--mu-transition);
 }
-dialog > article .close:is([aria-current]:not([aria-current=false]), :hover, :active, :focus), dialog > article :is(a, button)[rel=prev]:is([aria-current]:not([aria-current=false]), :hover, :active, :focus) {
+dialog > article .close[aria-current]:not([aria-current=false]),
+dialog > article .close:hover,
+dialog > article .close:active,
+dialog > article .close:focus,
+dialog > article a[rel=prev][aria-current]:not([aria-current=false]),
+dialog > article a[rel=prev]:hover,
+dialog > article a[rel=prev]:active,
+dialog > article a[rel=prev]:focus,
+dialog > article button[rel=prev][aria-current]:not([aria-current=false]),
+dialog > article button[rel=prev]:hover,
+dialog > article button[rel=prev]:active,
+dialog > article button[rel=prev]:focus {
 	opacity: 1;
 }
 dialog:not([open]), dialog[open=false] {
@@ -104,17 +118,21 @@ dialog:not([open]), dialog[open=false] {
 	touch-action: auto;
 }
 
-:where(.modal-is-opening, .modal-is-closing) dialog,
-:where(.modal-is-opening, .modal-is-closing) dialog > article {
+.modal-is-opening dialog,
+.modal-is-opening dialog > article,
+.modal-is-closing dialog,
+.modal-is-closing dialog > article {
 	animation-duration: 0.2s;
 	animation-timing-function: ease-in-out;
 	animation-fill-mode: both;
 }
-:where(.modal-is-opening, .modal-is-closing) dialog {
+.modal-is-opening dialog,
+.modal-is-closing dialog {
 	animation-duration: 0.8s;
 	animation-name: modal-overlay;
 }
-:where(.modal-is-opening, .modal-is-closing) dialog > article {
+.modal-is-opening dialog > article,
+.modal-is-closing dialog > article {
 	animation-delay: 0.2s;
 	animation-name: modal;
 }

@@ -13,10 +13,18 @@
 	display: inline-block;
 	position: relative;
 }
+/* @mu-comfort: a list keeps the specificity low; see the fallback */
 [data-tooltip]:not(a, button, input, [role=button]) {
 	border-bottom: 1px dotted;
 	text-decoration: none;
 	cursor: help;
+}
+@supports not (accent-color: red) {
+	[data-tooltip]:not(a):not(button):not(input):not([role=button]) {
+		border-bottom: 1px dotted;
+		text-decoration: none;
+		cursor: help;
+	}
 }
 [data-tooltip][data-placement=top]::before, [data-tooltip][data-placement=top]::after, [data-tooltip]::before, [data-tooltip]::after {
 	display: block;
@@ -36,11 +44,17 @@
 	font-size: 0.875rem;
 	text-decoration: none;
 	text-overflow: ellipsis;
-	white-space: pre-line;
-	width: max-content;
-	max-width: 20rem;
+	white-space: nowrap;
 	opacity: 0;
 	pointer-events: none;
+}
+/* Long texts wrap; older browsers keep them on one line */
+@supports (width: max-content) {
+	[data-tooltip][data-placement=top]::before, [data-tooltip][data-placement=top]::after, [data-tooltip]::before, [data-tooltip]::after {
+		white-space: pre-line;
+		width: max-content;
+		max-width: 20rem;
+	}
 }
 [data-tooltip][data-placement=top]::after, [data-tooltip]::after {
 	padding: 0;

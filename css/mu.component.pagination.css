@@ -6,10 +6,24 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 0.25rem;
 	padding: 0;
 	margin: 0 0 1rem 0;
 	list-style: none;
+}
+/* Space between the items: gap, or margins on older browsers */
+@supports (accent-color: red) {
+	.pagination {
+		gap: 0.25rem;
+	}
+}
+@supports not (accent-color: red) {
+	.pagination {
+		margin-top: -0.125rem;
+		margin-bottom: 0.875rem;
+	}
+	.pagination li {
+		margin: 0.125rem;
+	}
 }
 .pagination li a,
 .pagination li span {

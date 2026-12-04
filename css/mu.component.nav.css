@@ -9,7 +9,7 @@
  * Nav
  */
 /* Space before each item: keeps the list semantics for VoiceOver */
-:where(nav li)::before {
+nav li::before {
 	content: " ";
 }
 
@@ -42,19 +42,32 @@ nav li {
 	margin: 0;
 	padding: var(--mu-nav-element-spacing-vertical) var(--mu-nav-element-spacing-horizontal);
 }
+/* @mu-comfort: :where() keeps the specificity low, for the components placed in a nav; see the fallback */
 nav li :where(a, [role=link]) {
 	display: inline-block;
 	margin: calc(var(--mu-nav-link-spacing-vertical) * -1) calc(var(--mu-nav-link-spacing-horizontal) * -1);
 	padding: var(--mu-nav-link-spacing-vertical) var(--mu-nav-link-spacing-horizontal);
 	border-radius: var(--mu-border-radius);
 }
-nav li :where(a, [role=link]):not(:hover) {
+@supports not (accent-color: red) {
+	nav li a,
+	nav li [role=link] {
+		display: inline-block;
+		margin: calc(var(--mu-nav-link-spacing-vertical) * -1) calc(var(--mu-nav-link-spacing-horizontal) * -1);
+		padding: var(--mu-nav-link-spacing-vertical) var(--mu-nav-link-spacing-horizontal);
+		border-radius: var(--mu-border-radius);
+	}
+}
+nav li a:not(:hover),
+nav li [role=link]:not(:hover) {
 	text-decoration: none;
 }
 nav li button,
 nav li [role=button],
 nav li [type=button],
-nav li input:not([type=checkbox], [type=radio], [type=range], [type=file]),
+nav li input,
+nav li input[type=submit],
+nav li input[type=reset],
 nav li select {
 	height: auto;
 	margin-right: inherit;
@@ -62,16 +75,37 @@ nav li select {
 	margin-left: inherit;
 	padding: calc(var(--mu-nav-link-spacing-vertical) - var(--mu-border-width) * 2) var(--mu-nav-link-spacing-horizontal);
 }
+/* These fields keep their own layout */
+nav li [type=checkbox],
+nav li [type=radio] {
+	margin-left: 0;
+}
+nav li [type=range] {
+	margin: 0 0 var(--mu-spacing);
+}
+nav li [type=file] {
+	margin-right: 0;
+	margin-bottom: var(--mu-spacing);
+	height: calc(1rem * var(--mu-line-height) + var(--mu-form-element-spacing-vertical) * 2 + var(--mu-border-width) * 2);
+}
 nav[aria-label=breadcrumb] {
 	align-items: center;
 	justify-content: start;
 }
 nav[aria-label=breadcrumb] ul li:not(:first-child) {
-	margin-inline-start: var(--mu-nav-link-spacing-horizontal);
+	margin-left: var(--mu-nav-link-spacing-horizontal);
+}
+[dir=rtl] nav[aria-label=breadcrumb] ul li:not(:first-child) {
+	margin-right: var(--mu-nav-link-spacing-horizontal);
+	margin-left: 0;
 }
 nav[aria-label=breadcrumb] ul li a {
 	margin: calc(var(--mu-nav-link-spacing-vertical) * -1) 0;
-	margin-inline-start: calc(var(--mu-nav-link-spacing-horizontal) * -1);
+	margin-left: calc(var(--mu-nav-link-spacing-horizontal) * -1);
+}
+[dir=rtl] nav[aria-label=breadcrumb] ul li a {
+	margin-right: calc(var(--mu-nav-link-spacing-horizontal) * -1);
+	margin-left: 0;
 }
 nav[aria-label=breadcrumb] ul li:not(:last-child)::after {
 	display: inline-block;
@@ -135,22 +169,24 @@ nav a {
 }
 
 /* Gradient background on colored navbars (same as hero), works on nav or its parent (e.g. header) */
-:is(nav, :has(> nav)):is(.bg-primary, .bg-secondary, .bg-tertiary, .bg-contrast,
-.bg-accent, .bg-success, .bg-info, .bg-warning,
-.bg-error, .bg-pop, .bg-spark) {
-	background: linear-gradient(135deg, color-mix(in oklch, var(--nav-bg) 80%, #000) 0%, color-mix(in oklch, var(--nav-bg) 50%, #000) 100%);
+@supports (color: color-mix(in oklch, red, blue)) {
+	:is(nav, :has(> nav)):is(.bg-primary, .bg-secondary, .bg-tertiary, .bg-contrast,
+	.bg-accent, .bg-success, .bg-info, .bg-warning,
+	.bg-error, .bg-pop, .bg-spark) {
+		background: linear-gradient(135deg, color-mix(in oklch, var(--nav-bg) 80%, #000) 0%, color-mix(in oklch, var(--nav-bg) 50%, #000) 100%);
+	}
+	:is(nav, :has(> nav)).bg-primary   { --nav-bg: var(--mu-primary); }
+	:is(nav, :has(> nav)).bg-secondary { --nav-bg: var(--mu-secondary); }
+	:is(nav, :has(> nav)).bg-tertiary  { --nav-bg: var(--mu-tertiary); }
+	:is(nav, :has(> nav)).bg-contrast  { --nav-bg: var(--mu-contrast); }
+	:is(nav, :has(> nav)).bg-accent    { --nav-bg: var(--mu-accent); }
+	:is(nav, :has(> nav)).bg-success   { --nav-bg: var(--mu-success); }
+	:is(nav, :has(> nav)).bg-info      { --nav-bg: var(--mu-info); }
+	:is(nav, :has(> nav)).bg-warning   { --nav-bg: var(--mu-warning); }
+	:is(nav, :has(> nav)).bg-error     { --nav-bg: var(--mu-error); }
+	:is(nav, :has(> nav)).bg-pop       { --nav-bg: var(--mu-pop); }
+	:is(nav, :has(> nav)).bg-spark     { --nav-bg: var(--mu-spark); }
 }
-:is(nav, :has(> nav)).bg-primary   { --nav-bg: var(--mu-primary); }
-:is(nav, :has(> nav)).bg-secondary { --nav-bg: var(--mu-secondary); }
-:is(nav, :has(> nav)).bg-tertiary  { --nav-bg: var(--mu-tertiary); }
-:is(nav, :has(> nav)).bg-contrast  { --nav-bg: var(--mu-contrast); }
-:is(nav, :has(> nav)).bg-accent    { --nav-bg: var(--mu-accent); }
-:is(nav, :has(> nav)).bg-success   { --nav-bg: var(--mu-success); }
-:is(nav, :has(> nav)).bg-info      { --nav-bg: var(--mu-info); }
-:is(nav, :has(> nav)).bg-warning   { --nav-bg: var(--mu-warning); }
-:is(nav, :has(> nav)).bg-error     { --nav-bg: var(--mu-error); }
-:is(nav, :has(> nav)).bg-pop       { --nav-bg: var(--mu-pop); }
-:is(nav, :has(> nav)).bg-spark     { --nav-bg: var(--mu-spark); }
 
 /*
  * Remove the body > header padding when <header> is used solely as a
@@ -158,19 +194,40 @@ nav a {
  * body > header has padding-block to body > header for structural headers with text content;
  * when the only child is a <nav>, that padding creates unwanted extra height.
  */
+/* @mu-comfort */
 body > header:has(> nav:only-child) {
-	padding-block: 0;
+	padding-top: 0;
+	padding-bottom: 0;
 }
 
 /* Remove heading margin inside nav (headings have margin-bottom by default) */
-nav :is(h1, h2, h3, h4, h5, h6) {
+nav h1,
+nav h2,
+nav h3,
+nav h4,
+nav h5,
+nav h6 {
 	margin-bottom: 0;
 }
 
 /* Dropdown summary inside a colored navbar: blend with the background instead of looking like a form input */
-:is(nav, :has(> nav)):is(.bg-primary, .bg-secondary, .bg-tertiary, .bg-contrast,
-.bg-accent, .bg-success, .bg-info, .bg-warning,
-.bg-error, .bg-pop, .bg-spark) details.dropdown > summary:not([role]) {
+nav.bg-primary details.dropdown > summary:not([role]),
+nav.bg-secondary details.dropdown > summary:not([role]),
+nav.bg-tertiary details.dropdown > summary:not([role]),
+nav.bg-contrast details.dropdown > summary:not([role]),
+nav.bg-accent details.dropdown > summary:not([role]),
+nav.bg-success details.dropdown > summary:not([role]),
+nav.bg-info details.dropdown > summary:not([role]),
+nav.bg-warning details.dropdown > summary:not([role]),
+nav.bg-error details.dropdown > summary:not([role]),
+nav.bg-pop details.dropdown > summary:not([role]),
+nav.bg-spark details.dropdown > summary:not([role]) {
+	background-color: transparent;
+	border-color: transparent;
+	color: inherit;
+}
+/* @mu-comfort: same, when the color is on the parent of the nav */
+:has(> nav):is(.bg-primary, .bg-secondary, .bg-tertiary, .bg-contrast, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-error, .bg-pop, .bg-spark) details.dropdown > summary:not([role]) {
 	background-color: transparent;
 	border-color: transparent;
 	color: inherit;
@@ -182,15 +239,17 @@ nav .active {
 }
 
 /* Sticky/fixed nav: elevate above content */
-nav:is(.sticky-top, .fixed-top, .fixed-bottom) {
+nav.sticky-top,
+nav.fixed-top,
+nav.fixed-bottom {
 	z-index: 100;
 	box-shadow: var(--mu-box-shadow);
 }
 
 /* Mobile */
 @media (max-width: 639px) {
-	/* :where(): .sticky-top and .fixed-* keep their own position */
-	nav:where(:has(> .navbar-burger)) {
+	/* Containing block of the menu; .sticky-top and .fixed-* keep their own position */
+	nav {
 		position: relative;
 	}
 	nav > .navbar-burger {
@@ -205,7 +264,6 @@ nav:is(.sticky-top, .fixed-top, .fixed-bottom) {
 		right: 0;
 		flex-direction: column;
 		align-items: stretch;
-		min-width: fit-content;
 		margin: 0;
 		padding: 0;
 		border: var(--mu-border-width) solid var(--mu-dropdown-border-color);
@@ -215,6 +273,11 @@ nav:is(.sticky-top, .fixed-top, .fixed-bottom) {
 		color: var(--mu-dropdown-color);
 		white-space: nowrap;
 		list-style: none;
+	}
+	/* @mu-comfort: the menu is at least as wide as its items */
+	nav > .navbar-menu {
+		min-width: -moz-fit-content;
+		min-width: fit-content;
 	}
 	/* Show menu when checkbox is checked */
 	nav > .navbar-toggle:checked ~ .navbar-menu {

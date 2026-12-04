@@ -43,6 +43,21 @@ textarea,
 }
 
 /**
+ * Focus ring on the browsers that do not know :focus-visible (it also appears after a click)
+ */
+@supports not (accent-color: red) {
+	a:not([role=button]):focus,
+	[role=link]:focus,
+	details summary:not([role]):focus,
+	.btn:focus,
+	.alert-close:focus,
+	.modal-close:focus {
+		outline: 2px solid var(--mu-primary-focus);
+		outline-offset: 2px;
+	}
+}
+
+/**
  * Reduce Motion Features
  */
 @media (prefers-reduced-motion: reduce) {

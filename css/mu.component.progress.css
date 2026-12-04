@@ -29,8 +29,8 @@ progress::-webkit-progress-bar {
 }
 progress[value]::-webkit-progress-value {
 	background-color: var(--mu-progress-color);
-	-webkit-transition: inline-size var(--mu-transition);
-	transition: inline-size var(--mu-transition);
+	-webkit-transition: width var(--mu-transition);
+	transition: width var(--mu-transition);
 }
 progress::-moz-progress-bar {
 	background-color: var(--mu-progress-color);
@@ -49,6 +49,23 @@ progress::-moz-progress-bar {
 }
 
 @media (prefers-reduced-motion: no-preference) {
+	[dir=rtl] progress:indeterminate {
+		animation-direction: reverse;
+	}
+}
+
+/* Browsers older than prefers-reduced-motion ignore the rules above, and would show a full bar */
+@supports not (accent-color: red) {
+	progress:indeterminate {
+		background: var(--mu-progress-background-color) linear-gradient(to right, var(--mu-progress-color) 30%, var(--mu-progress-background-color) 30%) top left/150% 150% no-repeat;
+		animation: progress-indeterminate 1s linear infinite;
+	}
+	progress:indeterminate[value]::-webkit-progress-value {
+		background-color: transparent;
+	}
+	progress:indeterminate::-moz-progress-bar {
+		background-color: transparent;
+	}
 	[dir=rtl] progress:indeterminate {
 		animation-direction: reverse;
 	}

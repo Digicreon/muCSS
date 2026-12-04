@@ -10,6 +10,7 @@
  * Comfort rules are allowed to use recent features, because the page stays usable without them.
  * A rule (or an at-rule block) is a comfort rule when it is inside an @supports block (except
  * "@supports not", which old browsers apply), or when the comment right before it contains "@mu-comfort".
+ * A rule whose selectors all contain :focus-visible is a comfort rule too.
  * Comfort findings are reported but never fail the check, with one exception: a comfort rule mixing, in
  * the same selector list, selectors that need a recent feature and selectors that do not. Old browsers
  * would drop the plain ones too, so this is a baseline finding.
@@ -53,7 +54,7 @@ if (isset($opts['help'])) {
 if (!$files) {
 	$tmp = tempnam(sys_get_temp_dir(), 'mu-compat-');
 	register_shutdown_function(fn() => @unlink($tmp));
-	exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__DIR__ . '/mu-build.php') . ' --no-minify --output=' . escapeshellarg($tmp) . ' 2>&1', $log, $status);
+	exec(escapeshellarg(PHP_BINARY) . ' ' . escapeshellarg(__DIR__ . '/mu-build.php') . ' --no-minify --no-check --output=' . escapeshellarg($tmp) . ' 2>&1', $log, $status);
 	if ($status !== 0) {
 		fwrite(STDERR, "Error: the build failed:\n" . implode("\n", $log) . "\n");
 		exit(2);
@@ -384,6 +385,8 @@ function lacksPrefix(array $decls) : bool {
 function checkRule(string $selector, array $decls, int $offset, bool $comfort, array &$findings, array &$flex) : void {
 	$found     = [];
 	$selectors = splitSelectors($selector);
+	// rules about :focus-visible only are comfort rules: mu.accessibility.css has the fallback
+	$comfort = $comfort || !array_filter($selectors, fn($s) => !str_contains(emptyStrings($s), ':focus-visible'));
 	$plain     = 0;
 	foreach ($selectors as $one) {
 		$needed = selectorFeatures($one);
@@ -396,11 +399,11 @@ function checkRule(string $selector, array $decls, int $offset, bool $comfort, a
 	if (count($groups) > 1) {
 		$found[PSEUDO_ELEMENT] = true;
 	}
-	foreach (FEATURES as [$label, $where, $regex]) {
-		foreach ($decls as [$prop, $value]) {
-			if (($where === 'property' && preg_match($regex, $prop)) ||
-			    ($where === 'value' && preg_match($regex, emptyStrings($value))) ||
-			    ($where === 'declaration' && preg_match($regex, $prop . ':' . emptyStrings($value)))) {
+	foreach ($decls as [$prop, $value]) {
+		$texts = ['property' => $prop, 'value' => emptyStrings($value)];
+		$texts['declaration'] = $prop . ':' . $texts['value'];
+		foreach (FEATURES as [$label, $where, $regex]) {
+			if (isset($texts[$where]) && preg_match($regex, $texts[$where])) {
 				$found[$label] = true;
 			}
 		}

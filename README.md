@@ -161,6 +161,13 @@ On `<nav>`, these classes automatically add `z-index` and `box-shadow`.
 <html data-theme="dark">
 ```
 
+## Browser support
+
+Chrome 49+, Firefox 31+, Safari 10+ and Edge 16+ (browsers supporting CSS variables). Recent features are only used for comfort, with a fallback: for example, older browsers show the focus ring after a click too, and ignore the operating system's dark mode (`data-theme="dark"` works).
+
+- Modals use the native `<dialog>` element: browsers older than Chrome 37, Firefox 98, Safari 15.4 and Edge 79 need a JavaScript polyfill.
+- µCSS does not style the content of Web Components (Shadow DOM).
+
 ## Build
 
 Requires PHP. No other dependencies.
@@ -169,6 +176,7 @@ Requires PHP. No other dependencies.
 php build/mu-build.php              # Build all 20 themes into dist/
 php build/mu-build.php --no-minify  # Readable output (minified by default)
 php build/mu-build.php --list       # List themes and base files
+php build/mu-build.php --no-check   # Skip the browser baseline check
 ```
 
 ## Project structure

@@ -133,7 +133,17 @@ h6 {
 	--mu-color: var(--mu-h6-color);
 }
 
-:where(article, address, blockquote, dl, figure, form, ol, p, pre, table, ul) ~ :is(h1, h2, h3, h4, h5, h6) {
+article ~ h1, article ~ h2, article ~ h3, article ~ h4, article ~ h5, article ~ h6,
+address ~ h1, address ~ h2, address ~ h3, address ~ h4, address ~ h5, address ~ h6,
+blockquote ~ h1, blockquote ~ h2, blockquote ~ h3, blockquote ~ h4, blockquote ~ h5, blockquote ~ h6,
+dl ~ h1, dl ~ h2, dl ~ h3, dl ~ h4, dl ~ h5, dl ~ h6,
+figure ~ h1, figure ~ h2, figure ~ h3, figure ~ h4, figure ~ h5, figure ~ h6,
+form ~ h1, form ~ h2, form ~ h3, form ~ h4, form ~ h5, form ~ h6,
+ol ~ h1, ol ~ h2, ol ~ h3, ol ~ h4, ol ~ h5, ol ~ h6,
+p ~ h1, p ~ h2, p ~ h3, p ~ h4, p ~ h5, p ~ h6,
+pre ~ h1, pre ~ h2, pre ~ h3, pre ~ h4, pre ~ h5, pre ~ h6,
+table ~ h1, table ~ h2, table ~ h3, table ~ h4, table ~ h5, table ~ h6,
+ul ~ h1, ul ~ h2, ul ~ h3, ul ~ h4, ul ~ h5, ul ~ h6 {
 	margin-top: var(--mu-typography-spacing-top);
 }
 
@@ -144,7 +154,8 @@ p {
 hgroup {
 	margin-bottom: var(--mu-typography-spacing-vertical);
 }
-hgroup > * {
+hgroup > *,
+hgroup > p ~ h1, hgroup > p ~ h2, hgroup > p ~ h3, hgroup > p ~ h4, hgroup > p ~ h5, hgroup > p ~ h6 {
 	margin-top: 0;
 	margin-bottom: 0;
 }
@@ -154,14 +165,10 @@ hgroup > *:not(:first-child):last-child {
 	font-size: 1rem;
 }
 
-:where(ol, ul) li {
+li {
 	margin-bottom: calc(var(--mu-typography-spacing-vertical) * 0.25);
 }
 
-:where(dl, ol, ul) :where(dl, ol, ul) {
-	margin: 0;
-	margin-top: calc(var(--mu-typography-spacing-vertical) * 0.25);
-}
 li ul,
 li ol {
 	margin-bottom: 0;
@@ -184,8 +191,10 @@ blockquote {
 	padding: var(--mu-spacing);
 	border-right: none;
 	border-left: 0.25rem solid var(--mu-blockquote-border-color);
-	border-inline-start: 0.25rem solid var(--mu-blockquote-border-color);
-	border-inline-end: none;
+}
+[dir=rtl] blockquote {
+	border-right: 0.25rem solid var(--mu-blockquote-border-color);
+	border-left: none;
 }
 blockquote footer {
 	margin-top: calc(var(--mu-typography-spacing-vertical) * 0.5);

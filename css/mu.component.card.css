@@ -93,11 +93,23 @@ article[class*="card-"] {
 }
 article[class*="card-"] > header,
 article[class*="card-"] > footer {
-	background-color: color-mix(in srgb, var(--card-color) 12%, var(--card-bg));
+	background-color: var(--card-bg);
 }
 article[class*="card-"] > header {
-	border-bottom-color: color-mix(in srgb, var(--card-color) 20%, transparent);
+	border-bottom-color: var(--card-color);
 }
 article[class*="card-"] > footer {
-	border-top-color: color-mix(in srgb, var(--card-color) 20%, transparent);
+	border-top-color: var(--card-color);
+}
+@supports (color: color-mix(in srgb, red, blue)) {
+	article[class*="card-"] > header,
+	article[class*="card-"] > footer {
+		background-color: color-mix(in srgb, var(--card-color) 12%, var(--card-bg));
+	}
+	article[class*="card-"] > header {
+		border-bottom-color: color-mix(in srgb, var(--card-color) 20%, transparent);
+	}
+	article[class*="card-"] > footer {
+		border-top-color: color-mix(in srgb, var(--card-color) 20%, transparent);
+	}
 }

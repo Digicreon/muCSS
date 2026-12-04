@@ -16,7 +16,7 @@ tfoot td {
 	--mu-border-width: 0.1875rem;
 }
 
-:where(table) {
+table {
 	width: 100%;
 	border-collapse: collapse;
 	border-spacing: 0;
@@ -49,20 +49,29 @@ table.striped tbody tr:nth-child(odd) td {
  * Table classes (.table-*)
  */
 /*
- * Striped rows: two selectors for progressive enhancement.
- * 1) Basic fallback — works on all browsers.
- * 2) Modern selector — uses "of S" filtering (Chrome 111+, Firefox 113+, Safari 16.4+)
- *    to skip hidden rows ([hidden]) so the odd/even alternation stays correct
- *    when rows are dynamically shown/hidden.
- *    Older browsers ignore this rule and fall back to (1).
+ * Striped rows. On browsers knowing color-mix(), they are lighter; where ":nth-child(... of ...)" is known too,
+ * the hidden rows ([hidden]) are skipped, so that the alternation stays correct.
  */
 .table-striped tbody tr:nth-child(odd) th,
 .table-striped tbody tr:nth-child(odd) td {
-	background-color: color-mix(in srgb, var(--mu-secondary-background) 50%, transparent);
+	background-color: var(--mu-table-row-stripped-background-color);
 }
-.table-striped tbody tr:nth-child(odd of :not([hidden])) th,
-.table-striped tbody tr:nth-child(odd of :not([hidden])) td {
-	background-color: color-mix(in srgb, var(--mu-secondary-background) 50%, transparent);
+@supports (color: color-mix(in srgb, red, blue)) {
+	.table-striped tbody tr:nth-child(odd) th,
+	.table-striped tbody tr:nth-child(odd) td {
+		background-color: color-mix(in srgb, var(--mu-secondary-background) 50%, transparent);
+	}
+}
+@supports selector(:nth-child(odd of :where(a))) and (color: color-mix(in srgb, red, blue)) {
+	.table-striped tbody tr:nth-child(odd) th,
+	.table-striped tbody tr:nth-child(odd) td {
+		background-color: var(--mu-background-color);
+	}
+	/* :where(): same specificity as .table-hover */
+	.table-striped tbody tr:nth-child(odd of :where(:not([hidden]))) th,
+	.table-striped tbody tr:nth-child(odd of :where(:not([hidden]))) td {
+		background-color: color-mix(in srgb, var(--mu-secondary-background) 50%, transparent);
+	}
 }
 .table-hover tbody tr:hover th,
 .table-hover tbody tr:hover td {
@@ -71,15 +80,24 @@ table.striped tbody tr:nth-child(odd) td {
 .table-bordered,
 .table-bordered th,
 .table-bordered td {
-	border: 1px solid color-mix(in srgb, var(--mu-muted-color) 30%, var(--mu-muted-border-color));
+	border: 1px solid var(--mu-muted-border-color);
+}
+@supports (color: color-mix(in srgb, red, blue)) {
+	.table-bordered,
+	.table-bordered th,
+	.table-bordered td {
+		border-color: color-mix(in srgb, var(--mu-muted-color) 30%, var(--mu-muted-border-color));
+	}
 }
 .table-compact th,
 .table-compact td {
 	padding: 0.25rem 0.5rem;
 }
-thead th,
-thead td {
-	background-color: color-mix(in srgb, var(--mu-secondary) 8%, transparent);
+@supports (color: color-mix(in srgb, red, blue)) {
+	thead th,
+	thead td {
+		background-color: color-mix(in srgb, var(--mu-secondary) 8%, transparent);
+	}
 }
 .table-bordered thead th,
 .table-bordered thead td {
