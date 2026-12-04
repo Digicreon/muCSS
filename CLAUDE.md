@@ -9,6 +9,7 @@
 - `build/mu-build.php` — Main build script, generates themed CSS files into `dist/`
 - `build/mu.manifest.json`: ordered list of the CSS files concatenated by the build (`@colors` marks where the generated theme colors go); the order decides the cascade (tooltip must precede button and modal; the grid must follow the forms; nav must follow mu.colors and hero, breadcrumb must follow nav; accordion precedes nav, and has more specific rules for what it keeps inside it; card must follow modal and dropdown; mu.utilities comes last); every `css/mu.*.css` file must be listed
 - `build/mu-color-gen.php` — Color generator, reads PicoCSS palette + theme → CSS variables
+- `build/mu.rules.json`: color rules (palette: lightness and intensity of each shade, hue and intensity of each family); `build/lib/MuColor.php`: color math (OKLCH, sRGB gamut, WCAG contrast); `build/lib/MuPalette.php`: computes the 380 palette colors; `build/mu-palette.php [--format=css|json]` prints them
 - `build/mu.theme.json` — Array of 20 theme definitions (one per PicoCSS color)
 - `build/mu-compat.php`: reports CSS features that break the 2.0 browser baseline (Chrome 49+, Firefox 31+, Safari 10+, Edge 16+); the build runs it with `--strict` on every theme and fails on a baseline finding (`--no-check` skips it)
 - `build/pico.colors.css`: Pico palette, still read by `mu-color-gen.php` until the new palette exists
@@ -35,6 +36,7 @@ php build/mu-build.php --list       # List themes and base files
 php build/mu-build.php --no-minify  # Readable output (minified by default)
 php build/mu-build.php --output=f   # Backward compat: single theme → file
 php build/mu-compat.php [--verbose]  # Browser baseline report (on a readable build)
+php build/mu-palette.php [--format=json]  # Print the palette computed from mu.rules.json
 php tests/visual/mu-visual.php capture <set>          # Capture all example pages
 php tests/visual/mu-visual.php compare <ref> <set>    # Pixel comparison + HTML report
 ```

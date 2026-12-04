@@ -1,0 +1,48 @@
+{
+	"palette": {
+		"about": "OKLCH values. A shade has the lightness of its number, the same in all families. Its chroma is the highest chroma that can be displayed (sRGB) at this lightness and hue, times the family intensity, times the shade intensity.",
+		"shades": {
+			"50":  { "lightness": 0.9600, "intensity": 0.78 },
+			"100": { "lightness": 0.9167, "intensity": 0.89 },
+			"150": { "lightness": 0.8733, "intensity": 0.94 },
+			"200": { "lightness": 0.8300, "intensity": 0.97 },
+			"250": { "lightness": 0.7867, "intensity": 1.00 },
+			"300": { "lightness": 0.7433, "intensity": 1.00 },
+			"350": { "lightness": 0.7000, "intensity": 1.00 },
+			"400": { "lightness": 0.6567, "intensity": 1.00 },
+			"450": { "lightness": 0.6133, "intensity": 1.00 },
+			"500": { "lightness": 0.5700, "intensity": 1.00 },
+			"550": { "lightness": 0.5267, "intensity": 1.00 },
+			"600": { "lightness": 0.4833, "intensity": 1.00 },
+			"650": { "lightness": 0.4400, "intensity": 1.00 },
+			"700": { "lightness": 0.3967, "intensity": 1.00 },
+			"750": { "lightness": 0.3533, "intensity": 1.00 },
+			"800": { "lightness": 0.3100, "intensity": 0.96 },
+			"850": { "lightness": 0.2667, "intensity": 0.90 },
+			"900": { "lightness": 0.2233, "intensity": 0.82 },
+			"950": { "lightness": 0.1800, "intensity": 0.75 }
+		},
+		"families": {
+			"red":     { "hue":  29.8, "intensity": 0.86 },
+			"pink":    { "hue":   8.3, "intensity": 0.91 },
+			"fuchsia": { "hue": 346.2, "intensity": 0.92 },
+			"purple":  { "hue": 320.6, "intensity": 0.75 },
+			"violet":  { "hue": 300.4, "intensity": 0.63 },
+			"indigo":  { "hue": 282.0, "intensity": 0.72 },
+			"blue":    { "hue": 262.1, "intensity": 0.93 },
+			"azure":   { "hue": 242.0, "intensity": 1.00 },
+			"cyan":    { "hue": 194.8, "intensity": 0.99 },
+			"jade":    { "hue": 160.7, "intensity": 1.00 },
+			"green":   { "hue": 138.1, "intensity": 0.95 },
+			"lime":    { "hue": 125.1, "intensity": 1.00 },
+			"yellow":  { "hue": 103.1, "intensity": 1.00 },
+			"amber":   { "hue":  84.5, "intensity": 1.00 },
+			"pumpkin": { "hue":  62.6, "intensity": 1.00 },
+			"orange":  { "hue":  36.4, "intensity": 0.92 },
+			"sand":    { "hue":  88.8, "intensity": 0.15 },
+			"grey":    { "hue":   0.0, "intensity": 0.00 },
+			"zinc":    { "hue": 264.3, "intensity": 0.11 },
+			"slate":   { "hue": 265.2, "intensity": 0.23 }
+		}
+	}
+}
