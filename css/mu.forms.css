@@ -748,6 +748,74 @@ input[type=search][type][aria-invalid=true] {
 	border-left-color: rgba(0, 0, 0, 0.2);
 }
 
+/*
+ * Right to left: the first element is on the right. The outer corners take the group's radius.
+ */
+[dir=rtl] [role=search] > *:not(:first-child),
+[dir=rtl] [role=search] input:not([type=checkbox]):not([type=radio]):not(:first-child),
+[dir=rtl] [role=search] select:not(:first-child),
+[dir=rtl] [role=group] > *:not(:first-child),
+[dir=rtl] [role=group] input:not([type=checkbox]):not([type=radio]):not(:first-child),
+[dir=rtl] [role=group] select:not(:first-child),
+[dir=rtl] [role=search] > *:not(:last-child),
+[dir=rtl] [role=search] input:not([type=checkbox]):not([type=radio]):not(:last-child),
+[dir=rtl] [role=search] select:not(:last-child),
+[dir=rtl] [role=group] > *:not(:last-child),
+[dir=rtl] [role=group] input:not([type=checkbox]):not([type=radio]):not(:last-child),
+[dir=rtl] [role=group] select:not(:last-child) {
+	border-radius: var(--mu-border-radius);
+}
+[dir=rtl] [role=search] > *:not(:first-child),
+[dir=rtl] [role=search] input:not([type=checkbox]):not([type=radio]):not(:first-child),
+[dir=rtl] [role=search] select:not(:first-child),
+[dir=rtl] [role=group] > *:not(:first-child),
+[dir=rtl] [role=group] input:not([type=checkbox]):not([type=radio]):not(:first-child),
+[dir=rtl] [role=group] select:not(:first-child) {
+	border-top-right-radius: 0;
+	border-bottom-right-radius: 0;
+}
+[dir=rtl] [role=search] > *:not(:last-child),
+[dir=rtl] [role=search] input:not([type=checkbox]):not([type=radio]):not(:last-child),
+[dir=rtl] [role=search] select:not(:last-child),
+[dir=rtl] [role=group] > *:not(:last-child),
+[dir=rtl] [role=group] input:not([type=checkbox]):not([type=radio]):not(:last-child),
+[dir=rtl] [role=group] select:not(:last-child) {
+	border-top-left-radius: 0;
+	border-bottom-left-radius: 0;
+}
+[dir=rtl] [role=search] button:not(:first-child),
+[dir=rtl] [role=search] [type=submit]:not(:first-child),
+[dir=rtl] [role=search] [type=reset]:not(:first-child),
+[dir=rtl] [role=search] [type=button]:not(:first-child),
+[dir=rtl] [role=search] [role=button]:not(:first-child),
+[dir=rtl] [role=search] input:not([type=checkbox]):not([type=radio]):not(:first-child),
+[dir=rtl] [role=search] select:not(:first-child),
+[dir=rtl] [role=group] button:not(:first-child),
+[dir=rtl] [role=group] [type=submit]:not(:first-child),
+[dir=rtl] [role=group] [type=reset]:not(:first-child),
+[dir=rtl] [role=group] [type=button]:not(:first-child),
+[dir=rtl] [role=group] [role=button]:not(:first-child),
+[dir=rtl] [role=group] input:not([type=checkbox]):not([type=radio]):not(:first-child),
+[dir=rtl] [role=group] select:not(:first-child) {
+	margin-right: calc(var(--mu-border-width) * -1);
+	margin-left: 0;
+}
+[dir=rtl] [role=group] > .outline:not(:first-child),
+[dir=rtl] [role=group] > .btn-outline:not(:first-child) {
+	border-right-width: 0;
+	border-left-width: var(--mu-border-width);
+}
+/* transparent: the background shows through, as the border color matches it */
+[dir=rtl] [role=group] > button:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link),
+[dir=rtl] [role=group] > [type=submit]:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link),
+[dir=rtl] [role=group] > [type=button]:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link),
+[dir=rtl] [role=group] > [type=reset]:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link),
+[dir=rtl] [role=group] > [role=button]:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link),
+[dir=rtl] [role=group] > .btn:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link) {
+	border-right-color: rgba(0, 0, 0, 0.2);
+	border-left-color: transparent;
+}
+
 /**
  * Field classes (.input-*)
  */

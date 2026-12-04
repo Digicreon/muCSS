@@ -34,6 +34,7 @@ dialog {
 	color: var(--mu-color);
 }
 dialog > article {
+	position: relative;
 	width: 100%;
 	max-height: calc(100vh - var(--mu-spacing) * 2);
 	margin: var(--mu-spacing);
@@ -190,6 +191,10 @@ dialog.modal-fullscreen > article {
 	cursor: pointer;
 	opacity: 0.6;
 	transition: opacity 0.15s ease-in-out;
+}
+[dir=rtl] .modal-close {
+	right: auto;
+	left: 0;
 }
 .modal-close:hover { opacity: 1; }
 .modal-close:focus-visible {

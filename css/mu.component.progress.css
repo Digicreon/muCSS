@@ -82,47 +82,16 @@ progress::-moz-progress-bar {
 
 /**
  * Colored progress bars (.progress-*)
+ * They set the color variable: a rule on the bar itself would hide the indeterminate animation.
  */
-progress.progress-primary { accent-color: var(--mu-primary); }
-progress.progress-primary::-webkit-progress-value { background-color: var(--mu-primary); }
-progress.progress-primary::-moz-progress-bar { background-color: var(--mu-primary); }
-
-progress.progress-secondary { accent-color: var(--mu-secondary); }
-progress.progress-secondary::-webkit-progress-value { background-color: var(--mu-secondary); }
-progress.progress-secondary::-moz-progress-bar { background-color: var(--mu-secondary); }
-
-progress.progress-tertiary { accent-color: var(--mu-tertiary); }
-progress.progress-tertiary::-webkit-progress-value { background-color: var(--mu-tertiary); }
-progress.progress-tertiary::-moz-progress-bar { background-color: var(--mu-tertiary); }
-
-progress.progress-contrast { accent-color: var(--mu-contrast); }
-progress.progress-contrast::-webkit-progress-value { background-color: var(--mu-contrast); }
-progress.progress-contrast::-moz-progress-bar { background-color: var(--mu-contrast); }
-
-progress.progress-success { accent-color: var(--mu-success); }
-progress.progress-success::-webkit-progress-value { background-color: var(--mu-success); }
-progress.progress-success::-moz-progress-bar { background-color: var(--mu-success); }
-
-progress.progress-info { accent-color: var(--mu-info); }
-progress.progress-info::-webkit-progress-value { background-color: var(--mu-info); }
-progress.progress-info::-moz-progress-bar { background-color: var(--mu-info); }
-
-progress.progress-warning { accent-color: var(--mu-warning); }
-progress.progress-warning::-webkit-progress-value { background-color: var(--mu-warning); }
-progress.progress-warning::-moz-progress-bar { background-color: var(--mu-warning); }
-
-progress.progress-error { accent-color: var(--mu-error); }
-progress.progress-error::-webkit-progress-value { background-color: var(--mu-error); }
-progress.progress-error::-moz-progress-bar { background-color: var(--mu-error); }
-
-progress.progress-accent { accent-color: var(--mu-accent); }
-progress.progress-accent::-webkit-progress-value { background-color: var(--mu-accent); }
-progress.progress-accent::-moz-progress-bar { background-color: var(--mu-accent); }
-
-progress.progress-pop { accent-color: var(--mu-pop); }
-progress.progress-pop::-webkit-progress-value { background-color: var(--mu-pop); }
-progress.progress-pop::-moz-progress-bar { background-color: var(--mu-pop); }
-
-progress.progress-spark { accent-color: var(--mu-spark); }
-progress.progress-spark::-webkit-progress-value { background-color: var(--mu-spark); }
-progress.progress-spark::-moz-progress-bar { background-color: var(--mu-spark); }
+progress.progress-primary { accent-color: var(--mu-primary); --mu-progress-color: var(--mu-primary); }
+progress.progress-secondary { accent-color: var(--mu-secondary); --mu-progress-color: var(--mu-secondary); }
+progress.progress-tertiary { accent-color: var(--mu-tertiary); --mu-progress-color: var(--mu-tertiary); }
+progress.progress-contrast { accent-color: var(--mu-contrast); --mu-progress-color: var(--mu-contrast); }
+progress.progress-success { accent-color: var(--mu-success); --mu-progress-color: var(--mu-success); }
+progress.progress-info { accent-color: var(--mu-info); --mu-progress-color: var(--mu-info); }
+progress.progress-warning { accent-color: var(--mu-warning); --mu-progress-color: var(--mu-warning); }
+progress.progress-error { accent-color: var(--mu-error); --mu-progress-color: var(--mu-error); }
+progress.progress-accent { accent-color: var(--mu-accent); --mu-progress-color: var(--mu-accent); }
+progress.progress-pop { accent-color: var(--mu-pop); --mu-progress-color: var(--mu-pop); }
+progress.progress-spark { accent-color: var(--mu-spark); --mu-progress-color: var(--mu-spark); }

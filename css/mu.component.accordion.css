@@ -124,6 +124,13 @@ details summary[role=button]:not(.outline)::after {
 .accordion > details[open] > summary::after {
 	transform: rotate(45deg);
 }
+[dir=rtl] .accordion > details > summary::after {
+	float: left;
+	transform: rotate(135deg);
+}
+[dir=rtl] .accordion > details[open] > summary::after {
+	transform: rotate(45deg);
+}
 .accordion > details[open] > summary {
 	border-bottom: 1px solid var(--mu-secondary-background);
 }
