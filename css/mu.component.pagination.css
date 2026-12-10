@@ -56,8 +56,8 @@
 .pagination li.active a,
 .pagination li.active a:hover {
 	color: var(--mu-primary-inverse);
-	background-color: var(--mu-primary);
-	border-color: var(--mu-primary);
+	background-color: var(--mu-primary-fill);
+	border-color: var(--mu-primary-fill);
 	cursor: default;
 	pointer-events: none;
 }

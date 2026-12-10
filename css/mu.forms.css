@@ -515,8 +515,8 @@ input[type=week][aria-invalid] {
 }
 /* @mu-comfort */
 [type=file]:is(:hover, :active, :focus)::file-selector-button {
-	--mu-background-color: var(--mu-secondary-hover-background);
-	--mu-border-color: var(--mu-secondary-hover-border);
+	--mu-background-color: var(--mu-secondary-fill-hover);
+	--mu-border-color: var(--mu-secondary-fill-hover);
 }
 /* @mu-comfort */
 [type=file]:focus::file-selector-button {
@@ -694,8 +694,8 @@ input[type=search][type][aria-invalid=true] {
 	[role=group]:has(input:not([type=submit], [type=button]):focus, select:focus) [type=submit],
 	[role=group]:has(input:not([type=submit], [type=button]):focus, select:focus) [type=button],
 	[role=group]:has(input:not([type=submit], [type=button]):focus, select:focus) [role=button] {
-		--mu-button-box-shadow: 0 0 0 var(--mu-border-width) var(--mu-primary-border);
-		--mu-button-hover-box-shadow: 0 0 0 var(--mu-border-width) var(--mu-primary-hover-border);
+		--mu-button-box-shadow: 0 0 0 var(--mu-border-width) var(--mu-primary-fill);
+		--mu-button-hover-box-shadow: 0 0 0 var(--mu-border-width) var(--mu-primary-fill-hover);
 	}
 	[role=search] button:focus,
 	[role=search] [type=submit]:focus,

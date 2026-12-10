@@ -41,7 +41,7 @@ a:focus,
 [role=link]:active,
 [role=link]:focus {
 	--mu-color: var(--mu-primary-hover);
-	--mu-underline: var(--mu-primary-hover-underline);
+	--mu-underline: var(--mu-primary-hover);
 	--mu-text-decoration: underline;
 }
 /* @mu-comfort: see the fallback in mu.accessibility.css */
@@ -63,7 +63,7 @@ a.secondary:focus,
 [role=link].secondary:active,
 [role=link].secondary:focus {
 	--mu-color: var(--mu-secondary-hover);
-	--mu-underline: var(--mu-secondary-hover-underline);
+	--mu-underline: var(--mu-secondary-hover);
 }
 a.contrast,
 [role=link].contrast {
@@ -79,7 +79,7 @@ a.contrast:focus,
 [role=link].contrast:active,
 [role=link].contrast:focus {
 	--mu-color: var(--mu-contrast-hover);
-	--mu-underline: var(--mu-contrast-hover-underline);
+	--mu-underline: var(--mu-contrast-hover);
 }
 
 a[role=button] {

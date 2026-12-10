@@ -9,7 +9,7 @@
 - `build/mu-build.php` — Main build script, generates themed CSS files into `dist/`
 - `build/mu.manifest.json`: ordered list of the CSS files concatenated by the build (`@colors` marks where the generated theme colors go); the order decides the cascade (tooltip must precede button and modal; the grid must follow the forms; nav must follow mu.colors and hero, breadcrumb must follow nav; accordion precedes nav, and has more specific rules for what it keeps inside it; card must follow modal and dropdown; mu.utilities comes last); every `css/mu.*.css` file must be listed
 - `build/mu.rules.json`: color rules (palette: lightness and intensity of each shade, hue and intensity of each family; neutral surfaces; role colors; contrast checks); `build/lib/MuColor.php`: color math (OKLCH, sRGB gamut, WCAG contrast); `build/lib/MuPalette.php`: computes the 380 palette colors; `build/mu-palette.php [--format=css|json]` prints them
-- `build/lib/MuTheme.php`: theme engine, called by the build: chooses the role and neutral colors by contrast, checks the contrasts of the rules (the build fails if one is missed), writes the variables on two levels (values `--mu-{name}-light` / `-dark` on `:root`, then light and dark blocks of `var()`); `--mu-{role}-background` is the light tint, `--mu-{role}-fill` the solid background with `--mu-{role}-inverse` text; a few old names (`-hover-background`, `-hover-border`, `-hover-underline`) are transitional
+- `build/lib/MuTheme.php`: theme engine, called by the build: chooses the role and neutral colors by contrast, checks the contrasts of the rules (the build fails if one is missed), writes the variables on two levels (values `--mu-{name}-light` / `-dark` on `:root`, then light and dark blocks of `var()`); `--mu-{role}-background` is the light tint (alerts, colored cards; `-background-strong` for their header/footer, `-separator` for their borders), `--mu-{role}-fill` the solid background (buttons, checkboxes, badges, `.bg-*`) with `--mu-{role}-inverse` text, `--mu-{role}-gradient` the gradient of colored banners (nav, header, hero)
 - `build/mu.theme.json` — Array of 20 theme definitions (primary, contrast, accent; secondary, tertiary, semantic roles and neutral are derived)
 - `build/mu-compat.php`: reports CSS features that break the 2.0 browser baseline (Chrome 49+, Firefox 31+, Safari 10+, Edge 16+); the build runs it with `--strict` on every theme and fails on a baseline finding (`--no-check` skips it)
 - `tests/visual/mu-visual.php`: visual regression tool (captures every example page in light/dark at 390/768/1280/1536 px with headless Chrome, compares two sets); captures in `tests/visual/shots/` (git-ignored)
@@ -60,12 +60,12 @@ php tests/visual/mu-visual.php compare <ref> <set>    # Pixel comparison + HTML 
 
 Choices that differ from Pico CSS, the code µCSS is derived from. The former Pico bug fixes are now part of the modules, in the original rule or next to it (Pico issue numbers are in `DECISIONS.md`):
 
-- Cards: the last content element of an `article` has no bottom margin; colored cards shade their `header`/`footer` with `color-mix()`
+- Cards: the last content element of an `article` has no bottom margin; colored cards shade their `header`/`footer` with the computed `-background-strong` and `-separator` colors
 - `.tabs li { list-style: none }` and `.breadcrumb li` / `.breadcrumb li a` reset the generic list and nav spacing
 - `.table-hover` / `.table-striped` color `th`/`td`, not `tr` (cells have their own `background-color`)
-- `color-mix()` (cards, hero, nav) is in `@supports` blocks with a flat fallback, until the components use the computed colors (`-background-strong`, `-separator`, `-gradient`); tables use the neutral table variables
+- No `color-mix()`: shades are computed by the build (cards, hero, nav, tables)
 - Tables are full width by default (`:where(table) { width: 100% }`), no `.table-fullwidth` class
-- `nav a { text-decoration: none }`, even on hover; nav/header with `.bg-*` get a gradient via `color-mix(in oklch)` (same as hero)
+- `nav a { text-decoration: none }`, even on hover; nav/header with `.bg-*` get the computed `--mu-{role}-gradient` (same as hero) over the solid background
 - Nested lists have no bottom margin
 - `nav li::before` uses a plain space without float (the float broke dropdown text in Safari 18.2+)
 - `nav details.dropdown { display: inline-block }` (full-width nav dropdowns in Firefox)

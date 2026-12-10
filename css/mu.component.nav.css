@@ -168,24 +168,31 @@ nav a {
 	text-decoration: none;
 }
 
-/* Gradient background on colored navbars (same as hero), works on nav or its parent (e.g. header) */
-@supports (color: color-mix(in oklch, red, blue)) {
-	:is(nav, :has(> nav)):is(.bg-primary, .bg-secondary, .bg-tertiary, .bg-contrast,
-	.bg-accent, .bg-success, .bg-info, .bg-warning,
-	.bg-error, .bg-pop, .bg-spark) {
-		background: linear-gradient(135deg, color-mix(in oklch, var(--nav-bg) 80%, #000) 0%, color-mix(in oklch, var(--nav-bg) 50%, #000) 100%);
-	}
-	:is(nav, :has(> nav)).bg-primary   { --nav-bg: var(--mu-primary); }
-	:is(nav, :has(> nav)).bg-secondary { --nav-bg: var(--mu-secondary); }
-	:is(nav, :has(> nav)).bg-tertiary  { --nav-bg: var(--mu-tertiary); }
-	:is(nav, :has(> nav)).bg-contrast  { --nav-bg: var(--mu-contrast); }
-	:is(nav, :has(> nav)).bg-accent    { --nav-bg: var(--mu-accent); }
-	:is(nav, :has(> nav)).bg-success   { --nav-bg: var(--mu-success); }
-	:is(nav, :has(> nav)).bg-info      { --nav-bg: var(--mu-info); }
-	:is(nav, :has(> nav)).bg-warning   { --nav-bg: var(--mu-warning); }
-	:is(nav, :has(> nav)).bg-error     { --nav-bg: var(--mu-error); }
-	:is(nav, :has(> nav)).bg-pop       { --nav-bg: var(--mu-pop); }
-	:is(nav, :has(> nav)).bg-spark     { --nav-bg: var(--mu-spark); }
+/* Gradient on colored navbars (same as hero), over the solid background of .bg-* */
+nav.bg-primary   { background-image: var(--mu-primary-gradient); }
+nav.bg-secondary { background-image: var(--mu-secondary-gradient); }
+nav.bg-tertiary  { background-image: var(--mu-tertiary-gradient); }
+nav.bg-contrast  { background-image: var(--mu-contrast-gradient); }
+nav.bg-accent    { background-image: var(--mu-accent-gradient); }
+nav.bg-success   { background-image: var(--mu-success-gradient); }
+nav.bg-info      { background-image: var(--mu-info-gradient); }
+nav.bg-warning   { background-image: var(--mu-warning-gradient); }
+nav.bg-error     { background-image: var(--mu-error-gradient); }
+nav.bg-pop       { background-image: var(--mu-pop-gradient); }
+nav.bg-spark     { background-image: var(--mu-spark-gradient); }
+/* Same gradient on the parent of a navbar (e.g. header) */
+@supports selector(:has(a)) {
+	.bg-primary:has(> nav)   { background-image: var(--mu-primary-gradient); }
+	.bg-secondary:has(> nav) { background-image: var(--mu-secondary-gradient); }
+	.bg-tertiary:has(> nav)  { background-image: var(--mu-tertiary-gradient); }
+	.bg-contrast:has(> nav)  { background-image: var(--mu-contrast-gradient); }
+	.bg-accent:has(> nav)    { background-image: var(--mu-accent-gradient); }
+	.bg-success:has(> nav)   { background-image: var(--mu-success-gradient); }
+	.bg-info:has(> nav)      { background-image: var(--mu-info-gradient); }
+	.bg-warning:has(> nav)   { background-image: var(--mu-warning-gradient); }
+	.bg-error:has(> nav)     { background-image: var(--mu-error-gradient); }
+	.bg-pop:has(> nav)       { background-image: var(--mu-pop-gradient); }
+	.bg-spark:has(> nav)     { background-image: var(--mu-spark-gradient); }
 }
 
 /*

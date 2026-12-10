@@ -4,47 +4,58 @@
 
 /* --- Color variants (bridge pattern) --- */
 .hero-primary {
-	--hero-color: var(--mu-primary);
+	--hero-color: var(--mu-primary-fill);
+	--hero-gradient: var(--mu-primary-gradient);
 	--hero-text: var(--mu-primary-inverse);
 }
 .hero-secondary {
-	--hero-color: var(--mu-secondary);
+	--hero-color: var(--mu-secondary-fill);
+	--hero-gradient: var(--mu-secondary-gradient);
 	--hero-text: var(--mu-secondary-inverse);
 }
 .hero-tertiary {
-	--hero-color: var(--mu-tertiary);
+	--hero-color: var(--mu-tertiary-fill);
+	--hero-gradient: var(--mu-tertiary-gradient);
 	--hero-text: var(--mu-tertiary-inverse);
 }
 .hero-contrast {
-	--hero-color: var(--mu-contrast);
+	--hero-color: var(--mu-contrast-fill);
+	--hero-gradient: var(--mu-contrast-gradient);
 	--hero-text: var(--mu-contrast-inverse);
 }
 .hero-success {
-	--hero-color: var(--mu-success);
+	--hero-color: var(--mu-success-fill);
+	--hero-gradient: var(--mu-success-gradient);
 	--hero-text: var(--mu-success-inverse);
 }
 .hero-info {
-	--hero-color: var(--mu-info);
+	--hero-color: var(--mu-info-fill);
+	--hero-gradient: var(--mu-info-gradient);
 	--hero-text: var(--mu-info-inverse);
 }
 .hero-warning {
-	--hero-color: var(--mu-warning);
+	--hero-color: var(--mu-warning-fill);
+	--hero-gradient: var(--mu-warning-gradient);
 	--hero-text: var(--mu-warning-inverse);
 }
 .hero-error {
-	--hero-color: var(--mu-error);
+	--hero-color: var(--mu-error-fill);
+	--hero-gradient: var(--mu-error-gradient);
 	--hero-text: var(--mu-error-inverse);
 }
 .hero-accent {
-	--hero-color: var(--mu-accent);
+	--hero-color: var(--mu-accent-fill);
+	--hero-gradient: var(--mu-accent-gradient);
 	--hero-text: var(--mu-accent-inverse);
 }
 .hero-pop {
-	--hero-color: var(--mu-pop);
+	--hero-color: var(--mu-pop-fill);
+	--hero-gradient: var(--mu-pop-gradient);
 	--hero-text: var(--mu-pop-inverse);
 }
 .hero-spark {
-	--hero-color: var(--mu-spark);
+	--hero-color: var(--mu-spark-fill);
+	--hero-gradient: var(--mu-spark-gradient);
 	--hero-text: var(--mu-spark-inverse);
 }
 
@@ -52,13 +63,9 @@
 .hero {
 	text-align: center;
 	padding: 4rem 0 3rem;
-	background: var(--hero-color);
+	background-color: var(--hero-color);
+	background-image: var(--hero-gradient);
 	color: var(--hero-text);
-}
-@supports (color: color-mix(in oklch, red, blue)) {
-	.hero {
-		background: linear-gradient(135deg, color-mix(in oklch, var(--hero-color) 80%, #000) 0%, color-mix(in oklch, var(--hero-color) 50%, #000) 100%);
-	}
 }
 
 /* --- Title --- */
@@ -162,7 +169,7 @@
 
 /* --- Modifiers --- */
 .hero.hero-flat {
-	background: var(--hero-color);
+	background-image: none;
 }
 .hero.hero-start {
 	text-align: left;

@@ -18,18 +18,18 @@
 /* Text color (inverse — for use on filled backgrounds) */
 .c-inverse { color: var(--mu-primary-inverse); }
 
-/* Background color (includes inverse text) */
-.bg-primary   { background-color: var(--mu-primary);   color: var(--mu-primary-inverse); }
-.bg-secondary { background-color: var(--mu-secondary); color: var(--mu-primary-inverse); }
-.bg-tertiary  { background-color: var(--mu-tertiary);  color: var(--mu-primary-inverse); }
-.bg-contrast  { background-color: var(--mu-contrast);  color: var(--mu-primary-inverse); }
-.bg-accent    { background-color: var(--mu-accent);    color: var(--mu-primary-inverse); }
-.bg-success   { background-color: var(--mu-success);   color: var(--mu-primary-inverse); }
-.bg-info      { background-color: var(--mu-info);      color: var(--mu-primary-inverse); }
-.bg-warning   { background-color: var(--mu-warning);   color: var(--mu-primary-inverse); }
-.bg-error     { background-color: var(--mu-error);     color: var(--mu-primary-inverse); }
-.bg-pop       { background-color: var(--mu-pop);       color: var(--mu-primary-inverse); }
-.bg-spark     { background-color: var(--mu-spark);     color: var(--mu-primary-inverse); }
+/* Solid background, with the inverse text of the role */
+.bg-primary   { background-color: var(--mu-primary-fill);   color: var(--mu-primary-inverse); }
+.bg-secondary { background-color: var(--mu-secondary-fill); color: var(--mu-secondary-inverse); }
+.bg-tertiary  { background-color: var(--mu-tertiary-fill);  color: var(--mu-tertiary-inverse); }
+.bg-contrast  { background-color: var(--mu-contrast-fill);  color: var(--mu-contrast-inverse); }
+.bg-accent    { background-color: var(--mu-accent-fill);    color: var(--mu-accent-inverse); }
+.bg-success   { background-color: var(--mu-success-fill);   color: var(--mu-success-inverse); }
+.bg-info      { background-color: var(--mu-info-fill);      color: var(--mu-info-inverse); }
+.bg-warning   { background-color: var(--mu-warning-fill);   color: var(--mu-warning-inverse); }
+.bg-error     { background-color: var(--mu-error-fill);     color: var(--mu-error-inverse); }
+.bg-pop       { background-color: var(--mu-pop-fill);       color: var(--mu-pop-inverse); }
+.bg-spark     { background-color: var(--mu-spark-fill);     color: var(--mu-spark-inverse); }
 
 /* Links, headings and text containers inside filled backgrounds inherit inverse color.
    The typography rules set color directly on p, pre, table, ul, which would otherwise short-circuit inheritance. */

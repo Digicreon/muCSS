@@ -170,7 +170,8 @@
 			{ "color": "inverted-color", "on": ["inverted-background"], "min": 7 },
 			{ "color": "mark-color", "on": ["mark-background-color"], "min": 4.5 },
 			{ "color": "{role}", "on": ["background-color", "card-background-color", "{role}-background"], "min": 4.5 },
-			{ "color": "{role}-hover", "on": ["background-color", "card-background-color"], "min": 4.5 },
+			{ "color": "{role}-hover", "on": ["background-color", "card-background-color", "{role}-background"], "min": 4.5 },
+			{ "color": "color", "on": ["{role}-background", "{role}-background-strong"], "min": 4.5 },
 			{ "color": "{role}-border", "on": ["background-color", "card-background-color"], "min": 3 },
 			{ "color": "{role}-inverse", "on": ["{role}-fill", "{role}-fill-hover", "{role}-gradient-start", "{role}-gradient-end"], "min": 4.5 }
 		]

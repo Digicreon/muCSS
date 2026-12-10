@@ -68,18 +68,6 @@ final class MuTheme {
 		'dropdown-box-shadow'              => 'box-shadow',
 		'dropdown-color'                   => 'color',
 	];
-	/** Old names still read by the component styles, until they use the new ones. */
-	private const TRANSITIONAL_ALIASES = [
-		'primary-hover-background'   => 'primary-fill-hover',
-		'primary-hover-border'       => 'primary-fill-hover',
-		'primary-hover-underline'    => 'primary-hover',
-		'secondary-hover-background' => 'secondary-fill-hover',
-		'secondary-hover-border'     => 'secondary-fill-hover',
-		'secondary-hover-underline'  => 'secondary-hover',
-		'contrast-hover-background'  => 'contrast-fill-hover',
-		'contrast-hover-border'      => 'contrast-fill-hover',
-		'contrast-hover-underline'   => 'contrast-hover',
-	];
 	/** Colors that come from the roles (written after them). */
 	private const OTHER_NAMES = [
 		'text-selection-color' => true, 'mark-background-color' => true, 'mark-color' => true, 'ins-color' => true,
@@ -258,10 +246,6 @@ final class MuTheme {
 				}
 			}
 			foreach (self::ALIASES as $name => $target) {
-				$s .= "{$indent}\t--mu-$name: var(--mu-$target);\n";
-			}
-			$s .= "{$indent}\t/* transitional: old names, until the components use the new ones */\n";
-			foreach (self::TRANSITIONAL_ALIASES as $name => $target) {
 				$s .= "{$indent}\t--mu-$name: var(--mu-$target);\n";
 			}
 			return $s;

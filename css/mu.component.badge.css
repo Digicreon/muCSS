@@ -15,7 +15,7 @@
 	border: 1px solid transparent;
 	border-radius: 0.25rem;
 	color: var(--mu-contrast-inverse);
-	background-color: var(--mu-contrast);
+	background-color: var(--mu-contrast-fill);
 }
 a.badge, button.badge {
 	text-decoration: none;
@@ -28,17 +28,17 @@ a.badge:hover, button.badge:hover { opacity: 0.85; }
 .badge-sm { padding: 0.15em 0.4em; font-size: 0.6875rem; }
 .badge-lg { padding: 0.3em 0.7em; font-size: 0.875rem; }
 
-.badge-primary   { color: var(--mu-primary-inverse);   background-color: var(--mu-primary);   border-color: var(--mu-primary); }
-.badge-secondary { color: var(--mu-secondary-inverse); background-color: var(--mu-secondary); border-color: var(--mu-secondary); }
-.badge-tertiary  { color: var(--mu-tertiary-inverse);  background-color: var(--mu-tertiary);  border-color: var(--mu-tertiary); }
-.badge-contrast  { color: var(--mu-contrast-inverse);  background-color: var(--mu-contrast);  border-color: var(--mu-contrast); }
-.badge-success   { color: var(--mu-success-inverse);   background-color: var(--mu-success);   border-color: var(--mu-success); }
-.badge-info      { color: var(--mu-info-inverse);      background-color: var(--mu-info);      border-color: var(--mu-info); }
-.badge-warning   { color: var(--mu-warning-inverse);   background-color: var(--mu-warning);   border-color: var(--mu-warning); }
-.badge-error     { color: var(--mu-error-inverse);     background-color: var(--mu-error);     border-color: var(--mu-error); }
-.badge-accent    { color: var(--mu-accent-inverse);    background-color: var(--mu-accent);    border-color: var(--mu-accent); }
-.badge-pop       { color: var(--mu-pop-inverse);       background-color: var(--mu-pop);       border-color: var(--mu-pop); }
-.badge-spark     { color: var(--mu-spark-inverse);     background-color: var(--mu-spark);     border-color: var(--mu-spark); }
+.badge-primary   { color: var(--mu-primary-inverse);   background-color: var(--mu-primary-fill); border-color: var(--mu-primary-fill); }
+.badge-secondary { color: var(--mu-secondary-inverse); background-color: var(--mu-secondary-fill); border-color: var(--mu-secondary-fill); }
+.badge-tertiary  { color: var(--mu-tertiary-inverse);  background-color: var(--mu-tertiary-fill); border-color: var(--mu-tertiary-fill); }
+.badge-contrast  { color: var(--mu-contrast-inverse);  background-color: var(--mu-contrast-fill); border-color: var(--mu-contrast-fill); }
+.badge-success   { color: var(--mu-success-inverse);   background-color: var(--mu-success-fill); border-color: var(--mu-success-fill); }
+.badge-info      { color: var(--mu-info-inverse);      background-color: var(--mu-info-fill); border-color: var(--mu-info-fill); }
+.badge-warning   { color: var(--mu-warning-inverse);   background-color: var(--mu-warning-fill); border-color: var(--mu-warning-fill); }
+.badge-error     { color: var(--mu-error-inverse);     background-color: var(--mu-error-fill); border-color: var(--mu-error-fill); }
+.badge-accent    { color: var(--mu-accent-inverse);    background-color: var(--mu-accent-fill); border-color: var(--mu-accent-fill); }
+.badge-pop       { color: var(--mu-pop-inverse);       background-color: var(--mu-pop-fill); border-color: var(--mu-pop-fill); }
+.badge-spark     { color: var(--mu-spark-inverse);     background-color: var(--mu-spark-fill); border-color: var(--mu-spark-fill); }
 
 .badge-outline { background-color: transparent; }
 .badge-outline.badge-primary   { color: var(--mu-primary); }

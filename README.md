@@ -124,11 +124,11 @@ See [grid example](examples/grid.html).
 33 utility classes for text, background, and border colors:
 
 - `.c-{role}` — text color (`.c-primary`, `.c-success`, …)
-- `.bg-{role}` — background color with automatic inverse text and link color
+- `.bg-{role}` — solid background of the role, with its own inverse text (black or white, chosen by contrast), also on links
 - `.border-{role}` — border color
-- `.c-inverse` — white/black text for use on filled backgrounds
+- `.c-inverse` — inverse text of the primary color, for text on its solid fill
 
-On `<nav>` or its parent (e.g. `<header>`), `.bg-*` classes also apply a gradient.
+On `<nav>` or its parent (e.g. `<header>`), `.bg-*` classes also apply a gradient, computed by the build and checked for contrast like the solid background (the parent needs `:has()`; older browsers keep the solid background).
 
 ### Positioning
 

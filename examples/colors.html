@@ -112,7 +112,7 @@
 		<!-- Color swatches -->
 		<section>
 			<h2>Color roles</h2>
-			<p>Each role provides a base color, a background tint, a hover shade, and a focus ring. Toggle dark mode to see how they adapt.</p>
+			<p>Each role provides a text color, a light background tint, a solid fill with its inverse text, a hover shade, and a focus ring. Toggle dark mode to see how they adapt.</p>
 
 			<table class="">
 				<thead>
@@ -120,6 +120,7 @@
 						<th>Role</th>
 						<th>Base</th>
 						<th>Background</th>
+						<th>Fill</th>
 						<th>Hover</th>
 						<th>Focus</th>
 						<th>Inverse</th>
@@ -130,6 +131,7 @@
 						<td><strong>primary</strong></td>
 						<td><span class="swatch" style="background:var(--mu-primary)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-primary-background)"></span></td>
+						<td><span class="swatch" style="background:var(--mu-primary-fill)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-primary-hover)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-primary-focus)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-primary-inverse); border: 1px solid var(--mu-muted-border-color)"></span></td>
@@ -138,6 +140,7 @@
 						<td><strong>secondary</strong></td>
 						<td><span class="swatch" style="background:var(--mu-secondary)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-secondary-background)"></span></td>
+						<td><span class="swatch" style="background:var(--mu-secondary-fill)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-secondary-hover)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-secondary-focus)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-secondary-inverse); border: 1px solid var(--mu-muted-border-color)"></span></td>
@@ -146,6 +149,7 @@
 						<td><strong>tertiary</strong></td>
 						<td><span class="swatch" style="background:var(--mu-tertiary)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-tertiary-background)"></span></td>
+						<td><span class="swatch" style="background:var(--mu-tertiary-fill)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-tertiary-hover)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-tertiary-focus)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-tertiary-inverse); border: 1px solid var(--mu-muted-border-color)"></span></td>
@@ -154,6 +158,7 @@
 						<td><strong>contrast</strong></td>
 						<td><span class="swatch" style="background:var(--mu-contrast)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-contrast-background)"></span></td>
+						<td><span class="swatch" style="background:var(--mu-contrast-fill)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-contrast-hover)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-contrast-focus)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-contrast-inverse); border: 1px solid var(--mu-muted-border-color)"></span></td>
@@ -162,6 +167,7 @@
 						<td><strong>accent</strong></td>
 						<td><span class="swatch" style="background:var(--mu-accent)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-accent-background)"></span></td>
+						<td><span class="swatch" style="background:var(--mu-accent-fill)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-accent-hover)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-accent-focus)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-accent-inverse); border: 1px solid var(--mu-muted-border-color)"></span></td>
@@ -170,6 +176,7 @@
 						<td><strong>success</strong></td>
 						<td><span class="swatch" style="background:var(--mu-success)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-success-background)"></span></td>
+						<td><span class="swatch" style="background:var(--mu-success-fill)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-success-hover)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-success-focus)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-success-inverse); border: 1px solid var(--mu-muted-border-color)"></span></td>
@@ -178,6 +185,7 @@
 						<td><strong>info</strong></td>
 						<td><span class="swatch" style="background:var(--mu-info)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-info-background)"></span></td>
+						<td><span class="swatch" style="background:var(--mu-info-fill)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-info-hover)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-info-focus)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-info-inverse); border: 1px solid var(--mu-muted-border-color)"></span></td>
@@ -186,6 +194,7 @@
 						<td><strong>warning</strong></td>
 						<td><span class="swatch" style="background:var(--mu-warning)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-warning-background)"></span></td>
+						<td><span class="swatch" style="background:var(--mu-warning-fill)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-warning-hover)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-warning-focus)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-warning-inverse); border: 1px solid var(--mu-muted-border-color)"></span></td>
@@ -194,6 +203,7 @@
 						<td><strong>error</strong></td>
 						<td><span class="swatch" style="background:var(--mu-error)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-error-background)"></span></td>
+						<td><span class="swatch" style="background:var(--mu-error-fill)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-error-hover)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-error-focus)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-error-inverse); border: 1px solid var(--mu-muted-border-color)"></span></td>
@@ -202,6 +212,7 @@
 						<td><strong>pop</strong> <small>(lighter accent)</small></td>
 						<td><span class="swatch" style="background:var(--mu-pop)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-pop-background)"></span></td>
+						<td><span class="swatch" style="background:var(--mu-pop-fill)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-pop-hover)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-pop-focus)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-pop-inverse); border: 1px solid var(--mu-muted-border-color)"></span></td>
@@ -210,6 +221,7 @@
 						<td><strong>spark</strong> <small>(lighter contrast)</small></td>
 						<td><span class="swatch" style="background:var(--mu-spark)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-spark-background)"></span></td>
+						<td><span class="swatch" style="background:var(--mu-spark-fill)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-spark-hover)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-spark-focus)"></span></td>
 						<td><span class="swatch" style="background:var(--mu-spark-inverse); border: 1px solid var(--mu-muted-border-color)"></span></td>
@@ -479,34 +491,24 @@
 			</p>
 
 			<h3>Text color inverse <code>.c-inverse</code></h3>
-			<p>For readable text on filled backgrounds — typically white or black.</p>
+			<p>Inverse text of the primary color, for text on its solid fill. The <code>.bg-*</code> classes already set the inverse text of their own role.</p>
 			<p>
-				<span class="util-demo bg-primary c-inverse">Primary</span>
-				<span class="util-demo bg-secondary c-inverse">Secondary</span>
-				<span class="util-demo bg-tertiary c-inverse">Tertiary</span>
-				<span class="util-demo bg-contrast c-inverse">Contrast</span>
-				<span class="util-demo bg-accent c-inverse">Accent</span>
-				<span class="util-demo bg-success c-inverse">Success</span>
-				<span class="util-demo bg-info c-inverse">Info</span>
-				<span class="util-demo bg-warning c-inverse">Warning</span>
-				<span class="util-demo bg-error c-inverse">Error</span>
-				<span class="util-demo bg-pop c-inverse">Pop</span>
-				<span class="util-demo bg-spark c-inverse">Spark</span>
+				<span class="util-demo c-inverse" style="background-color: var(--mu-primary-fill)">Primary</span>
 			</p>
 
 			<h3>Background <code>.bg-*</code></h3>
 			<p>
-				<span class="util-demo bg-primary" style="color:var(--mu-primary-inverse)">Primary</span>
-				<span class="util-demo bg-secondary" style="color:var(--mu-secondary-inverse)">Secondary</span>
-				<span class="util-demo bg-tertiary" style="color:var(--mu-tertiary-inverse)">Tertiary</span>
-				<span class="util-demo bg-contrast" style="color:var(--mu-contrast-inverse)">Contrast</span>
-				<span class="util-demo bg-accent" style="color:var(--mu-accent-inverse)">Accent</span>
-				<span class="util-demo bg-success" style="color:var(--mu-success-inverse)">Success</span>
-				<span class="util-demo bg-info" style="color:var(--mu-info-inverse)">Info</span>
-				<span class="util-demo bg-warning" style="color:var(--mu-warning-inverse)">Warning</span>
-				<span class="util-demo bg-error" style="color:var(--mu-error-inverse)">Error</span>
-				<span class="util-demo bg-pop" style="color:var(--mu-pop-inverse)">Pop</span>
-				<span class="util-demo bg-spark" style="color:var(--mu-spark-inverse)">Spark</span>
+				<span class="util-demo bg-primary">Primary</span>
+				<span class="util-demo bg-secondary">Secondary</span>
+				<span class="util-demo bg-tertiary">Tertiary</span>
+				<span class="util-demo bg-contrast">Contrast</span>
+				<span class="util-demo bg-accent">Accent</span>
+				<span class="util-demo bg-success">Success</span>
+				<span class="util-demo bg-info">Info</span>
+				<span class="util-demo bg-warning">Warning</span>
+				<span class="util-demo bg-error">Error</span>
+				<span class="util-demo bg-pop">Pop</span>
+				<span class="util-demo bg-spark">Spark</span>
 			</p>
 
 			<h3>Border <code>.border-*</code></h3>

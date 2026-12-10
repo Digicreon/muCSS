@@ -21,8 +21,8 @@ button,
 [type=reset],
 [type=button],
 [role=button] {
-	--mu-background-color: var(--mu-primary-background);
-	--mu-border-color: var(--mu-primary-border);
+	--mu-background-color: var(--mu-primary-fill);
+	--mu-border-color: var(--mu-primary-fill);
 	--mu-color: var(--mu-primary-inverse);
 	--mu-box-shadow: var(--mu-button-box-shadow, 0 0 0 rgba(0, 0, 0, 0));
 	padding: var(--mu-form-element-spacing-vertical) var(--mu-form-element-spacing-horizontal);
@@ -63,8 +63,8 @@ button:focus,
 [role=button]:hover,
 [role=button]:active,
 [role=button]:focus {
-	--mu-background-color: var(--mu-primary-hover-background);
-	--mu-border-color: var(--mu-primary-hover-border);
+	--mu-background-color: var(--mu-primary-fill-hover);
+	--mu-border-color: var(--mu-primary-fill-hover);
 	--mu-box-shadow: var(--mu-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0));
 	--mu-color: var(--mu-primary-inverse);
 }
@@ -92,8 +92,8 @@ button.secondary,
 [type=button].secondary,
 [role=button].secondary,
 [type=reset] {
-	--mu-background-color: var(--mu-secondary-background);
-	--mu-border-color: var(--mu-secondary-border);
+	--mu-background-color: var(--mu-secondary-fill);
+	--mu-border-color: var(--mu-secondary-fill);
 	--mu-color: var(--mu-secondary-inverse);
 	cursor: pointer;
 }
@@ -117,8 +117,8 @@ button.secondary:focus,
 [type=reset]:hover,
 [type=reset]:active,
 [type=reset]:focus {
-	--mu-background-color: var(--mu-secondary-hover-background);
-	--mu-border-color: var(--mu-secondary-hover-border);
+	--mu-background-color: var(--mu-secondary-fill-hover);
+	--mu-border-color: var(--mu-secondary-fill-hover);
 	--mu-color: var(--mu-secondary-inverse);
 }
 button.secondary:focus,
@@ -138,8 +138,8 @@ button.contrast,
 [type=submit].contrast,
 [type=button].contrast,
 [role=button].contrast {
-	--mu-background-color: var(--mu-contrast-background);
-	--mu-border-color: var(--mu-contrast-border);
+	--mu-background-color: var(--mu-contrast-fill);
+	--mu-border-color: var(--mu-contrast-fill);
 	--mu-color: var(--mu-contrast-inverse);
 }
 button.contrast[aria-current]:not([aria-current=false]),
@@ -158,8 +158,8 @@ button.contrast:focus,
 [role=button].contrast:hover,
 [role=button].contrast:active,
 [role=button].contrast:focus {
-	--mu-background-color: var(--mu-contrast-hover-background);
-	--mu-border-color: var(--mu-contrast-hover-border);
+	--mu-background-color: var(--mu-contrast-fill-hover);
+	--mu-border-color: var(--mu-contrast-fill-hover);
 	--mu-color: var(--mu-contrast-inverse);
 }
 button.contrast:focus,
@@ -282,8 +282,8 @@ fieldset[disabled] [role=button] {
 
 /* @mu-comfort: button of the file fields, in its own rules (an unknown pseudo-element invalidates the whole list) */
 [type=file]::file-selector-button {
-	--mu-background-color: var(--mu-secondary-background);
-	--mu-border-color: var(--mu-secondary-border);
+	--mu-background-color: var(--mu-secondary-fill);
+	--mu-border-color: var(--mu-secondary-fill);
 	--mu-color: var(--mu-secondary-inverse);
 	--mu-box-shadow: var(--mu-button-box-shadow, 0 0 0 rgba(0, 0, 0, 0));
 	padding: var(--mu-form-element-spacing-vertical) var(--mu-form-element-spacing-horizontal);
@@ -308,8 +308,8 @@ fieldset[disabled] [role=button] {
 [type=file]::file-selector-button:hover,
 [type=file]::file-selector-button:active,
 [type=file]::file-selector-button:focus {
-	--mu-background-color: var(--mu-secondary-hover-background);
-	--mu-border-color: var(--mu-secondary-hover-border);
+	--mu-background-color: var(--mu-secondary-fill-hover);
+	--mu-border-color: var(--mu-secondary-fill-hover);
 }
 /* @mu-comfort */
 [type=file]::file-selector-button:focus {
@@ -319,9 +319,9 @@ fieldset[disabled] [role=button] {
 	[type=file]::-webkit-file-upload-button {
 		margin-right: calc(var(--mu-spacing) / 2);
 		padding: calc(var(--mu-form-element-spacing-vertical) * 0.5) var(--mu-form-element-spacing-horizontal);
-		border: var(--mu-border-width) solid var(--mu-secondary-border);
+		border: var(--mu-border-width) solid var(--mu-secondary-fill);
 		border-radius: var(--mu-border-radius);
-		background-color: var(--mu-secondary-background);
+		background-color: var(--mu-secondary-fill);
 		color: var(--mu-secondary-inverse);
 		font-size: 1rem;
 		line-height: var(--mu-line-height);
@@ -378,123 +378,123 @@ fieldset[disabled] [role=button] {
 
 /* Roles — filled */
 .btn-primary {
-	background-color: var(--mu-primary);
-	border-color: var(--mu-primary);
+	background-color: var(--mu-primary-fill);
+	border-color: var(--mu-primary-fill);
 	color: var(--mu-primary-inverse);
 }
 .btn-primary:hover {
-	background-color: var(--mu-primary-hover);
-	border-color: var(--mu-primary-hover);
+	background-color: var(--mu-primary-fill-hover);
+	border-color: var(--mu-primary-fill-hover);
 }
 .btn-primary:focus-visible { outline-color: var(--mu-primary-focus); }
 
 .btn-secondary {
-	background-color: var(--mu-secondary);
-	border-color: var(--mu-secondary);
+	background-color: var(--mu-secondary-fill);
+	border-color: var(--mu-secondary-fill);
 	color: var(--mu-secondary-inverse);
 }
 .btn-secondary:hover {
-	background-color: var(--mu-secondary-hover);
-	border-color: var(--mu-secondary-hover);
+	background-color: var(--mu-secondary-fill-hover);
+	border-color: var(--mu-secondary-fill-hover);
 }
 .btn-secondary:focus-visible { outline-color: var(--mu-secondary-focus); }
 
 .btn-tertiary {
-	background-color: var(--mu-tertiary);
-	border-color: var(--mu-tertiary);
+	background-color: var(--mu-tertiary-fill);
+	border-color: var(--mu-tertiary-fill);
 	color: var(--mu-tertiary-inverse);
 }
 .btn-tertiary:hover {
-	background-color: var(--mu-tertiary-hover);
-	border-color: var(--mu-tertiary-hover);
+	background-color: var(--mu-tertiary-fill-hover);
+	border-color: var(--mu-tertiary-fill-hover);
 }
 .btn-tertiary:focus-visible { outline-color: var(--mu-tertiary-focus); }
 
 .btn-contrast {
-	background-color: var(--mu-contrast);
-	border-color: var(--mu-contrast);
+	background-color: var(--mu-contrast-fill);
+	border-color: var(--mu-contrast-fill);
 	color: var(--mu-contrast-inverse);
 }
 .btn-contrast:hover {
-	background-color: var(--mu-contrast-hover);
-	border-color: var(--mu-contrast-hover);
+	background-color: var(--mu-contrast-fill-hover);
+	border-color: var(--mu-contrast-fill-hover);
 }
 .btn-contrast:focus-visible { outline-color: var(--mu-contrast-focus); }
 
 .btn-success {
-	background-color: var(--mu-success);
-	border-color: var(--mu-success);
+	background-color: var(--mu-success-fill);
+	border-color: var(--mu-success-fill);
 	color: var(--mu-success-inverse);
 }
 .btn-success:hover {
-	background-color: var(--mu-success-hover);
-	border-color: var(--mu-success-hover);
+	background-color: var(--mu-success-fill-hover);
+	border-color: var(--mu-success-fill-hover);
 }
 .btn-success:focus-visible { outline-color: var(--mu-success-focus); }
 
 .btn-info {
-	background-color: var(--mu-info);
-	border-color: var(--mu-info);
+	background-color: var(--mu-info-fill);
+	border-color: var(--mu-info-fill);
 	color: var(--mu-info-inverse);
 }
 .btn-info:hover {
-	background-color: var(--mu-info-hover);
-	border-color: var(--mu-info-hover);
+	background-color: var(--mu-info-fill-hover);
+	border-color: var(--mu-info-fill-hover);
 }
 .btn-info:focus-visible { outline-color: var(--mu-info-focus); }
 
 .btn-warning {
-	background-color: var(--mu-warning);
-	border-color: var(--mu-warning);
+	background-color: var(--mu-warning-fill);
+	border-color: var(--mu-warning-fill);
 	color: var(--mu-warning-inverse);
 }
 .btn-warning:hover {
-	background-color: var(--mu-warning-hover);
-	border-color: var(--mu-warning-hover);
+	background-color: var(--mu-warning-fill-hover);
+	border-color: var(--mu-warning-fill-hover);
 }
 .btn-warning:focus-visible { outline-color: var(--mu-warning-focus); }
 
 .btn-error {
-	background-color: var(--mu-error);
-	border-color: var(--mu-error);
+	background-color: var(--mu-error-fill);
+	border-color: var(--mu-error-fill);
 	color: var(--mu-error-inverse);
 }
 .btn-error:hover {
-	background-color: var(--mu-error-hover);
-	border-color: var(--mu-error-hover);
+	background-color: var(--mu-error-fill-hover);
+	border-color: var(--mu-error-fill-hover);
 }
 .btn-error:focus-visible { outline-color: var(--mu-error-focus); }
 
 .btn-accent {
-	background-color: var(--mu-accent);
-	border-color: var(--mu-accent);
+	background-color: var(--mu-accent-fill);
+	border-color: var(--mu-accent-fill);
 	color: var(--mu-accent-inverse);
 }
 .btn-accent:hover {
-	background-color: var(--mu-accent-hover);
-	border-color: var(--mu-accent-hover);
+	background-color: var(--mu-accent-fill-hover);
+	border-color: var(--mu-accent-fill-hover);
 }
 .btn-accent:focus-visible { outline-color: var(--mu-accent-focus); }
 
 .btn-pop {
-	background-color: var(--mu-pop);
-	border-color: var(--mu-pop);
+	background-color: var(--mu-pop-fill);
+	border-color: var(--mu-pop-fill);
 	color: var(--mu-pop-inverse);
 }
 .btn-pop:hover {
-	background-color: var(--mu-pop-hover);
-	border-color: var(--mu-pop-hover);
+	background-color: var(--mu-pop-fill-hover);
+	border-color: var(--mu-pop-fill-hover);
 }
 .btn-pop:focus-visible { outline-color: var(--mu-pop-focus); }
 
 .btn-spark {
-	background-color: var(--mu-spark);
-	border-color: var(--mu-spark);
+	background-color: var(--mu-spark-fill);
+	border-color: var(--mu-spark-fill);
 	color: var(--mu-spark-inverse);
 }
 .btn-spark:hover {
-	background-color: var(--mu-spark-hover);
-	border-color: var(--mu-spark-hover);
+	background-color: var(--mu-spark-fill-hover);
+	border-color: var(--mu-spark-fill-hover);
 }
 .btn-spark:focus-visible { outline-color: var(--mu-spark-focus); }
 
@@ -513,17 +513,17 @@ fieldset[disabled] [role=button] {
 .btn-outline.btn-accent    { color: var(--mu-accent);    border-color: var(--mu-accent); }
 .btn-outline.btn-pop       { color: var(--mu-pop);       border-color: var(--mu-pop); }
 .btn-outline.btn-spark     { color: var(--mu-spark);     border-color: var(--mu-spark); }
-.btn-outline.btn-primary:hover   { background-color: var(--mu-primary);   color: var(--mu-primary-inverse); }
-.btn-outline.btn-secondary:hover { background-color: var(--mu-secondary); color: var(--mu-secondary-inverse); }
-.btn-outline.btn-tertiary:hover  { background-color: var(--mu-tertiary);  color: var(--mu-tertiary-inverse); }
-.btn-outline.btn-contrast:hover  { background-color: var(--mu-contrast);  color: var(--mu-contrast-inverse); }
-.btn-outline.btn-success:hover   { background-color: var(--mu-success);   color: var(--mu-success-inverse); }
-.btn-outline.btn-info:hover      { background-color: var(--mu-info);      color: var(--mu-info-inverse); }
-.btn-outline.btn-warning:hover   { background-color: var(--mu-warning);   color: var(--mu-warning-inverse); }
-.btn-outline.btn-error:hover     { background-color: var(--mu-error);     color: var(--mu-error-inverse); }
-.btn-outline.btn-accent:hover    { background-color: var(--mu-accent);    color: var(--mu-accent-inverse); }
-.btn-outline.btn-pop:hover       { background-color: var(--mu-pop);       color: var(--mu-pop-inverse); }
-.btn-outline.btn-spark:hover     { background-color: var(--mu-spark);     color: var(--mu-spark-inverse); }
+.btn-outline.btn-primary:hover   { background-color: var(--mu-primary-fill);   color: var(--mu-primary-inverse); }
+.btn-outline.btn-secondary:hover { background-color: var(--mu-secondary-fill); color: var(--mu-secondary-inverse); }
+.btn-outline.btn-tertiary:hover  { background-color: var(--mu-tertiary-fill);  color: var(--mu-tertiary-inverse); }
+.btn-outline.btn-contrast:hover  { background-color: var(--mu-contrast-fill);  color: var(--mu-contrast-inverse); }
+.btn-outline.btn-success:hover   { background-color: var(--mu-success-fill);   color: var(--mu-success-inverse); }
+.btn-outline.btn-info:hover      { background-color: var(--mu-info-fill);      color: var(--mu-info-inverse); }
+.btn-outline.btn-warning:hover   { background-color: var(--mu-warning-fill);   color: var(--mu-warning-inverse); }
+.btn-outline.btn-error:hover     { background-color: var(--mu-error-fill);     color: var(--mu-error-inverse); }
+.btn-outline.btn-accent:hover    { background-color: var(--mu-accent-fill);    color: var(--mu-accent-inverse); }
+.btn-outline.btn-pop:hover       { background-color: var(--mu-pop-fill);       color: var(--mu-pop-inverse); }
+.btn-outline.btn-spark:hover     { background-color: var(--mu-spark-fill);     color: var(--mu-spark-inverse); }
 
 /* Link — looks like a link, no background, no border */
 .btn-link {

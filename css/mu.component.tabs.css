@@ -57,7 +57,7 @@
 }
 .tabs-pills a[aria-selected="true"] {
 	color: var(--mu-primary-inverse);
-	background-color: var(--mu-primary);
+	background-color: var(--mu-primary-fill);
 }
 
 /* Alignment */

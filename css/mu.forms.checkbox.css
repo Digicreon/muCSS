@@ -50,8 +50,8 @@ label:has([type=checkbox], [type=radio]) {
 [type=radio]:checked,
 [type=radio]:checked:active,
 [type=radio]:checked:focus {
-	--mu-background-color: var(--mu-primary-background);
-	--mu-border-color: var(--mu-primary-border);
+	--mu-background-color: var(--mu-primary-fill);
+	--mu-border-color: var(--mu-primary-fill);
 	background-image: var(--mu-icon-checkbox);
 	background-position: center;
 	background-size: 0.75em auto;
@@ -74,8 +74,8 @@ label:has([type=checkbox], [type=radio]) {
 }
 
 [type=checkbox]:indeterminate {
-	--mu-background-color: var(--mu-primary-background);
-	--mu-border-color: var(--mu-primary-border);
+	--mu-background-color: var(--mu-primary-fill);
+	--mu-border-color: var(--mu-primary-fill);
 	background-image: var(--mu-icon-minus);
 	background-position: center;
 	background-size: 0.75em auto;

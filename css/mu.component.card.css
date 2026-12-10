@@ -44,48 +44,59 @@ article > *:last-child:not(header):not(footer) {
  * Colored cards (.card-*)
  */
 .card-primary {
-	--card-color: var(--mu-primary);
 	--card-bg: var(--mu-primary-background);
+	--card-sectioning-bg: var(--mu-primary-background-strong);
+	--card-separator: var(--mu-primary-separator);
 }
 .card-secondary {
-	--card-color: var(--mu-secondary);
 	--card-bg: var(--mu-secondary-background);
+	--card-sectioning-bg: var(--mu-secondary-background-strong);
+	--card-separator: var(--mu-secondary-separator);
 }
 .card-tertiary {
-	--card-color: var(--mu-tertiary);
 	--card-bg: var(--mu-tertiary-background);
+	--card-sectioning-bg: var(--mu-tertiary-background-strong);
+	--card-separator: var(--mu-tertiary-separator);
 }
 .card-contrast {
-	--card-color: var(--mu-contrast);
 	--card-bg: var(--mu-contrast-background);
+	--card-sectioning-bg: var(--mu-contrast-background-strong);
+	--card-separator: var(--mu-contrast-separator);
 }
 .card-success {
-	--card-color: var(--mu-success);
 	--card-bg: var(--mu-success-background);
+	--card-sectioning-bg: var(--mu-success-background-strong);
+	--card-separator: var(--mu-success-separator);
 }
 .card-info {
-	--card-color: var(--mu-info);
 	--card-bg: var(--mu-info-background);
+	--card-sectioning-bg: var(--mu-info-background-strong);
+	--card-separator: var(--mu-info-separator);
 }
 .card-warning {
-	--card-color: var(--mu-warning);
 	--card-bg: var(--mu-warning-background);
+	--card-sectioning-bg: var(--mu-warning-background-strong);
+	--card-separator: var(--mu-warning-separator);
 }
 .card-error {
-	--card-color: var(--mu-error);
 	--card-bg: var(--mu-error-background);
+	--card-sectioning-bg: var(--mu-error-background-strong);
+	--card-separator: var(--mu-error-separator);
 }
 .card-accent {
-	--card-color: var(--mu-accent);
 	--card-bg: var(--mu-accent-background);
+	--card-sectioning-bg: var(--mu-accent-background-strong);
+	--card-separator: var(--mu-accent-separator);
 }
 .card-pop {
-	--card-color: var(--mu-pop);
 	--card-bg: var(--mu-pop-background);
+	--card-sectioning-bg: var(--mu-pop-background-strong);
+	--card-separator: var(--mu-pop-separator);
 }
 .card-spark {
-	--card-color: var(--mu-spark);
 	--card-bg: var(--mu-spark-background);
+	--card-sectioning-bg: var(--mu-spark-background-strong);
+	--card-separator: var(--mu-spark-separator);
 }
 
 article[class*="card-"] {
@@ -93,23 +104,11 @@ article[class*="card-"] {
 }
 article[class*="card-"] > header,
 article[class*="card-"] > footer {
-	background-color: var(--card-bg);
+	background-color: var(--card-sectioning-bg);
 }
 article[class*="card-"] > header {
-	border-bottom-color: var(--card-color);
+	border-bottom-color: var(--card-separator);
 }
 article[class*="card-"] > footer {
-	border-top-color: var(--card-color);
-}
-@supports (color: color-mix(in srgb, red, blue)) {
-	article[class*="card-"] > header,
-	article[class*="card-"] > footer {
-		background-color: color-mix(in srgb, var(--card-color) 12%, var(--card-bg));
-	}
-	article[class*="card-"] > header {
-		border-bottom-color: color-mix(in srgb, var(--card-color) 20%, transparent);
-	}
-	article[class*="card-"] > footer {
-		border-top-color: color-mix(in srgb, var(--card-color) 20%, transparent);
-	}
+	border-top-color: var(--card-separator);
 }
