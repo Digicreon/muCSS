@@ -81,8 +81,9 @@ details[open] > summary::after {
 	float: left;
 	background-position: left center;
 }
-details summary[role=button]:not(.outline)::after {
-	filter: brightness(0) invert(1);
+/* the chevron takes the text color of the button (see mu.component.button.css) */
+details summary[role=button]::after {
+	filter: var(--mu-icon-filter);
 }
 
 /**

@@ -59,6 +59,16 @@
 		</section>
 
 		<section>
+			<h2>Cancel</h2>
+			<p>Next to a submit button: <code>.btn-cancel</code> (a secondary outline); <code>type="reset"</code> buttons look the same.</p>
+			<p>
+				<button>Save</button>
+				<button class="btn-cancel">Cancel</button>
+				<button type="reset">Reset</button>
+			</p>
+		</section>
+
+		<section>
 			<h2>Link style</h2>
 			<p>
 				<button class="btn btn-link">Link button</button>
@@ -77,10 +87,14 @@
 		<section>
 			<h2>Disabled</h2>
 			<p>
-				<button class="btn btn-primary" aria-disabled="true">Disabled</button>
-				<button class="btn btn-outline btn-primary" aria-disabled="true">Disabled outline</button>
-				<button class="btn btn-success" aria-disabled="true">Disabled</button>
-				<button class="btn btn-outline btn-error" aria-disabled="true">Disabled outline</button>
+				<button disabled>Disabled</button>
+				<button class="btn-outline" disabled>Disabled outline</button>
+				<button class="btn-success" disabled>Disabled</button>
+				<button class="btn-outline btn-error" disabled>Disabled outline</button>
+			</p>
+			<p>A link cannot be disabled: <code>aria-disabled="true"</code> removes its pointer events.</p>
+			<p>
+				<a href="#" class="btn btn-primary" aria-disabled="true">Disabled link</a>
 			</p>
 		</section>
 
@@ -102,9 +116,9 @@
 			</p>
 			<p>
 				<div role="group">
-					<button class="outline">PicoCSS Left</button>
-					<button class="outline">PicoCSS Center</button>
-					<button class="outline">PicoCSS Right</button>
+					<button class="btn-outline btn-secondary">Day</button>
+					<button class="btn-outline btn-secondary">Week</button>
+					<button class="btn-outline btn-secondary">Month</button>
 				</div>
 			</p>
 		</section>

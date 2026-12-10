@@ -206,7 +206,6 @@ fieldset[disabled] input,
 fieldset[disabled] select,
 fieldset[disabled] textarea {
 	opacity: var(--mu-form-element-disabled-opacity);
-	pointer-events: none;
 }
 
 label[aria-disabled=true] input[disabled] {
@@ -664,13 +663,46 @@ input[type=search][type][aria-invalid=true] {
 }
 /* Focus ring around the whole group; without :has(), each field and button keeps its own ring */
 @supports selector(:has(*)) {
-	[role=search]:has(button.secondary:focus, [type=submit].secondary:focus, [type=button].secondary:focus, [role=button].secondary:focus),
-	[role=group]:has(button.secondary:focus, [type=submit].secondary:focus, [type=button].secondary:focus, [role=button].secondary:focus) {
+	/* colored buttons: the ring takes their color */
+	[role=search]:has(.btn-secondary:focus),
+	[role=group]:has(.btn-secondary:focus) {
 		--mu-group-box-shadow-focus-with-button: 0 0 0 var(--mu-outline-width) var(--mu-secondary-focus);
 	}
-	[role=search]:has(button.contrast:focus, [type=submit].contrast:focus, [type=button].contrast:focus, [role=button].contrast:focus),
-	[role=group]:has(button.contrast:focus, [type=submit].contrast:focus, [type=button].contrast:focus, [role=button].contrast:focus) {
+	[role=search]:has(.btn-tertiary:focus),
+	[role=group]:has(.btn-tertiary:focus) {
+		--mu-group-box-shadow-focus-with-button: 0 0 0 var(--mu-outline-width) var(--mu-tertiary-focus);
+	}
+	[role=search]:has(.btn-contrast:focus),
+	[role=group]:has(.btn-contrast:focus) {
 		--mu-group-box-shadow-focus-with-button: 0 0 0 var(--mu-outline-width) var(--mu-contrast-focus);
+	}
+	[role=search]:has(.btn-spark:focus),
+	[role=group]:has(.btn-spark:focus) {
+		--mu-group-box-shadow-focus-with-button: 0 0 0 var(--mu-outline-width) var(--mu-spark-focus);
+	}
+	[role=search]:has(.btn-accent:focus),
+	[role=group]:has(.btn-accent:focus) {
+		--mu-group-box-shadow-focus-with-button: 0 0 0 var(--mu-outline-width) var(--mu-accent-focus);
+	}
+	[role=search]:has(.btn-pop:focus),
+	[role=group]:has(.btn-pop:focus) {
+		--mu-group-box-shadow-focus-with-button: 0 0 0 var(--mu-outline-width) var(--mu-pop-focus);
+	}
+	[role=search]:has(.btn-success:focus),
+	[role=group]:has(.btn-success:focus) {
+		--mu-group-box-shadow-focus-with-button: 0 0 0 var(--mu-outline-width) var(--mu-success-focus);
+	}
+	[role=search]:has(.btn-info:focus),
+	[role=group]:has(.btn-info:focus) {
+		--mu-group-box-shadow-focus-with-button: 0 0 0 var(--mu-outline-width) var(--mu-info-focus);
+	}
+	[role=search]:has(.btn-warning:focus),
+	[role=group]:has(.btn-warning:focus) {
+		--mu-group-box-shadow-focus-with-button: 0 0 0 var(--mu-outline-width) var(--mu-warning-focus);
+	}
+	[role=search]:has(.btn-error:focus),
+	[role=group]:has(.btn-error:focus) {
+		--mu-group-box-shadow-focus-with-button: 0 0 0 var(--mu-outline-width) var(--mu-error-focus);
 	}
 	[role=search]:has(button:focus, [type=submit]:focus, [type=button]:focus, [role=button]:focus),
 	[role=group]:has(button:focus, [type=submit]:focus, [type=button]:focus, [role=button]:focus) {
@@ -725,7 +757,7 @@ input[type=search][type][aria-invalid=true] {
  * The group uses margin-left: calc(border-width * -1) to overlap adjacent borders,
  * but user-agent button margins can prevent exact overlap.
  * Fix: reset margins on all group children, and remove the inner left border
- * on non-first outline buttons (.outline and .btn-outline).
+ * on non-first outline buttons (.btn-outline, .btn-cancel, [type=reset]).
  */
 [role=group] > button,
 [role=group] > [type=submit],
@@ -734,17 +766,17 @@ input[type=search][type][aria-invalid=true] {
 [role=group] > [role=button] {
 	margin: 0;
 }
-[role=group] > .outline:not(:first-child),
-[role=group] > .btn-outline:not(:first-child) {
+[role=group] > .btn-outline:not(:first-child),
+[role=group] > .btn-cancel:not(:first-child),
+[role=group] > [type=reset]:not(:first-child) {
 	border-left-width: 0;
 }
 /* Filled buttons in groups: add subtle separator (border-color matches background by default) */
-[role=group] > button:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link),
-[role=group] > [type=submit]:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link),
-[role=group] > [type=button]:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link),
-[role=group] > [type=reset]:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link),
-[role=group] > [role=button]:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link),
-[role=group] > .btn:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link) {
+[role=group] > button:not(:first-child):not(.btn-outline):not(.btn-cancel):not(.btn-link),
+[role=group] > [type=submit]:not(:first-child):not(.btn-outline):not(.btn-cancel):not(.btn-link),
+[role=group] > [type=button]:not(:first-child):not(.btn-outline):not(.btn-cancel):not(.btn-link),
+[role=group] > [role=button]:not(:first-child):not(.btn-outline):not(.btn-cancel):not(.btn-link),
+[role=group] > .btn:not(:first-child):not(.btn-outline):not(.btn-cancel):not(.btn-link) {
 	border-left-color: rgba(0, 0, 0, 0.2);
 }
 
@@ -800,18 +832,18 @@ input[type=search][type][aria-invalid=true] {
 	margin-right: calc(var(--mu-border-width) * -1);
 	margin-left: 0;
 }
-[dir=rtl] [role=group] > .outline:not(:first-child),
-[dir=rtl] [role=group] > .btn-outline:not(:first-child) {
+[dir=rtl] [role=group] > .btn-outline:not(:first-child),
+[dir=rtl] [role=group] > .btn-cancel:not(:first-child),
+[dir=rtl] [role=group] > [type=reset]:not(:first-child) {
 	border-right-width: 0;
 	border-left-width: var(--mu-border-width);
 }
 /* transparent: the background shows through, as the border color matches it */
-[dir=rtl] [role=group] > button:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link),
-[dir=rtl] [role=group] > [type=submit]:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link),
-[dir=rtl] [role=group] > [type=button]:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link),
-[dir=rtl] [role=group] > [type=reset]:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link),
-[dir=rtl] [role=group] > [role=button]:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link),
-[dir=rtl] [role=group] > .btn:not(:first-child):not(.outline):not(.btn-outline):not(.btn-link) {
+[dir=rtl] [role=group] > button:not(:first-child):not(.btn-outline):not(.btn-cancel):not(.btn-link),
+[dir=rtl] [role=group] > [type=submit]:not(:first-child):not(.btn-outline):not(.btn-cancel):not(.btn-link),
+[dir=rtl] [role=group] > [type=button]:not(:first-child):not(.btn-outline):not(.btn-cancel):not(.btn-link),
+[dir=rtl] [role=group] > [role=button]:not(:first-child):not(.btn-outline):not(.btn-cancel):not(.btn-link),
+[dir=rtl] [role=group] > .btn:not(:first-child):not(.btn-outline):not(.btn-cancel):not(.btn-link) {
 	border-right-color: rgba(0, 0, 0, 0.2);
 	border-left-color: transparent;
 }

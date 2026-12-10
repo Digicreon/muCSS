@@ -34,6 +34,7 @@ final class MuTheme {
 		'fill'              => '-fill',
 		'fill-hover'        => '-fill-hover',
 		'inverse'           => '-inverse',
+		'inverse-filter'    => '-inverse-filter',
 		'background'        => '-background',
 		'background-strong' => '-background-strong',
 		'separator'         => '-separator',
@@ -158,6 +159,13 @@ final class MuTheme {
 			$out['roles'][$role] = self::role($source, $fill, $out['colors'], $out['internal'], $role, $rules);
 		}
 		$out['families']['neutral'] = $neutralFamily;
+
+		// filter that gives the inverse color to the icons of a solid background (the icons are grey images)
+		foreach ($out['roles'] as $role => $byMode) {
+			foreach (self::MODES as $mode) {
+				$out['roles'][$role][$mode]['inverse-filter'] = (MuColor::luminance($byMode[$mode]['inverse']) > 0.18) ? 'brightness(0) invert(1)' : 'brightness(0)';
+			}
+		}
 
 		// colors that come from the roles
 		foreach (self::MODES as $mode) {

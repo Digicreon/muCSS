@@ -11,9 +11,6 @@
 a {
 	--mu-text-decoration: underline;
 }
-a.secondary, a.contrast {
-	--mu-text-decoration: underline;
-}
 
 /* The role=button links are restyled by the buttons */
 a,
@@ -49,39 +46,6 @@ a:focus,
 [role=link]:focus-visible {
 	box-shadow: 0 0 0 var(--mu-outline-width) var(--mu-primary-focus);
 }
-a.secondary,
-[role=link].secondary {
-	--mu-color: var(--mu-secondary);
-	--mu-underline: var(--mu-secondary-underline);
-}
-a.secondary[aria-current]:not([aria-current=false]),
-a.secondary:hover,
-a.secondary:active,
-a.secondary:focus,
-[role=link].secondary[aria-current]:not([aria-current=false]),
-[role=link].secondary:hover,
-[role=link].secondary:active,
-[role=link].secondary:focus {
-	--mu-color: var(--mu-secondary-hover);
-	--mu-underline: var(--mu-secondary-hover);
-}
-a.contrast,
-[role=link].contrast {
-	--mu-color: var(--mu-contrast);
-	--mu-underline: var(--mu-contrast-underline);
-}
-a.contrast[aria-current]:not([aria-current=false]),
-a.contrast:hover,
-a.contrast:active,
-a.contrast:focus,
-[role=link].contrast[aria-current]:not([aria-current=false]),
-[role=link].contrast:hover,
-[role=link].contrast:active,
-[role=link].contrast:focus {
-	--mu-color: var(--mu-contrast-hover);
-	--mu-underline: var(--mu-contrast-hover);
-}
-
 a[role=button] {
 	display: inline-block;
 }

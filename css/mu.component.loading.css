@@ -41,12 +41,14 @@ a[aria-busy=true] {
 	pointer-events: none;
 }
 
-button[aria-busy=true]:not(.outline)::before,
-[type=submit][aria-busy=true]:not(.outline)::before,
-[type=button][aria-busy=true]:not(.outline)::before,
-[type=reset][aria-busy=true]:not(.outline)::before,
-[role=button][aria-busy=true]:not(.outline)::before {
-	filter: brightness(0) invert(1);
+/* the indicator takes the text color of the button (see mu.component.button.css) */
+button[aria-busy=true]::before,
+[type=submit][aria-busy=true]::before,
+[type=button][aria-busy=true]::before,
+[type=reset][aria-busy=true]::before,
+[role=button][aria-busy=true]::before,
+.btn[aria-busy=true]::before {
+	filter: var(--mu-icon-filter);
 }
 
 /* Busy element with a tooltip: the indicator takes the place of the tooltip (both use ::before) */

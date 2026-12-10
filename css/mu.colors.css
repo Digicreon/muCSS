@@ -15,6 +15,29 @@
 .c-pop       { color: var(--mu-pop); }
 .c-spark     { color: var(--mu-spark); }
 
+/* On a link, the underline and the hover follow the color */
+a.c-primary, [role=link].c-primary { --mu-color: var(--mu-primary); --mu-underline: var(--mu-primary-underline); color: var(--mu-color); }
+a.c-secondary, [role=link].c-secondary { --mu-color: var(--mu-secondary); --mu-underline: var(--mu-secondary-underline); color: var(--mu-color); }
+a.c-tertiary, [role=link].c-tertiary { --mu-color: var(--mu-tertiary); --mu-underline: var(--mu-tertiary-underline); color: var(--mu-color); }
+a.c-contrast, [role=link].c-contrast { --mu-color: var(--mu-contrast); --mu-underline: var(--mu-contrast-underline); color: var(--mu-color); }
+a.c-accent, [role=link].c-accent { --mu-color: var(--mu-accent); --mu-underline: var(--mu-accent-underline); color: var(--mu-color); }
+a.c-success, [role=link].c-success { --mu-color: var(--mu-success); --mu-underline: var(--mu-success-underline); color: var(--mu-color); }
+a.c-info, [role=link].c-info { --mu-color: var(--mu-info); --mu-underline: var(--mu-info-underline); color: var(--mu-color); }
+a.c-warning, [role=link].c-warning { --mu-color: var(--mu-warning); --mu-underline: var(--mu-warning-underline); color: var(--mu-color); }
+a.c-error, [role=link].c-error { --mu-color: var(--mu-error); --mu-underline: var(--mu-error-underline); color: var(--mu-color); }
+a.c-pop, [role=link].c-pop { --mu-color: var(--mu-pop); --mu-underline: var(--mu-pop-underline); color: var(--mu-color); }
+a.c-spark, [role=link].c-spark { --mu-color: var(--mu-spark); --mu-underline: var(--mu-spark-underline); color: var(--mu-color); }
+a.c-primary:hover, a.c-primary:active, a.c-primary:focus, a.c-primary[aria-current]:not([aria-current=false]), [role=link].c-primary:hover, [role=link].c-primary:active, [role=link].c-primary:focus, [role=link].c-primary[aria-current]:not([aria-current=false]) { --mu-color: var(--mu-primary-hover); --mu-underline: var(--mu-primary-hover); }
+a.c-secondary:hover, a.c-secondary:active, a.c-secondary:focus, a.c-secondary[aria-current]:not([aria-current=false]), [role=link].c-secondary:hover, [role=link].c-secondary:active, [role=link].c-secondary:focus, [role=link].c-secondary[aria-current]:not([aria-current=false]) { --mu-color: var(--mu-secondary-hover); --mu-underline: var(--mu-secondary-hover); }
+a.c-tertiary:hover, a.c-tertiary:active, a.c-tertiary:focus, a.c-tertiary[aria-current]:not([aria-current=false]), [role=link].c-tertiary:hover, [role=link].c-tertiary:active, [role=link].c-tertiary:focus, [role=link].c-tertiary[aria-current]:not([aria-current=false]) { --mu-color: var(--mu-tertiary-hover); --mu-underline: var(--mu-tertiary-hover); }
+a.c-contrast:hover, a.c-contrast:active, a.c-contrast:focus, a.c-contrast[aria-current]:not([aria-current=false]), [role=link].c-contrast:hover, [role=link].c-contrast:active, [role=link].c-contrast:focus, [role=link].c-contrast[aria-current]:not([aria-current=false]) { --mu-color: var(--mu-contrast-hover); --mu-underline: var(--mu-contrast-hover); }
+a.c-accent:hover, a.c-accent:active, a.c-accent:focus, a.c-accent[aria-current]:not([aria-current=false]), [role=link].c-accent:hover, [role=link].c-accent:active, [role=link].c-accent:focus, [role=link].c-accent[aria-current]:not([aria-current=false]) { --mu-color: var(--mu-accent-hover); --mu-underline: var(--mu-accent-hover); }
+a.c-success:hover, a.c-success:active, a.c-success:focus, a.c-success[aria-current]:not([aria-current=false]), [role=link].c-success:hover, [role=link].c-success:active, [role=link].c-success:focus, [role=link].c-success[aria-current]:not([aria-current=false]) { --mu-color: var(--mu-success-hover); --mu-underline: var(--mu-success-hover); }
+a.c-info:hover, a.c-info:active, a.c-info:focus, a.c-info[aria-current]:not([aria-current=false]), [role=link].c-info:hover, [role=link].c-info:active, [role=link].c-info:focus, [role=link].c-info[aria-current]:not([aria-current=false]) { --mu-color: var(--mu-info-hover); --mu-underline: var(--mu-info-hover); }
+a.c-warning:hover, a.c-warning:active, a.c-warning:focus, a.c-warning[aria-current]:not([aria-current=false]), [role=link].c-warning:hover, [role=link].c-warning:active, [role=link].c-warning:focus, [role=link].c-warning[aria-current]:not([aria-current=false]) { --mu-color: var(--mu-warning-hover); --mu-underline: var(--mu-warning-hover); }
+a.c-error:hover, a.c-error:active, a.c-error:focus, a.c-error[aria-current]:not([aria-current=false]), [role=link].c-error:hover, [role=link].c-error:active, [role=link].c-error:focus, [role=link].c-error[aria-current]:not([aria-current=false]) { --mu-color: var(--mu-error-hover); --mu-underline: var(--mu-error-hover); }
+a.c-pop:hover, a.c-pop:active, a.c-pop:focus, a.c-pop[aria-current]:not([aria-current=false]), [role=link].c-pop:hover, [role=link].c-pop:active, [role=link].c-pop:focus, [role=link].c-pop[aria-current]:not([aria-current=false]) { --mu-color: var(--mu-pop-hover); --mu-underline: var(--mu-pop-hover); }
+a.c-spark:hover, a.c-spark:active, a.c-spark:focus, a.c-spark[aria-current]:not([aria-current=false]), [role=link].c-spark:hover, [role=link].c-spark:active, [role=link].c-spark:focus, [role=link].c-spark[aria-current]:not([aria-current=false]) { --mu-color: var(--mu-spark-hover); --mu-underline: var(--mu-spark-hover); }
 /* Text color (inverse — for use on filled backgrounds) */
 .c-inverse { color: var(--mu-primary-inverse); }
 

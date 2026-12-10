@@ -6,6 +6,43 @@
  */
 
 /**
+ * How the buttons get their colors
+ *
+ * 1. Palette: the colors of a role (primary by default, set by the .btn-{role} classes).
+ * 2. Style: what the button shows, from its palette, at rest and on hover (solid by default,
+ *    set by .btn-outline, .btn-link, .btn-cancel).
+ * 3. State: the base rules show the "rest" values, hover/focus/active switch to the "hover" values;
+ *    a disabled button uses its "rest" values for both.
+ * The rules only change variables, so a component can still set a property with a simple class
+ * (e.g. a transparent close button).
+ */
+button,
+[type=submit],
+[type=reset],
+[type=button],
+[role=button],
+.btn {
+	--mu-button-fill: var(--mu-primary-fill);
+	--mu-button-fill-hover: var(--mu-primary-fill-hover);
+	--mu-button-inverse: var(--mu-primary-inverse);
+	--mu-button-inverse-filter: var(--mu-primary-inverse-filter);
+	--mu-button-text: var(--mu-primary);
+	--mu-button-text-hover: var(--mu-primary-hover);
+	--mu-button-focus: var(--mu-primary-focus);
+	--mu-button-border-fill: var(--mu-button-fill);
+	--mu-button-border-fill-hover: var(--mu-button-fill-hover);
+	/* style: solid */
+	--mu-button-bg: var(--mu-button-fill);
+	--mu-button-bg-hover: var(--mu-button-fill-hover);
+	--mu-button-bd: var(--mu-button-border-fill);
+	--mu-button-bd-hover: var(--mu-button-border-fill-hover);
+	--mu-button-fg: var(--mu-button-inverse);
+	--mu-button-fg-hover: var(--mu-button-inverse);
+	--mu-button-icon: var(--mu-button-inverse-filter);
+	--mu-button-icon-hover: var(--mu-button-inverse-filter);
+}
+
+/**
  * Button
  */
 button {
@@ -21,9 +58,10 @@ button,
 [type=reset],
 [type=button],
 [role=button] {
-	--mu-background-color: var(--mu-primary-fill);
-	--mu-border-color: var(--mu-primary-fill);
-	--mu-color: var(--mu-primary-inverse);
+	--mu-background-color: var(--mu-button-bg);
+	--mu-border-color: var(--mu-button-bd);
+	--mu-color: var(--mu-button-fg);
+	--mu-icon-filter: var(--mu-button-icon);
 	--mu-box-shadow: var(--mu-button-box-shadow, 0 0 0 rgba(0, 0, 0, 0));
 	padding: var(--mu-form-element-spacing-vertical) var(--mu-form-element-spacing-horizontal);
 	border: var(--mu-border-width) solid var(--mu-border-color);
@@ -63,10 +101,11 @@ button:focus,
 [role=button]:hover,
 [role=button]:active,
 [role=button]:focus {
-	--mu-background-color: var(--mu-primary-fill-hover);
-	--mu-border-color: var(--mu-primary-fill-hover);
+	--mu-background-color: var(--mu-button-bg-hover);
+	--mu-border-color: var(--mu-button-bd-hover);
+	--mu-color: var(--mu-button-fg-hover);
+	--mu-icon-filter: var(--mu-button-icon-hover);
 	--mu-box-shadow: var(--mu-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0));
-	--mu-color: var(--mu-primary-inverse);
 }
 button:focus,
 button[aria-current]:not([aria-current=false]):focus,
@@ -78,206 +117,13 @@ button[aria-current]:not([aria-current=false]):focus,
 [type=button][aria-current]:not([aria-current=false]):focus,
 [role=button]:focus,
 [role=button][aria-current]:not([aria-current=false]):focus {
-	--mu-box-shadow: var(--mu-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0)), 0 0 0 var(--mu-outline-width) var(--mu-primary-focus);
+	--mu-box-shadow: var(--mu-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0)), 0 0 0 var(--mu-outline-width) var(--mu-button-focus);
 }
 
 [type=submit],
 [type=reset],
 [type=button] {
 	margin-bottom: var(--mu-spacing);
-}
-
-button.secondary,
-[type=submit].secondary,
-[type=button].secondary,
-[role=button].secondary,
-[type=reset] {
-	--mu-background-color: var(--mu-secondary-fill);
-	--mu-border-color: var(--mu-secondary-fill);
-	--mu-color: var(--mu-secondary-inverse);
-	cursor: pointer;
-}
-button.secondary[aria-current]:not([aria-current=false]),
-button.secondary:hover,
-button.secondary:active,
-button.secondary:focus,
-[type=submit].secondary[aria-current]:not([aria-current=false]),
-[type=submit].secondary:hover,
-[type=submit].secondary:active,
-[type=submit].secondary:focus,
-[type=button].secondary[aria-current]:not([aria-current=false]),
-[type=button].secondary:hover,
-[type=button].secondary:active,
-[type=button].secondary:focus,
-[role=button].secondary[aria-current]:not([aria-current=false]),
-[role=button].secondary:hover,
-[role=button].secondary:active,
-[role=button].secondary:focus,
-[type=reset][aria-current]:not([aria-current=false]),
-[type=reset]:hover,
-[type=reset]:active,
-[type=reset]:focus {
-	--mu-background-color: var(--mu-secondary-fill-hover);
-	--mu-border-color: var(--mu-secondary-fill-hover);
-	--mu-color: var(--mu-secondary-inverse);
-}
-button.secondary:focus,
-button.secondary[aria-current]:not([aria-current=false]):focus,
-[type=submit].secondary:focus,
-[type=submit].secondary[aria-current]:not([aria-current=false]):focus,
-[type=button].secondary:focus,
-[type=button].secondary[aria-current]:not([aria-current=false]):focus,
-[role=button].secondary:focus,
-[role=button].secondary[aria-current]:not([aria-current=false]):focus,
-[type=reset]:focus,
-[type=reset][aria-current]:not([aria-current=false]):focus {
-	--mu-box-shadow: var(--mu-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0)), 0 0 0 var(--mu-outline-width) var(--mu-secondary-focus);
-}
-
-button.contrast,
-[type=submit].contrast,
-[type=button].contrast,
-[role=button].contrast {
-	--mu-background-color: var(--mu-contrast-fill);
-	--mu-border-color: var(--mu-contrast-fill);
-	--mu-color: var(--mu-contrast-inverse);
-}
-button.contrast[aria-current]:not([aria-current=false]),
-button.contrast:hover,
-button.contrast:active,
-button.contrast:focus,
-[type=submit].contrast[aria-current]:not([aria-current=false]),
-[type=submit].contrast:hover,
-[type=submit].contrast:active,
-[type=submit].contrast:focus,
-[type=button].contrast[aria-current]:not([aria-current=false]),
-[type=button].contrast:hover,
-[type=button].contrast:active,
-[type=button].contrast:focus,
-[role=button].contrast[aria-current]:not([aria-current=false]),
-[role=button].contrast:hover,
-[role=button].contrast:active,
-[role=button].contrast:focus {
-	--mu-background-color: var(--mu-contrast-fill-hover);
-	--mu-border-color: var(--mu-contrast-fill-hover);
-	--mu-color: var(--mu-contrast-inverse);
-}
-button.contrast:focus,
-button.contrast[aria-current]:not([aria-current=false]):focus,
-[type=submit].contrast:focus,
-[type=submit].contrast[aria-current]:not([aria-current=false]):focus,
-[type=button].contrast:focus,
-[type=button].contrast[aria-current]:not([aria-current=false]):focus,
-[role=button].contrast:focus,
-[role=button].contrast[aria-current]:not([aria-current=false]):focus {
-	--mu-box-shadow: var(--mu-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0)), 0 0 0 var(--mu-outline-width) var(--mu-contrast-focus);
-}
-
-button.outline,
-[type=submit].outline,
-[type=button].outline,
-[role=button].outline,
-[type=reset].outline {
-	--mu-background-color: transparent;
-	--mu-color: var(--mu-primary);
-	--mu-border-color: var(--mu-primary);
-}
-button.outline[aria-current]:not([aria-current=false]),
-button.outline:hover,
-button.outline:active,
-button.outline:focus,
-[type=submit].outline[aria-current]:not([aria-current=false]),
-[type=submit].outline:hover,
-[type=submit].outline:active,
-[type=submit].outline:focus,
-[type=button].outline[aria-current]:not([aria-current=false]),
-[type=button].outline:hover,
-[type=button].outline:active,
-[type=button].outline:focus,
-[role=button].outline[aria-current]:not([aria-current=false]),
-[role=button].outline:hover,
-[role=button].outline:active,
-[role=button].outline:focus,
-[type=reset].outline[aria-current]:not([aria-current=false]),
-[type=reset].outline:hover,
-[type=reset].outline:active,
-[type=reset].outline:focus {
-	--mu-background-color: transparent;
-	--mu-color: var(--mu-primary-hover);
-	--mu-border-color: var(--mu-primary-hover);
-}
-
-button.outline.secondary,
-[type=submit].outline.secondary,
-[type=button].outline.secondary,
-[role=button].outline.secondary,
-[type=reset].outline {
-	--mu-color: var(--mu-secondary);
-	--mu-border-color: var(--mu-secondary);
-}
-button.outline.secondary[aria-current]:not([aria-current=false]),
-button.outline.secondary:hover,
-button.outline.secondary:active,
-button.outline.secondary:focus,
-[type=submit].outline.secondary[aria-current]:not([aria-current=false]),
-[type=submit].outline.secondary:hover,
-[type=submit].outline.secondary:active,
-[type=submit].outline.secondary:focus,
-[type=button].outline.secondary[aria-current]:not([aria-current=false]),
-[type=button].outline.secondary:hover,
-[type=button].outline.secondary:active,
-[type=button].outline.secondary:focus,
-[role=button].outline.secondary[aria-current]:not([aria-current=false]),
-[role=button].outline.secondary:hover,
-[role=button].outline.secondary:active,
-[role=button].outline.secondary:focus,
-[type=reset].outline[aria-current]:not([aria-current=false]),
-[type=reset].outline:hover,
-[type=reset].outline:active,
-[type=reset].outline:focus {
-	--mu-color: var(--mu-secondary-hover);
-	--mu-border-color: var(--mu-secondary-hover);
-}
-
-button.outline.contrast,
-[type=submit].outline.contrast,
-[type=button].outline.contrast,
-[role=button].outline.contrast {
-	--mu-color: var(--mu-contrast);
-	--mu-border-color: var(--mu-contrast);
-}
-button.outline.contrast[aria-current]:not([aria-current=false]),
-button.outline.contrast:hover,
-button.outline.contrast:active,
-button.outline.contrast:focus,
-[type=submit].outline.contrast[aria-current]:not([aria-current=false]),
-[type=submit].outline.contrast:hover,
-[type=submit].outline.contrast:active,
-[type=submit].outline.contrast:focus,
-[type=button].outline.contrast[aria-current]:not([aria-current=false]),
-[type=button].outline.contrast:hover,
-[type=button].outline.contrast:active,
-[type=button].outline.contrast:focus,
-[role=button].outline.contrast[aria-current]:not([aria-current=false]),
-[role=button].outline.contrast:hover,
-[role=button].outline.contrast:active,
-[role=button].outline.contrast:focus {
-	--mu-color: var(--mu-contrast-hover);
-	--mu-border-color: var(--mu-contrast-hover);
-}
-
-button[disabled],
-[type=submit][disabled],
-[type=reset][disabled],
-[type=button][disabled],
-[role=button][disabled],
-fieldset[disabled] button,
-fieldset[disabled] [type=submit],
-fieldset[disabled] [type=button],
-fieldset[disabled] [type=reset],
-fieldset[disabled] [role=button] {
-	opacity: 0.5;
-	pointer-events: none;
 }
 
 /* @mu-comfort: button of the file fields, in its own rules (an unknown pseudo-element invalidates the whole list) */
@@ -329,10 +175,16 @@ fieldset[disabled] [role=button] {
 	}
 }
 
+
 /**
  * Button classes (.btn, .btn-*)
  */
+/* .btn gives the look of a button to another element (a link...); it is not needed on <button> */
 .btn {
+	--mu-background-color: var(--mu-button-bg);
+	--mu-border-color: var(--mu-button-bd);
+	--mu-color: var(--mu-button-fg);
+	--mu-icon-filter: var(--mu-button-icon);
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
@@ -343,10 +195,21 @@ fieldset[disabled] [role=button] {
 	white-space: nowrap;
 	vertical-align: middle;
 	text-decoration: none;
-	border: 1px solid transparent;
+	border: 1px solid var(--mu-border-color);
 	border-radius: 0.375rem;
+	background-color: var(--mu-background-color);
+	color: var(--mu-color);
 	cursor: pointer;
 	transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out;
+}
+.btn[aria-current]:not([aria-current=false]),
+.btn:hover,
+.btn:active,
+.btn:focus {
+	--mu-background-color: var(--mu-button-bg-hover);
+	--mu-border-color: var(--mu-button-bd-hover);
+	--mu-color: var(--mu-button-fg-hover);
+	--mu-icon-filter: var(--mu-button-icon-hover);
 }
 /* Space between an icon and the text: gap, or margins on older browsers */
 @supports (accent-color: red) {
@@ -361,7 +224,7 @@ fieldset[disabled] [role=button] {
 	}
 }
 .btn:focus-visible {
-	outline: 2px solid var(--mu-primary-focus);
+	outline: 2px solid var(--mu-button-focus);
 	outline-offset: 2px;
 }
 
@@ -375,195 +238,172 @@ fieldset[disabled] [role=button] {
 	font-size: 1.125rem;
 }
 
-
-/* Roles — filled */
-.btn-primary {
-	background-color: var(--mu-primary-fill);
-	border-color: var(--mu-primary-fill);
-	color: var(--mu-primary-inverse);
+/* Styles: outline (transparent, filled on hover), cancel (secondary outline, also [type=reset]), link */
+.btn-outline,
+.btn-cancel,
+[type=reset] {
+	--mu-button-bg: transparent;
+	--mu-button-bd: var(--mu-button-text);
+	--mu-button-fg: var(--mu-button-text);
+	--mu-button-icon: none;
+	--mu-button-bd-hover: var(--mu-button-fill);
 }
-.btn-primary:hover {
-	background-color: var(--mu-primary-fill-hover);
-	border-color: var(--mu-primary-fill-hover);
+.btn-cancel,
+[type=reset] {
+	--mu-button-fill: var(--mu-secondary-fill);
+	--mu-button-fill-hover: var(--mu-secondary-fill-hover);
+	--mu-button-inverse: var(--mu-secondary-inverse);
+	--mu-button-inverse-filter: var(--mu-secondary-inverse-filter);
+	--mu-button-text: var(--mu-secondary);
+	--mu-button-text-hover: var(--mu-secondary-hover);
+	--mu-button-focus: var(--mu-secondary-focus);
 }
-.btn-primary:focus-visible { outline-color: var(--mu-primary-focus); }
-
-.btn-secondary {
-	background-color: var(--mu-secondary-fill);
-	border-color: var(--mu-secondary-fill);
-	color: var(--mu-secondary-inverse);
-}
-.btn-secondary:hover {
-	background-color: var(--mu-secondary-fill-hover);
-	border-color: var(--mu-secondary-fill-hover);
-}
-.btn-secondary:focus-visible { outline-color: var(--mu-secondary-focus); }
-
-.btn-tertiary {
-	background-color: var(--mu-tertiary-fill);
-	border-color: var(--mu-tertiary-fill);
-	color: var(--mu-tertiary-inverse);
-}
-.btn-tertiary:hover {
-	background-color: var(--mu-tertiary-fill-hover);
-	border-color: var(--mu-tertiary-fill-hover);
-}
-.btn-tertiary:focus-visible { outline-color: var(--mu-tertiary-focus); }
-
-.btn-contrast {
-	background-color: var(--mu-contrast-fill);
-	border-color: var(--mu-contrast-fill);
-	color: var(--mu-contrast-inverse);
-}
-.btn-contrast:hover {
-	background-color: var(--mu-contrast-fill-hover);
-	border-color: var(--mu-contrast-fill-hover);
-}
-.btn-contrast:focus-visible { outline-color: var(--mu-contrast-focus); }
-
-.btn-success {
-	background-color: var(--mu-success-fill);
-	border-color: var(--mu-success-fill);
-	color: var(--mu-success-inverse);
-}
-.btn-success:hover {
-	background-color: var(--mu-success-fill-hover);
-	border-color: var(--mu-success-fill-hover);
-}
-.btn-success:focus-visible { outline-color: var(--mu-success-focus); }
-
-.btn-info {
-	background-color: var(--mu-info-fill);
-	border-color: var(--mu-info-fill);
-	color: var(--mu-info-inverse);
-}
-.btn-info:hover {
-	background-color: var(--mu-info-fill-hover);
-	border-color: var(--mu-info-fill-hover);
-}
-.btn-info:focus-visible { outline-color: var(--mu-info-focus); }
-
-.btn-warning {
-	background-color: var(--mu-warning-fill);
-	border-color: var(--mu-warning-fill);
-	color: var(--mu-warning-inverse);
-}
-.btn-warning:hover {
-	background-color: var(--mu-warning-fill-hover);
-	border-color: var(--mu-warning-fill-hover);
-}
-.btn-warning:focus-visible { outline-color: var(--mu-warning-focus); }
-
-.btn-error {
-	background-color: var(--mu-error-fill);
-	border-color: var(--mu-error-fill);
-	color: var(--mu-error-inverse);
-}
-.btn-error:hover {
-	background-color: var(--mu-error-fill-hover);
-	border-color: var(--mu-error-fill-hover);
-}
-.btn-error:focus-visible { outline-color: var(--mu-error-focus); }
-
-.btn-accent {
-	background-color: var(--mu-accent-fill);
-	border-color: var(--mu-accent-fill);
-	color: var(--mu-accent-inverse);
-}
-.btn-accent:hover {
-	background-color: var(--mu-accent-fill-hover);
-	border-color: var(--mu-accent-fill-hover);
-}
-.btn-accent:focus-visible { outline-color: var(--mu-accent-focus); }
-
-.btn-pop {
-	background-color: var(--mu-pop-fill);
-	border-color: var(--mu-pop-fill);
-	color: var(--mu-pop-inverse);
-}
-.btn-pop:hover {
-	background-color: var(--mu-pop-fill-hover);
-	border-color: var(--mu-pop-fill-hover);
-}
-.btn-pop:focus-visible { outline-color: var(--mu-pop-focus); }
-
-.btn-spark {
-	background-color: var(--mu-spark-fill);
-	border-color: var(--mu-spark-fill);
-	color: var(--mu-spark-inverse);
-}
-.btn-spark:hover {
-	background-color: var(--mu-spark-fill-hover);
-	border-color: var(--mu-spark-fill-hover);
-}
-.btn-spark:focus-visible { outline-color: var(--mu-spark-focus); }
-
-/* Outline — transparent background, visible border, colored text */
-.btn-outline {
-	background-color: transparent;
-}
-.btn-outline.btn-primary   { color: var(--mu-primary);   border-color: var(--mu-primary); }
-.btn-outline.btn-secondary { color: var(--mu-secondary); border-color: var(--mu-secondary); }
-.btn-outline.btn-tertiary  { color: var(--mu-tertiary);  border-color: var(--mu-tertiary); }
-.btn-outline.btn-contrast  { color: var(--mu-contrast);  border-color: var(--mu-contrast); }
-.btn-outline.btn-success   { color: var(--mu-success);   border-color: var(--mu-success); }
-.btn-outline.btn-info      { color: var(--mu-info);      border-color: var(--mu-info); }
-.btn-outline.btn-warning   { color: var(--mu-warning);   border-color: var(--mu-warning); }
-.btn-outline.btn-error     { color: var(--mu-error);     border-color: var(--mu-error); }
-.btn-outline.btn-accent    { color: var(--mu-accent);    border-color: var(--mu-accent); }
-.btn-outline.btn-pop       { color: var(--mu-pop);       border-color: var(--mu-pop); }
-.btn-outline.btn-spark     { color: var(--mu-spark);     border-color: var(--mu-spark); }
-.btn-outline.btn-primary:hover   { background-color: var(--mu-primary-fill);   color: var(--mu-primary-inverse); }
-.btn-outline.btn-secondary:hover { background-color: var(--mu-secondary-fill); color: var(--mu-secondary-inverse); }
-.btn-outline.btn-tertiary:hover  { background-color: var(--mu-tertiary-fill);  color: var(--mu-tertiary-inverse); }
-.btn-outline.btn-contrast:hover  { background-color: var(--mu-contrast-fill);  color: var(--mu-contrast-inverse); }
-.btn-outline.btn-success:hover   { background-color: var(--mu-success-fill);   color: var(--mu-success-inverse); }
-.btn-outline.btn-info:hover      { background-color: var(--mu-info-fill);      color: var(--mu-info-inverse); }
-.btn-outline.btn-warning:hover   { background-color: var(--mu-warning-fill);   color: var(--mu-warning-inverse); }
-.btn-outline.btn-error:hover     { background-color: var(--mu-error-fill);     color: var(--mu-error-inverse); }
-.btn-outline.btn-accent:hover    { background-color: var(--mu-accent-fill);    color: var(--mu-accent-inverse); }
-.btn-outline.btn-pop:hover       { background-color: var(--mu-pop-fill);       color: var(--mu-pop-inverse); }
-.btn-outline.btn-spark:hover     { background-color: var(--mu-spark-fill);     color: var(--mu-spark-inverse); }
-
-/* Link — looks like a link, no background, no border */
 .btn-link {
-	background-color: transparent;
-	border-color: transparent;
-	color: var(--mu-primary);
+	--mu-button-bg: transparent;
+	--mu-button-bg-hover: transparent;
+	--mu-button-bd: transparent;
+	--mu-button-bd-hover: transparent;
+	--mu-button-fg: var(--mu-button-text);
+	--mu-button-fg-hover: var(--mu-button-text-hover);
+	--mu-button-icon: none;
+	--mu-button-icon-hover: none;
 	text-decoration: underline;
 	text-underline-offset: 2px;
 }
-.btn-link:hover {
-	color: var(--mu-primary-hover);
+
+/* Roles */
+.btn-primary {
+	--mu-button-fill: var(--mu-primary-fill);
+	--mu-button-fill-hover: var(--mu-primary-fill-hover);
+	--mu-button-inverse: var(--mu-primary-inverse);
+	--mu-button-inverse-filter: var(--mu-primary-inverse-filter);
+	--mu-button-text: var(--mu-primary);
+	--mu-button-text-hover: var(--mu-primary-hover);
+	--mu-button-focus: var(--mu-primary-focus);
+}
+.btn-secondary {
+	--mu-button-fill: var(--mu-secondary-fill);
+	--mu-button-fill-hover: var(--mu-secondary-fill-hover);
+	--mu-button-inverse: var(--mu-secondary-inverse);
+	--mu-button-inverse-filter: var(--mu-secondary-inverse-filter);
+	--mu-button-text: var(--mu-secondary);
+	--mu-button-text-hover: var(--mu-secondary-hover);
+	--mu-button-focus: var(--mu-secondary-focus);
+}
+.btn-tertiary {
+	--mu-button-fill: var(--mu-tertiary-fill);
+	--mu-button-fill-hover: var(--mu-tertiary-fill-hover);
+	--mu-button-inverse: var(--mu-tertiary-inverse);
+	--mu-button-inverse-filter: var(--mu-tertiary-inverse-filter);
+	--mu-button-text: var(--mu-tertiary);
+	--mu-button-text-hover: var(--mu-tertiary-hover);
+	--mu-button-focus: var(--mu-tertiary-focus);
+}
+.btn-contrast {
+	--mu-button-fill: var(--mu-contrast-fill);
+	--mu-button-fill-hover: var(--mu-contrast-fill-hover);
+	--mu-button-inverse: var(--mu-contrast-inverse);
+	--mu-button-inverse-filter: var(--mu-contrast-inverse-filter);
+	--mu-button-text: var(--mu-contrast);
+	--mu-button-text-hover: var(--mu-contrast-hover);
+	--mu-button-focus: var(--mu-contrast-focus);
+}
+.btn-spark {
+	--mu-button-fill: var(--mu-spark-fill);
+	--mu-button-fill-hover: var(--mu-spark-fill-hover);
+	--mu-button-inverse: var(--mu-spark-inverse);
+	--mu-button-inverse-filter: var(--mu-spark-inverse-filter);
+	--mu-button-text: var(--mu-spark);
+	--mu-button-text-hover: var(--mu-spark-hover);
+	--mu-button-focus: var(--mu-spark-focus);
+}
+.btn-accent {
+	--mu-button-fill: var(--mu-accent-fill);
+	--mu-button-fill-hover: var(--mu-accent-fill-hover);
+	--mu-button-inverse: var(--mu-accent-inverse);
+	--mu-button-inverse-filter: var(--mu-accent-inverse-filter);
+	--mu-button-text: var(--mu-accent);
+	--mu-button-text-hover: var(--mu-accent-hover);
+	--mu-button-focus: var(--mu-accent-focus);
+}
+.btn-pop {
+	--mu-button-fill: var(--mu-pop-fill);
+	--mu-button-fill-hover: var(--mu-pop-fill-hover);
+	--mu-button-inverse: var(--mu-pop-inverse);
+	--mu-button-inverse-filter: var(--mu-pop-inverse-filter);
+	--mu-button-text: var(--mu-pop);
+	--mu-button-text-hover: var(--mu-pop-hover);
+	--mu-button-focus: var(--mu-pop-focus);
+}
+.btn-success {
+	--mu-button-fill: var(--mu-success-fill);
+	--mu-button-fill-hover: var(--mu-success-fill-hover);
+	--mu-button-inverse: var(--mu-success-inverse);
+	--mu-button-inverse-filter: var(--mu-success-inverse-filter);
+	--mu-button-text: var(--mu-success);
+	--mu-button-text-hover: var(--mu-success-hover);
+	--mu-button-focus: var(--mu-success-focus);
+}
+.btn-info {
+	--mu-button-fill: var(--mu-info-fill);
+	--mu-button-fill-hover: var(--mu-info-fill-hover);
+	--mu-button-inverse: var(--mu-info-inverse);
+	--mu-button-inverse-filter: var(--mu-info-inverse-filter);
+	--mu-button-text: var(--mu-info);
+	--mu-button-text-hover: var(--mu-info-hover);
+	--mu-button-focus: var(--mu-info-focus);
+}
+.btn-warning {
+	--mu-button-fill: var(--mu-warning-fill);
+	--mu-button-fill-hover: var(--mu-warning-fill-hover);
+	--mu-button-inverse: var(--mu-warning-inverse);
+	--mu-button-inverse-filter: var(--mu-warning-inverse-filter);
+	--mu-button-text: var(--mu-warning);
+	--mu-button-text-hover: var(--mu-warning-hover);
+	--mu-button-focus: var(--mu-warning-focus);
+}
+.btn-error {
+	--mu-button-fill: var(--mu-error-fill);
+	--mu-button-fill-hover: var(--mu-error-fill-hover);
+	--mu-button-inverse: var(--mu-error-inverse);
+	--mu-button-inverse-filter: var(--mu-error-inverse-filter);
+	--mu-button-text: var(--mu-error);
+	--mu-button-text-hover: var(--mu-error-hover);
+	--mu-button-focus: var(--mu-error-focus);
+}
+/* tertiary: light neutral background, with a light border to stand out from the page */
+.btn-tertiary {
+	--mu-button-border-fill: var(--mu-table-bordered-border-color);
+	--mu-button-border-fill-hover: var(--mu-table-bordered-border-color);
 }
 
-/* Disabled */
-.btn[aria-disabled="true"] {
-	opacity: 0.5;
+/**
+ * Disabled: 65% opacity, "not allowed" cursor, no hover effect.
+ * Native elements keep their pointer events (a disabled <button> never fires a click); links cannot be disabled,
+ * so .btn[aria-disabled=true] has no pointer events (and no "not allowed" cursor).
+ */
+button[disabled],
+[type=submit][disabled],
+[type=reset][disabled],
+[type=button][disabled],
+[role=button][disabled],
+[role=button][aria-disabled=true],
+.btn[disabled],
+.btn[aria-disabled=true],
+fieldset[disabled] button,
+fieldset[disabled] [type=submit],
+fieldset[disabled] [type=button],
+fieldset[disabled] [type=reset],
+fieldset[disabled] [role=button] {
+	--mu-button-bg-hover: var(--mu-button-bg);
+	--mu-button-bd-hover: var(--mu-button-bd);
+	--mu-button-fg-hover: var(--mu-button-fg);
+	--mu-button-icon-hover: var(--mu-button-icon);
+	--mu-button-hover-box-shadow: var(--mu-button-box-shadow, 0 0 0 rgba(0, 0, 0, 0));
+	opacity: var(--mu-form-element-disabled-opacity);
+	cursor: not-allowed;
+}
+a.btn[aria-disabled=true],
+a[role=button][aria-disabled=true] {
 	pointer-events: none;
-	cursor: default;
-}
-
-/* Dark mode: dark icons on the light contrast buttons (until the button rework) */
-@media only screen and (prefers-color-scheme: dark) {
-	:root:not([data-theme]) details summary[role=button].contrast:not(.outline)::after {
-		filter: brightness(0);
-	}
-	:root:not([data-theme]) button[aria-busy=true].contrast:not(.outline)::before,
-	:root:not([data-theme]) [type=submit][aria-busy=true].contrast:not(.outline)::before,
-	:root:not([data-theme]) [type=button][aria-busy=true].contrast:not(.outline)::before,
-	:root:not([data-theme]) [type=reset][aria-busy=true].contrast:not(.outline)::before,
-	:root:not([data-theme]) [role=button][aria-busy=true].contrast:not(.outline)::before {
-		filter: brightness(0);
-	}
-}
-[data-theme=dark] details summary[role=button].contrast:not(.outline)::after {
-	filter: brightness(0);
-}
-[data-theme=dark] button[aria-busy=true].contrast:not(.outline)::before,
-[data-theme=dark] [type=submit][aria-busy=true].contrast:not(.outline)::before,
-[data-theme=dark] [type=button][aria-busy=true].contrast:not(.outline)::before,
-[data-theme=dark] [type=reset][aria-busy=true].contrast:not(.outline)::before,
-[data-theme=dark] [role=button][aria-busy=true].contrast:not(.outline)::before {
-	filter: brightness(0);
 }
