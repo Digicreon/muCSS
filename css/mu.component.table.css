@@ -49,20 +49,14 @@ table.striped tbody tr:nth-child(odd) td {
  * Table classes (.table-*)
  */
 /*
- * Striped rows. On browsers knowing color-mix(), they are lighter; where ":nth-child(... of ...)" is known too,
- * the hidden rows ([hidden]) are skipped, so that the alternation stays correct.
+ * Striped rows. Where ":nth-child(... of ...)" is known, the hidden rows ([hidden]) are skipped, so that the
+ * alternation stays correct.
  */
 .table-striped tbody tr:nth-child(odd) th,
 .table-striped tbody tr:nth-child(odd) td {
 	background-color: var(--mu-table-row-stripped-background-color);
 }
-@supports (color: color-mix(in srgb, red, blue)) {
-	.table-striped tbody tr:nth-child(odd) th,
-	.table-striped tbody tr:nth-child(odd) td {
-		background-color: color-mix(in srgb, var(--mu-secondary-background) 50%, transparent);
-	}
-}
-@supports selector(:nth-child(odd of :where(a))) and (color: color-mix(in srgb, red, blue)) {
+@supports selector(:nth-child(odd of :where(a))) {
 	.table-striped tbody tr:nth-child(odd) th,
 	.table-striped tbody tr:nth-child(odd) td {
 		background-color: var(--mu-background-color);
@@ -70,34 +64,25 @@ table.striped tbody tr:nth-child(odd) td {
 	/* :where(): same specificity as .table-hover */
 	.table-striped tbody tr:nth-child(odd of :where(:not([hidden]))) th,
 	.table-striped tbody tr:nth-child(odd of :where(:not([hidden]))) td {
-		background-color: color-mix(in srgb, var(--mu-secondary-background) 50%, transparent);
+		background-color: var(--mu-table-row-stripped-background-color);
 	}
 }
 .table-hover tbody tr:hover th,
 .table-hover tbody tr:hover td {
-	background-color: var(--mu-secondary-background);
+	background-color: var(--mu-table-row-hover-background-color);
 }
 .table-bordered,
 .table-bordered th,
 .table-bordered td {
-	border: 1px solid var(--mu-muted-border-color);
-}
-@supports (color: color-mix(in srgb, red, blue)) {
-	.table-bordered,
-	.table-bordered th,
-	.table-bordered td {
-		border-color: color-mix(in srgb, var(--mu-muted-color) 30%, var(--mu-muted-border-color));
-	}
+	border: 1px solid var(--mu-table-bordered-border-color);
 }
 .table-compact th,
 .table-compact td {
 	padding: 0.25rem 0.5rem;
 }
-@supports (color: color-mix(in srgb, red, blue)) {
-	thead th,
-	thead td {
-		background-color: color-mix(in srgb, var(--mu-secondary) 8%, transparent);
-	}
+thead th,
+thead td {
+	background-color: var(--mu-table-head-background-color);
 }
 .table-bordered thead th,
 .table-bordered thead td {

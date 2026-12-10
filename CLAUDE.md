@@ -8,14 +8,12 @@
 
 - `build/mu-build.php` — Main build script, generates themed CSS files into `dist/`
 - `build/mu.manifest.json`: ordered list of the CSS files concatenated by the build (`@colors` marks where the generated theme colors go); the order decides the cascade (tooltip must precede button and modal; the grid must follow the forms; nav must follow mu.colors and hero, breadcrumb must follow nav; accordion precedes nav, and has more specific rules for what it keeps inside it; card must follow modal and dropdown; mu.utilities comes last); every `css/mu.*.css` file must be listed
-- `build/mu-color-gen.php` — Color generator, reads PicoCSS palette + theme → CSS variables
-- `build/mu.rules.json`: color rules (palette: lightness and intensity of each shade, hue and intensity of each family); `build/lib/MuColor.php`: color math (OKLCH, sRGB gamut, WCAG contrast); `build/lib/MuPalette.php`: computes the 380 palette colors; `build/mu-palette.php [--format=css|json]` prints them
-- `build/mu.theme.json` — Array of 20 theme definitions (one per PicoCSS color)
+- `build/mu.rules.json`: color rules (palette: lightness and intensity of each shade, hue and intensity of each family; neutral surfaces; role colors; contrast checks); `build/lib/MuColor.php`: color math (OKLCH, sRGB gamut, WCAG contrast); `build/lib/MuPalette.php`: computes the 380 palette colors; `build/mu-palette.php [--format=css|json]` prints them
+- `build/lib/MuTheme.php`: theme engine, called by the build: chooses the role and neutral colors by contrast, checks the contrasts of the rules (the build fails if one is missed), writes the variables on two levels (values `--mu-{name}-light` / `-dark` on `:root`, then light and dark blocks of `var()`); `--mu-{role}-background` is the light tint, `--mu-{role}-fill` the solid background with `--mu-{role}-inverse` text; a few old names (`-hover-background`, `-hover-border`, `-hover-underline`) are transitional
+- `build/mu.theme.json` — Array of 20 theme definitions (primary, contrast, accent; secondary, tertiary, semantic roles and neutral are derived)
 - `build/mu-compat.php`: reports CSS features that break the 2.0 browser baseline (Chrome 49+, Firefox 31+, Safari 10+, Edge 16+); the build runs it with `--strict` on every theme and fails on a baseline finding (`--no-check` skips it)
-- `build/pico.colors.css`: Pico palette, still read by `mu-color-gen.php` until the new palette exists
 - `tests/visual/mu-visual.php`: visual regression tool (captures every example page in light/dark at 390/768/1280/1536 px with headless Chrome, compares two sets); captures in `tests/visual/shots/` (git-ignored)
-- `css/mu.base.css`: root variables, document, landmarks, embedded content
-- `css/mu.scheme.css`: surface and element colors for light/dark modes (temporary, moves to the theme generator)
+- `css/mu.base.css`: root variables (theme-independent ones), document, landmarks, embedded content
 - `css/mu.typography.css`, `css/mu.links.css`, `css/mu.code.css`: text elements
 - `css/mu.forms.css`, `css/mu.forms.checkbox.css`, `css/mu.forms.range.css`: form elements, groups, field classes
 - `css/mu.accessibility.css`: interaction cursors, reduced motion
@@ -47,7 +45,7 @@ php tests/visual/mu-visual.php compare <ref> <set>    # Pixel comparison + HTML 
 - Keep responses **concise and factual**
 - All CSS variables use the `--mu-` prefix
 - Components follow naming pattern `mu.component.{name}.css`
-- 11 color roles: primary, secondary, tertiary, contrast, spark, accent, pop, success, info, warning, error (spark is the light variant of contrast, pop the light variant of accent)
+- 11 color roles: primary, secondary, tertiary, contrast, spark, accent, pop, success, info, warning, error (secondary is the muted primary, tertiary the neutral role, spark the light variant of contrast, pop the light variant of accent); surfaces and greys come from the `neutral` family (violet by default): never use a role (e.g. secondary) as a grey
 - No JavaScript in CSS files — behavior is the application's JS responsibility
 - Mobile-first, accessible (ARIA), semantic HTML
 - PHP tooling only, no Node.js/SASS dependencies
@@ -65,7 +63,7 @@ Choices that differ from Pico CSS, the code µCSS is derived from. The former Pi
 - Cards: the last content element of an `article` has no bottom margin; colored cards shade their `header`/`footer` with `color-mix()`
 - `.tabs li { list-style: none }` and `.breadcrumb li` / `.breadcrumb li a` reset the generic list and nav spacing
 - `.table-hover` / `.table-striped` color `th`/`td`, not `tr` (cells have their own `background-color`)
-- `color-mix()` (tables, cards, hero, nav) is in `@supports` blocks with a flat fallback, until the new color engine computes these colors
+- `color-mix()` (cards, hero, nav) is in `@supports` blocks with a flat fallback, until the components use the computed colors (`-background-strong`, `-separator`, `-gradient`); tables use the neutral table variables
 - Tables are full width by default (`:where(table) { width: 100% }`), no `.table-fullwidth` class
 - `nav a { text-decoration: none }`, even on hover; nav/header with `.bg-*` get a gradient via `color-mix(in oklch)` (same as hero)
 - Nested lists have no bottom margin

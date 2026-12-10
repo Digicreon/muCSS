@@ -36,7 +36,7 @@
 	font-size: 0.875rem;
 	line-height: 1;
 	text-decoration: none;
-	border: 1px solid var(--mu-secondary-background);
+	border: 1px solid var(--mu-muted-border-color);
 	border-radius: 0.25rem;
 	color: var(--mu-primary);
 	background-color: transparent;
@@ -64,15 +64,15 @@
 .pagination li.disabled a,
 .pagination li.disabled span,
 .pagination li.disabled a:hover {
-	color: var(--mu-secondary);
+	color: var(--mu-muted-color);
 	opacity: 0.5;
 	background-color: transparent;
-	border-color: var(--mu-secondary-background);
+	border-color: var(--mu-muted-border-color);
 	cursor: not-allowed;
 	pointer-events: none;
 }
 
-.pagination-ellipsis span { border-color: transparent; color: var(--mu-secondary); cursor: default; }
+.pagination-ellipsis span { border-color: transparent; color: var(--mu-muted-color); cursor: default; }
 .pagination-prev a, .pagination-next a { font-weight: 500; }
 
 .pagination-centered { justify-content: center; }

@@ -543,3 +543,27 @@ fieldset[disabled] [role=button] {
 	pointer-events: none;
 	cursor: default;
 }
+
+/* Dark mode: dark icons on the light contrast buttons (until the button rework) */
+@media only screen and (prefers-color-scheme: dark) {
+	:root:not([data-theme]) details summary[role=button].contrast:not(.outline)::after {
+		filter: brightness(0);
+	}
+	:root:not([data-theme]) button[aria-busy=true].contrast:not(.outline)::before,
+	:root:not([data-theme]) [type=submit][aria-busy=true].contrast:not(.outline)::before,
+	:root:not([data-theme]) [type=button][aria-busy=true].contrast:not(.outline)::before,
+	:root:not([data-theme]) [type=reset][aria-busy=true].contrast:not(.outline)::before,
+	:root:not([data-theme]) [role=button][aria-busy=true].contrast:not(.outline)::before {
+		filter: brightness(0);
+	}
+}
+[data-theme=dark] details summary[role=button].contrast:not(.outline)::after {
+	filter: brightness(0);
+}
+[data-theme=dark] button[aria-busy=true].contrast:not(.outline)::before,
+[data-theme=dark] [type=submit][aria-busy=true].contrast:not(.outline)::before,
+[data-theme=dark] [type=button][aria-busy=true].contrast:not(.outline)::before,
+[data-theme=dark] [type=reset][aria-busy=true].contrast:not(.outline)::before,
+[data-theme=dark] [role=button][aria-busy=true].contrast:not(.outline)::before {
+	filter: brightness(0);
+}

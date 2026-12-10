@@ -27,7 +27,7 @@
 	content: "/";
 	display: inline-block;
 	margin: 0 0.5rem;
-	color: var(--mu-secondary);
+	color: var(--mu-muted-color);
 	opacity: 0.6;
 }
 .breadcrumb a {
@@ -41,7 +41,7 @@
 }
 .breadcrumb li:last-child,
 .breadcrumb li[aria-current] {
-	color: var(--mu-secondary);
+	color: var(--mu-muted-color);
 }
 
 .breadcrumb-arrow li + li::before   { content: "›"; font-size: 1.1em; }
@@ -50,6 +50,6 @@
 
 .breadcrumb-boxed {
 	padding: 0.5rem 1rem;
-	background-color: var(--mu-secondary-background);
+	background-color: var(--mu-surface-color);
 	border-radius: 0.375rem;
 }

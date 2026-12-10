@@ -57,6 +57,46 @@ final class MuPalette {
 	}
 
 	/**
+	 * Chroma of a family at any lightness: the shade intensity is interpolated between the two nearest shades.
+	 * At the lightness of a shade, it gives the chroma of that shade.
+	 * @param	array	$rules	Palette rules, as returned by readRules().
+	 * @param	float	$hue	Hue of the family, in degrees.
+	 * @param	float	$intensity	Intensity of the family.
+	 * @param	float	$l	Lightness, 0..1.
+	 * @return	float
+	 */
+	public static function chromaAt(array $rules, float $hue, float $intensity, float $l): float {
+		static $max = [];
+		$key = "$l|$hue";
+		$max[$key] ??= MuColor::maxChroma($l, 1, $hue);
+		return $max[$key] * $intensity * self::shadeIntensity($rules['shades'], $l);
+	}
+
+	/**
+	 * Shade intensity at any lightness, interpolated between the two nearest shades (the nearest one beyond the ends).
+	 * @param	array	$shades	Shade rules.
+	 * @param	float	$l	Lightness, 0..1.
+	 * @return	float
+	 */
+	private static function shadeIntensity(array $shades, float $l): float {
+		// nearest shades below and above
+		$below = $above = null;
+		foreach ($shades as $shade) {
+			if ($shade['lightness'] <= $l && ($below === null || $shade['lightness'] > $below['lightness'])) {
+				$below = $shade;
+			}
+			if ($shade['lightness'] >= $l && ($above === null || $shade['lightness'] < $above['lightness'])) {
+				$above = $shade;
+			}
+		}
+		if ($below === null || $above === null || $below['lightness'] == $above['lightness']) {
+			return ($below ?? $above)['intensity'];
+		}
+		$t = ($l - $below['lightness']) / ($above['lightness'] - $below['lightness']);
+		return $below['intensity'] + $t * ($above['intensity'] - $below['intensity']);
+	}
+
+	/**
 	 * Tell whether a JSON value is a number.
 	 * @param	mixed	$v	Value.
 	 * @return	bool

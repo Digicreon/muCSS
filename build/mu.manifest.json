@@ -1,6 +1,5 @@
 [
 	"mu.base.css",
-	"mu.scheme.css",
 	"@colors",
 	"mu.typography.css",
 	"mu.links.css",

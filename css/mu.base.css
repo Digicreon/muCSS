@@ -28,6 +28,11 @@
 	--mu-form-element-spacing-vertical: 0.75rem;
 	--mu-form-element-spacing-horizontal: 1rem;
 	--mu-group-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+	--mu-button-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+	--mu-button-hover-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+	--mu-switch-color: #fff;
+	--mu-switch-thumb-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+	--mu-form-element-disabled-opacity: 0.5;
 	--mu-group-box-shadow-focus-with-button: 0 0 0 var(--mu-outline-width) var(--mu-primary-focus);
 	--mu-group-box-shadow-focus-with-input: 0 0 0 0.0625rem var(--mu-form-element-border-color);
 	--mu-modal-overlay-backdrop-filter: blur(0.375rem);
@@ -69,6 +74,14 @@
 	:root {
 		--mu-font-size: 131.25%;
 	}
+}
+
+/* Native controls that are not fully redrawn take the primary color */
+progress,
+[type=checkbox],
+[type=radio],
+[type=range] {
+	accent-color: var(--mu-primary);
 }
 
 /**

@@ -89,13 +89,13 @@ details summary[role=button]:not(.outline)::after {
  * Grouped accordion (.accordion)
  */
 .accordion {
-	border: 1px solid var(--mu-secondary-background);
+	border: 1px solid var(--mu-muted-border-color);
 	border-radius: 0.375rem;
 	overflow: hidden;
 }
 .accordion > details {
 	margin-bottom: 0;
-	border-bottom: 1px solid var(--mu-secondary-background);
+	border-bottom: 1px solid var(--mu-muted-border-color);
 	border-radius: 0;
 }
 .accordion > details:last-child {
@@ -132,7 +132,7 @@ details summary[role=button]:not(.outline)::after {
 	transform: rotate(45deg);
 }
 .accordion > details[open] > summary {
-	border-bottom: 1px solid var(--mu-secondary-background);
+	border-bottom: 1px solid var(--mu-muted-border-color);
 }
 .accordion > details > :not(summary) {
 	padding: 0.75rem 1rem;

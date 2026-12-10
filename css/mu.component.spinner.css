@@ -6,7 +6,7 @@
 	display: inline-block;
 	width: 1.5rem;
 	height: 1.5rem;
-	border: 0.2em solid var(--mu-secondary-background);
+	border: 0.2em solid var(--mu-muted-border-color);
 	border-top-color: var(--mu-primary);
 	border-radius: 50%;
 	animation: mu-spin 0.6s linear infinite;

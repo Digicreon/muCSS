@@ -44,5 +44,135 @@
 			"zinc":    { "hue": 264.3, "intensity": 0.11 },
 			"slate":   { "hue": 265.2, "intensity": 0.23 }
 		}
+	},
+	"neutral": {
+		"about": "Surfaces, text and borders, from a single near grey: hue of the source family, chroma of its shade 'shade' times 'factor', capped at 'max', then faded near white ('fadeLight') and near black ('fadeDark'). Each color is a lightness, a fixed value, a lightness with an alpha, a shadow, or the lightness that reaches a contrast against colors listed before it.",
+		"family": "violet",
+		"chroma": { "shade": 550, "factor": 0.48, "max": 0.024, "fadeLight": 0.15, "fadeDark": 0.30 },
+		"colors": {
+			"background-color":                       { "light": 1.000, "dark": 0.205 },
+			"card-background-color":                  { "light": 1.000, "dark": 0.225 },
+			"dropdown-background-color":              { "light": 1.000, "dark": 0.225 },
+			"form-element-background-color":          { "light": 0.985, "dark": 0.240 },
+			"form-element-active-background-color":   { "light": 1.000, "dark": 0.240 },
+			"card-sectioning-background-color":       { "light": 0.985, "dark": 0.240 },
+			"code-background-color":                  { "light": 0.970, "dark": 0.240 },
+			"table-row-stripped-background-color":    { "light": 0.970, "dark": 0.240 },
+			"table-head-background-color":            { "light": 0.965, "dark": 0.250 },
+			"surface-color":                          { "light": 0.955, "dark": 0.290 },
+			"dropdown-hover-background-color":        { "light": 0.955, "dark": 0.290 },
+			"form-element-selected-background-color": { "light": 0.955, "dark": 0.290 },
+			"table-row-hover-background-color":       { "light": 0.955, "dark": 0.290 },
+			"muted-border-color":                     { "light": 0.935, "dark": 0.270 },
+			"card-border-color":                      { "light": 0.935, "dark": 0.270 },
+			"dropdown-border-color":                  { "light": 0.935, "dark": 0.270 },
+			"table-border-color":                     { "light": 0.935, "dark": 0.270 },
+			"progress-background-color":              { "light": 0.915, "dark": 0.310 },
+			"range-border-color":                     { "light": 0.915, "dark": 0.310 },
+			"table-bordered-border-color":            { "light": 0.850, "dark": 0.380 },
+			"form-element-border-color": {
+				"light": { "contrast": 3, "against": ["background-color", "card-background-color", "form-element-background-color"] },
+				"dark":  { "contrast": 3, "against": ["background-color", "card-background-color", "form-element-background-color"] }
+			},
+			"switch-background-color": {
+				"light": { "contrast": 3, "against": ["background-color", "card-background-color", "form-element-background-color"] },
+				"dark":  { "contrast": 3, "against": ["background-color", "card-background-color", "form-element-background-color"] }
+			},
+			"range-active-border-color": {
+				"light": { "contrast": 3, "against": ["background-color", "card-background-color", "form-element-background-color"] },
+				"dark":  { "contrast": 3, "against": ["background-color", "card-background-color", "form-element-background-color"] }
+			},
+			"muted-color":                            { "light": 0.530, "dark": 0.630 },
+			"color":                                  { "light": 0.360, "dark": 0.830 },
+			"h1-color":                               { "light": 0.310, "dark": 0.960 },
+			"h2-color":                               { "light": 0.360, "dark": 0.915 },
+			"h3-color":                               { "light": 0.400, "dark": 0.830 },
+			"h4-color":                               { "light": 0.440, "dark": 0.780 },
+			"h5-color":                               { "light": 0.490, "dark": 0.740 },
+			"form-element-color":                     { "light": 0.270, "dark": 0.915 },
+			"inverted-background":                    { "light": 0.227, "dark": 0.957 },
+			"inverted-color":                         { "light": "#fff", "dark": "#000" },
+			"modal-overlay-background-color":         { "light": { "lightness": 0.930, "alpha": 0.75 }, "dark": { "lightness": 0.100, "alpha": 0.75 } },
+			"box-shadow":                             { "light": { "shadow": 0.650 }, "dark": { "shadow": 0.100 } }
+		}
+	},
+	"roles": {
+		"about": "Role colors. Lightness values are OKLCH; the chroma of a family at any lightness follows the palette rules. 'defaults': candidate families of the semantic roles, the first one far enough from the primary hue ('semanticAngle') is used (the farthest one if none is). A primary whose fill chroma is below 'greyChroma' is grey: fixed fill lightness, no semantic shift.",
+		"defaults": {
+			"success": ["green", "jade", "lime"],
+			"info":    ["cyan", "azure", "blue"],
+			"warning": ["amber", "pumpkin", "orange", "yellow"],
+			"error":   ["red", "pink"]
+		},
+		"semanticAngle": 40,
+		"greyChroma": 0.04,
+		"contrast": { "text": 4.5, "fill": 4.5 },
+		"text": {
+			"about": "Text color: lightest color (light mode) reaching the contrast on the page, the cards and the role tint; in dark mode, the fill if it reaches it, else the nearest lighter color. 'hueShifts' move light mode text out of the olive hues.",
+			"hover": 0.10,
+			"hueShifts": [
+				{ "from": 90,  "to": 110, "shift": -20 },
+				{ "from": 110, "to": 135, "shift": 15 }
+			]
+		},
+		"fill": {
+			"about": "Solid background: most vivid color reaching the contrast with white text, or with black text if it is 'blackRatio' times more vivid. Lightness capped at 'maxLightness' ('yellowMaxLightness' for 'yellowHues').",
+			"minLightness": 0.25,
+			"maxLightness": 0.80,
+			"yellowHues": [85, 115],
+			"yellowMaxLightness": 0.88,
+			"blackRatio": 1.3,
+			"greyLightness": 0.45,
+			"hover": 0.06
+		},
+		"background":       { "light": 0.9167, "dark": 0.2667 },
+		"backgroundStrong": { "light": 0.885,  "dark": 0.300 },
+		"alpha": { "focus": 0.375, "underline": 0.5, "separator": 0.2 },
+		"gradient": {
+			"about": "Lightness offsets from the fill, start and end. With black text, the end is darkened at most that much, while it keeps the contrast, and takes the text hue shift.",
+			"white": [-0.03, -0.13],
+			"black": [0.02, -0.08]
+		},
+		"lightVariant": {
+			"about": "spark (from contrast) and pop (from accent): same text color as their role in light mode, lighter in dark mode; light fill and tint.",
+			"fill": 0.80,
+			"background": { "light": 0.95, "dark": 0.2667 },
+			"darkShift": 0.12
+		},
+		"secondary": {
+			"about": "Muted primary: primary range, with all chromas reduced so that the fill chroma is 'ratio' times the primary fill chroma (between 'min' and 'max'); fill lightness of the primary. A primary below 'greyChroma' keeps its chroma; its fill lightness moves by 'greyShift'.",
+			"ratio": 0.45,
+			"min": 0.05,
+			"max": 0.09,
+			"greyChroma": 0.03,
+			"greyShift": 0.1
+		},
+		"tertiary": {
+			"about": "Neutral role: fill and tint from the neutral surface, text and inverse from the neutral text, border from the form fields.",
+			"fill":      { "light": 0.955, "dark": 0.290 },
+			"fillHover": { "light": 0.925, "dark": 0.330 }
+		},
+		"selection": { "light": 0.25, "dark": 0.1875 }
+	},
+	"checks": {
+		"about": "Contrasts checked by the build in light and dark modes (WCAG 2). '{role}' is replaced by each role.",
+		"list": [
+			{ "color": "color", "on": ["background-color", "card-background-color", "form-element-background-color", "code-background-color", "surface-color"], "min": 7 },
+			{ "color": "h1-color", "on": ["background-color", "card-background-color"], "min": 4.5 },
+			{ "color": "h2-color", "on": ["background-color", "card-background-color"], "min": 4.5 },
+			{ "color": "h3-color", "on": ["background-color", "card-background-color"], "min": 4.5 },
+			{ "color": "h4-color", "on": ["background-color", "card-background-color"], "min": 4.5 },
+			{ "color": "h5-color", "on": ["background-color", "card-background-color"], "min": 4.5 },
+			{ "color": "muted-color", "on": ["background-color", "card-background-color", "form-element-background-color", "code-background-color"], "min": 4.5 },
+			{ "color": "form-element-color", "on": ["form-element-background-color", "form-element-active-background-color"], "min": 7 },
+			{ "color": "form-element-border-color", "on": ["background-color", "card-background-color", "form-element-background-color"], "min": 3 },
+			{ "color": "switch-background-color", "on": ["background-color", "card-background-color"], "min": 3 },
+			{ "color": "inverted-color", "on": ["inverted-background"], "min": 7 },
+			{ "color": "mark-color", "on": ["mark-background-color"], "min": 4.5 },
+			{ "color": "{role}", "on": ["background-color", "card-background-color", "{role}-background"], "min": 4.5 },
+			{ "color": "{role}-hover", "on": ["background-color", "card-background-color"], "min": 4.5 },
+			{ "color": "{role}-border", "on": ["background-color", "card-background-color"], "min": 3 },
+			{ "color": "{role}-inverse", "on": ["{role}-fill", "{role}-fill-hover", "{role}-gradient-start", "{role}-gradient-end"], "min": 4.5 }
+		]
 	}
 }

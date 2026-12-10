@@ -185,14 +185,14 @@ php build/mu-build.php --no-check   # Skip the browser baseline check
 mucss/
   build/
     mu-build.php          # Build script
-    mu-color-gen.php      # Color variable generator
+    mu.rules.json         # Color rules: palette, neutral surfaces, roles, contrast checks
     mu.theme.json         # 20 theme definitions
+    mu-palette.php        # Prints the palette (380 colors)
+    lib/                  # Color math, palette and theme engine (MuColor, MuPalette, MuTheme)
     mu.manifest.json      # Ordered list of the CSS files
     mu-compat.php         # Browser baseline checker
-    pico.colors.css       # Color palette (from Pico CSS, until the new palette exists)
   css/
     mu.base.css           # Root variables, document, landmarks
-    mu.scheme.css         # Surface colors, light and dark modes
     mu.typography.css     # Text elements (also mu.links.css, mu.code.css)
     mu.forms*.css         # Form elements
     mu.accessibility.css  # Cursors, reduced motion

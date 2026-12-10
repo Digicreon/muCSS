@@ -18,7 +18,7 @@ Fixes integrated into µCSS. Since 2.0, µCSS no longer depends on Pico CSS: the
 | #672 | Nested lists have unwanted bottom margin | mu.typography.css |
 | #678, #694 | Tooltip mispositioned on inline elements (Chromium) | mu.component.tooltip.css |
 | #701 | Nav dropdown full-width on Firefox | mu.component.dropdown.css |
-| - | Tooltip: inverted surface colors (themed contrast is not always readable) | mu.scheme.css, mu-color-gen.php |
+| - | Tooltip: inverted surface colors (themed contrast is not always readable) | lib/MuTheme.php |
 | - | Tooltip: comfortable width (max-content + max-width) | mu.component.tooltip.css |
 
 ## Rejected

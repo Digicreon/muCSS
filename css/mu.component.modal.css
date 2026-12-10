@@ -185,7 +185,7 @@ dialog.modal-fullscreen > article {
 	padding: 0;
 	border: none;
 	background: transparent;
-	color: var(--mu-secondary);
+	color: var(--mu-muted-color);
 	font-size: 1.25rem;
 	line-height: 1;
 	cursor: pointer;
