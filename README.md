@@ -179,6 +179,30 @@ php build/mu-build.php --list       # List themes and base files
 php build/mu-build.php --no-check   # Skip the browser baseline check
 ```
 
+### Custom theme
+
+A theme only needs a primary color. A color is a palette family (`red`), a palette shade (`red-250`) or a hex color (`#3a5ccc`); a shade or a hex color is kept as is for the solid backgrounds (buttons, badges), and the other colors of the role are computed to reach the contrasts.
+
+```bash
+php build/mu-theme.php --primary=#3a5ccc                    # Theme colors (CSS variables) on the standard output
+php build/mu-theme.php --primary=red-250 --harmony=analogous --output=my-colors.css
+php build/mu-theme.php --help                               # All the options
+```
+
+The same keys can be given as a JSON file (`--theme=my-theme.json`), which also builds a full stylesheet:
+
+```json
+{ "name": "brand", "primary": "#3a5ccc", "contrast": "pink", "harmony": "complementary", "neutral": "auto" }
+```
+
+```bash
+php build/mu-build.php --theme=my-theme.json --output=mu.brand.css
+```
+
+- `contrast` and `accent`, when missing, come from the `harmony`: `triadic` (default, ±120° from the primary hue), `split` (±150°), `complementary` (180° and 90°), `analogous` (±30°), `monochrome` (same hue, darker and lighter), or two angles (`--harmony=180,90`).
+- `secondary` (muted primary), `tertiary` (neutral) and the semantic roles are derived too; the semantic roles keep away from the primary and from the derived hues.
+- `neutral` (surfaces and greys) is `violet` by default; `auto` takes the hue of the primary.
+
 ## Project structure
 
 ```
@@ -188,6 +212,7 @@ mucss/
     mu.rules.json         # Color rules: palette, neutral surfaces, roles, contrast checks
     mu.theme.json         # 20 theme definitions
     mu-palette.php        # Prints the palette (380 colors)
+    mu-theme.php          # Theme generator
     lib/                  # Color math, palette and theme engine (MuColor, MuPalette, MuTheme)
     mu.manifest.json      # Ordered list of the CSS files
     mu-compat.php         # Browser baseline checker

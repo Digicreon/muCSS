@@ -97,7 +97,7 @@
 		}
 	},
 	"roles": {
-		"about": "Role colors. Lightness values are OKLCH; the chroma of a family at any lightness follows the palette rules. 'defaults': candidate families of the semantic roles, the first one far enough from the primary hue ('semanticAngle') is used (the farthest one if none is). A primary whose fill chroma is below 'greyChroma' is grey: fixed fill lightness, no semantic shift.",
+		"about": "Role colors. Lightness values are OKLCH; the chroma of a family at any lightness follows the palette rules. 'defaults': candidate families of the semantic roles, the first one far enough ('semanticAngle') from the primary hue and the derived harmony hues is used (the farthest one if none is). A primary whose fill chroma is below 'greyChroma' is grey: fixed fill lightness, no semantic shift. A hex color whose chroma is below 'hexGreyChroma' is a pure grey.",
 		"defaults": {
 			"success": ["green", "jade", "lime"],
 			"info":    ["cyan", "azure", "blue"],
@@ -106,6 +106,7 @@
 		},
 		"semanticAngle": 40,
 		"greyChroma": 0.04,
+		"hexGreyChroma": 0.002,
 		"contrast": { "text": 4.5, "fill": 4.5 },
 		"text": {
 			"about": "Text color: lightest color (light mode) reaching the contrast on the page, the cards and the role tint; in dark mode, the fill if it reaches it, else the nearest lighter color. 'hueShifts' move light mode text out of the olive hues.",
@@ -152,7 +153,21 @@
 			"fill":      { "light": 0.955, "dark": 0.290 },
 			"fillHover": { "light": 0.925, "dark": 0.330 }
 		},
-		"selection": { "light": 0.25, "dark": 0.1875 }
+		"selection": { "light": 0.25, "dark": 0.1875 },
+		"harmony": {
+			"about": "Hues of 'contrast' and 'accent' when the theme does not give them: primary hue plus an angle (OKLCH). A list of angles: the one farthest from the semantic hues. The intensity of a hue is interpolated between the two nearest families of 'wheel'. At the primary hue (angle 0), the role takes the primary range, with a fill moved by 'sameHueFill' from the primary fill. The semantic roles then avoid the derived hues too (see 'semanticAngle'); a derived role still less than 'warningAngle' from a semantic role gives a warning.",
+			"default": "triadic",
+			"angles": {
+				"triadic":       [120, -120],
+				"split":         [150, -150],
+				"complementary": [180, [90, -90]],
+				"analogous":     [30, -30],
+				"monochrome":    [0, 0]
+			},
+			"wheel": ["red", "pink", "fuchsia", "purple", "violet", "indigo", "blue", "azure", "cyan", "jade", "green", "lime", "yellow", "amber", "pumpkin", "orange"],
+			"sameHueFill": { "contrast": -0.18, "accent": 0.22 },
+			"warningAngle": 20
+		}
 	},
 	"checks": {
 		"about": "Contrasts checked by the build in light and dark modes (WCAG 2). '{role}' is replaced by each role.",

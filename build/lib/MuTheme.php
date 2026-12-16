@@ -10,16 +10,21 @@ require_once __DIR__ . '/MuPalette.php';
  *
  * The JavaScript version of the generator must reproduce this code exactly: same operations, same order, same scans.
  *
- * A theme is an array: role => family name. "primary", "contrast" and "accent" are required; "secondary", "tertiary",
- * the semantic roles ("success", "info", "warning", "error") and "neutral" are derived when missing.
+ * A theme is an array: role => color. Only "primary" is required; the other roles are derived when missing ("contrast"
+ * and "accent" by the harmony, "secondary" from the primary, "tertiary" from the neutral, the semantic roles from their
+ * candidate families). A color is a palette family ("red", shade chosen by the engine), a palette shade ("red-250") or
+ * a hex color ("#3a5ccc"); a shade or a hex color is kept as the fill (solid background) of the role. Other keys:
+ * "neutral" (family, shade, hex color or "auto": hue of the primary), "harmony" (name or pair of angles), "name".
  */
 final class MuTheme {
 	/** Roles, in output order. */
 	public const ROLES = ['primary', 'secondary', 'tertiary', 'contrast', 'spark', 'accent', 'pop', 'success', 'info', 'warning', 'error'];
 	/** Keys a theme may give. */
-	private const THEME_KEYS = ['primary', 'secondary', 'tertiary', 'contrast', 'accent', 'success', 'info', 'warning', 'error', 'neutral'];
-	/** Keys a theme must give (until the harmonies derive "contrast" and "accent"). */
-	private const REQUIRED_KEYS = ['primary', 'contrast', 'accent'];
+	private const THEME_KEYS = ['name', 'primary', 'secondary', 'tertiary', 'contrast', 'accent', 'success', 'info', 'warning', 'error', 'neutral', 'harmony'];
+	/** Keys of a theme whose value is a color. */
+	private const COLOR_KEYS = ['primary', 'secondary', 'tertiary', 'contrast', 'accent', 'success', 'info', 'warning', 'error'];
+	/** Roles derived by the harmony when missing. */
+	private const HARMONY_ROLES = ['contrast', 'accent'];
 	/** Light variants: role => role it derives from. */
 	private const LIGHT_VARIANTS = ['spark' => 'contrast', 'pop' => 'accent'];
 	/** Semantic roles. */
@@ -104,61 +109,114 @@ final class MuTheme {
 
 	/**
 	 * Compute the colors of a theme.
-	 * @param	array	$theme	Theme: role => family name.
+	 * @param	array	$theme	Theme (see the class description).
 	 * @param	array	$rules	Rules, as returned by readRules().
 	 * @return	array	['families' => role => description, 'roles' => role => mode => kind => value,
-	 *			'colors' => mode => name => value, 'internal' => mode => name => hex (colors only used by the checks)].
+	 *			'colors' => mode => name => value, 'internal' => mode => name => hex (colors only used by the checks),
+	 *			'given' => roles whose fill was given (shade or hex color), 'warnings' => messages].
 	 * @throws	InvalidArgumentException	If the theme is not valid.
 	 * @throws	RuntimeException	If the rules are not valid.
 	 */
 	public static function compute(array $theme, array $rules): array {
 		self::validateTheme($theme, $rules);
-		$roleRules = $rules['roles'];
-		$out = ['families' => [], 'roles' => [], 'colors' => [], 'internal' => []];
+		$out = ['families' => [], 'roles' => [], 'colors' => [], 'internal' => [], 'given' => [], 'warnings' => []];
+
+		// primary
+		$inputs = [];
+		foreach (self::COLOR_KEYS as $key) {
+			if (isset($theme[$key])) {
+				$inputs[$key] = self::input($theme[$key], $rules);
+				if ($inputs[$key]['fill'] !== null) {
+					$out['given'][] = $key;
+				}
+			}
+		}
+		$primary = $inputs['primary']['source'];
+		$primaryFill = $inputs['primary']['fill'] ?? self::fill($primary, $rules);
+		$isGrey = (self::chroma($primary, $primaryFill['l']) < self::rule($rules, 'roles.greyChroma'));
 
 		// neutral colors
-		$neutralFamily = $theme['neutral'] ?? self::rule($rules, 'neutral.family');
-		$neutral = self::neutralSource($neutralFamily, $rules);
+		$neutralValue = $theme['neutral'] ?? self::rule($rules, 'neutral.family');
+		if ($neutralValue === 'auto') {
+			$neutral = self::neutralSource($primary, $rules);
+			$neutralLabel = 'auto (' . $inputs['primary']['label'] . ')';
+		} else {
+			$neutral = self::neutralSource(self::input($neutralValue, $rules)['source'], $rules);
+			$neutralLabel = $neutralValue;
+		}
 		foreach (self::MODES as $mode) {
 			$out['colors'][$mode] = self::neutralColors($neutral, $mode, $rules);
 		}
 
-		// role sources and fills
-		$primary = self::familySource($theme['primary'], $rules);
-		$primaryFill = self::fill($primary, $rules);
-		$isGrey = (self::chroma($primary, $primaryFill['l']) < self::rule($rules, 'roles.greyChroma'));
-		$families = [];
-		foreach (self::ROLES as $role) {
-			if (isset($theme[$role])) {
-				$families[$role] = $theme[$role];
-			} elseif (in_array($role, self::SEMANTIC_ROLES, true)) {
-				$families[$role] = self::semanticFamily($role, $primary['hue'], $isGrey, $rules);
+		// semantic roles away from the primary, then harmony roles (the complementary harmony moves away from the
+		// semantic hues), then semantic roles away from the primary and the derived harmony roles
+		$avoid = $isGrey ? [] : [$primary['hue']];
+		$semanticHues = [];
+		foreach (self::SEMANTIC_ROLES as $role) {
+			$semanticHues[$role] = isset($inputs[$role]) ? $inputs[$role]['source']['hue'] : self::rule($rules, 'palette.families.' . self::semanticFamily($role, $avoid, $rules) . '.hue');
+		}
+		$derived = [];
+		[$harmonyName, $angles] = self::harmony($theme['harmony'] ?? self::rule($rules, 'roles.harmony.default'), $rules);
+		foreach (self::HARMONY_ROLES as $i => $role) {
+			if (isset($inputs[$role])) {
+				continue;
+			}
+			$angle = self::harmonyAngle($angles[$i], $primary['hue'], $semanticHues);
+			if ($angle == 0) {
+				// same hue: the fill moves away from the primary fill
+				$source = $primary;
+				$fill = self::fillNear($source, $primaryFill['l'] + self::rule($rules, "roles.harmony.sameHueFill.$role"), $rules);
+			} else {
+				$source = self::wheelSource($primary['hue'] + $angle, $rules);
+				$fill = null;
+			}
+			$inputs[$role] = ['source' => $source, 'fill' => $fill, 'label' => sprintf('%s %+d°, hue %d', $harmonyName, $angle, round($source['hue']))];
+			if ($angle != 0) {
+				$avoid[] = $source['hue'];
+				$derived[] = $role;
+			}
+		}
+		foreach (self::SEMANTIC_ROLES as $role) {
+			if (!isset($inputs[$role])) {
+				$family = self::semanticFamily($role, $avoid, $rules);
+				$inputs[$role] = ['source' => self::familySource($family, $rules), 'fill' => null, 'label' => $family];
+			}
+		}
+		// a derived harmony role still near a semantic role is only a warning
+		foreach ($derived as $role) {
+			foreach (self::SEMANTIC_ROLES as $semantic) {
+				$distance = self::hueDistance($inputs[$role]['source']['hue'], $inputs[$semantic]['source']['hue']);
+				if ($distance < self::rule($rules, 'roles.harmony.warningAngle')) {
+					$out['warnings'][] = sprintf('%s (%s) is only %d° from %s (%s): give "%s" or "%s" in the theme to change it.',
+					                             $role, $inputs[$role]['label'], round($distance), $semantic, $inputs[$semantic]['label'], $role, $semantic);
+				}
 			}
 		}
 
+		// roles
 		foreach (self::ROLES as $role) {
-			if ($role === 'tertiary' && !isset($families['tertiary'])) {
+			if ($role === 'tertiary' && !isset($inputs['tertiary'])) {
 				$out['families'][$role] = 'neutral';
 				$out['roles'][$role] = self::tertiary($neutral, $out['colors'], $out['internal'], $rules);
 				continue;
 			}
 			if (isset(self::LIGHT_VARIANTS[$role])) {
 				$parent = self::LIGHT_VARIANTS[$role];
-				$out['families'][$role] = $families[$parent] . ' (light)';
-				$out['roles'][$role] = self::lightVariant(self::familySource($families[$parent], $rules), $out['roles'][$parent], $out['colors'], $out['internal'], $role, $rules);
+				$out['families'][$role] = $inputs[$parent]['label'] . ' (light)';
+				$out['roles'][$role] = self::lightVariant($inputs[$parent]['source'], $out['roles'][$parent], $out['colors'], $out['internal'], $role, $rules);
 				continue;
 			}
-			if ($role === 'secondary' && !isset($families['secondary'])) {
+			if ($role === 'secondary' && !isset($inputs['secondary'])) {
 				[$source, $fill] = self::secondarySource($primary, $primaryFill, $rules);
-				$out['families'][$role] = $theme['primary'] . ' (muted)';
+				$out['families'][$role] = $inputs['primary']['label'] . ' (muted)';
 			} else {
-				$source = ($role === 'primary') ? $primary : self::familySource($families[$role], $rules);
-				$fill = ($role === 'primary') ? $primaryFill : self::fill($source, $rules);
-				$out['families'][$role] = $families[$role];
+				$source = $inputs[$role]['source'];
+				$fill = ($role === 'primary') ? $primaryFill : ($inputs[$role]['fill'] ?? self::fill($source, $rules));
+				$out['families'][$role] = $inputs[$role]['label'];
 			}
 			$out['roles'][$role] = self::role($source, $fill, $out['colors'], $out['internal'], $role, $rules);
 		}
-		$out['families']['neutral'] = $neutralFamily;
+		$out['families']['neutral'] = $neutralLabel;
 
 		// filter that gives the inverse color to the icons of a solid background (the icons are grey images)
 		foreach ($out['roles'] as $role => $byMode) {
@@ -189,13 +247,17 @@ final class MuTheme {
 
 	/**
 	 * Check the contrasts listed in the rules.
+	 * A missed contrast of the inverse text on a fill given by the theme (shade or hex color) is only a warning; the
+	 * warnings of compute() are added.
 	 * @param	array	$colors	Theme colors, as returned by compute().
 	 * @param	array	$rules	Rules, as returned by readRules().
+	 * @param	?array	$warnings	Filled with one message per warning.
 	 * @return	string[]	One message per contrast that is not reached (empty if all are).
 	 * @throws	RuntimeException	If a check names an unknown color.
 	 */
-	public static function check(array $colors, array $rules): array {
+	public static function check(array $colors, array $rules, ?array &$warnings = null): array {
 		$errors = [];
+		$warnings = $colors['warnings'] ?? [];
 		foreach (self::MODES as $mode) {
 			$values = self::flatten($colors, $mode);
 			foreach (self::rule($rules, 'checks.list') as $check) {
@@ -207,7 +269,12 @@ final class MuTheme {
 						$on = str_replace('{role}', (string)$role, $on);
 						$ratio = MuColor::contrast($color, self::checkedColor($values, $on));
 						if ($ratio < $check['min']) {
-							$errors[] = sprintf('%s: --mu-%s on --mu-%s = %s:1 (%s required)', $mode, $name, $on, number_format(floor($ratio * 100) / 100, 2), $check['min']);
+							$message = sprintf('%s: --mu-%s on --mu-%s = %s:1 (%s required)', $mode, $name, $on, number_format(floor($ratio * 100) / 100, 2), $check['min']);
+							if ($check['color'] === '{role}-inverse' && in_array($role, $colors['given'] ?? [], true)) {
+								$warnings[] = "text contrast on a given fill, $message";
+							} else {
+								$errors[] = $message;
+							}
 						}
 					}
 				}
@@ -277,38 +344,111 @@ final class MuTheme {
 			if (!in_array($key, self::THEME_KEYS, true)) {
 				throw new InvalidArgumentException("unknown key '$key' (expected: " . implode(', ', self::THEME_KEYS) . ').');
 			}
-			if (!is_string($value) || !isset($rules['palette']['families'][$value])) {
-				throw new InvalidArgumentException("'$key': " . json_encode($value) . ' is not a family of the palette.');
+			if ($key === 'harmony') {
+				self::harmony($value, $rules);
+			} elseif ($key === 'name') {
+				if (!is_string($value) || !preg_match('/^[a-z0-9][a-z0-9_-]*$/i', $value)) {
+					throw new InvalidArgumentException("'name': " . json_encode($value, JSON_UNESCAPED_SLASHES) . ' is not a valid name (letters, digits, "-" and "_").');
+				}
+			} elseif (!is_string($value) || (!self::isColor($value, $rules) && !($key === 'neutral' && $value === 'auto'))) {
+				throw new InvalidArgumentException("'$key': " . json_encode($value) . ' is not a palette family, a palette shade ("red-250") nor a hex color ("#3a5ccc")'
+				                                   . (($key === 'neutral') ? ', nor "auto".' : '.'));
 			}
 		}
-		foreach (self::REQUIRED_KEYS as $key) {
-			if (!isset($theme[$key])) {
-				throw new InvalidArgumentException("missing key '$key'.");
-			}
+		if (!isset($theme['primary'])) {
+			throw new InvalidArgumentException("missing key 'primary'.");
 		}
 	}
 
 	/**
-	 * Family of a semantic role not given by the theme: the first candidate far enough from the primary hue,
-	 * or the farthest one. A grey primary takes the first candidate.
+	 * Tell whether a value is a color a theme may give: family, shade or hex color.
+	 * @param	string	$value	Value.
+	 * @param	array	$rules	Rules.
+	 * @return	bool
+	 */
+	private static function isColor(string $value, array $rules): bool {
+		if (isset($rules['palette']['families'][$value]) || preg_match('/^#([0-9a-f]{3}|[0-9a-f]{6})$/i', $value)) {
+			return true;
+		}
+		return (preg_match('/^([a-z]+)-(\d+)$/', $value, $m) && isset($rules['palette']['families'][$m[1]], $rules['palette']['shades'][$m[2]]));
+	}
+
+	/**
+	 * Name of a theme: its "name" key, else its primary if it is a family or a shade, else "custom".
+	 * @param	array	$theme	Theme.
+	 * @return	string
+	 */
+	public static function name(array $theme): string {
+		if (isset($theme['name'])) {
+			return $theme['name'];
+		}
+		$primary = $theme['primary'] ?? '';
+		return (is_string($primary) && preg_match('/^[a-z]+(-\d+)?$/', $primary)) ? $primary : 'custom';
+	}
+
+	/**
+	 * Angles of a harmony.
+	 * @param	mixed	$harmony	Name of a harmony of the rules, or pair of angles.
+	 * @param	array	$rules	Rules.
+	 * @return	array	[name, [contrast angle, accent angle]]; an angle may be a list of candidates.
+	 * @throws	InvalidArgumentException	If the harmony is not valid.
+	 */
+	private static function harmony(mixed $harmony, array $rules): array {
+		$angles = self::rule($rules, 'roles.harmony.angles');
+		if (is_string($harmony) && isset($angles[$harmony])) {
+			return [$harmony, $angles[$harmony]];
+		}
+		if (is_array($harmony) && array_is_list($harmony) && count($harmony) === 2
+		    && (is_int($harmony[0]) || is_float($harmony[0])) && (is_int($harmony[1]) || is_float($harmony[1]))) {
+			return ['angles', [(float)$harmony[0], (float)$harmony[1]]];
+		}
+		throw new InvalidArgumentException("'harmony': " . json_encode($harmony) . ' is not a harmony (' . implode(', ', array_keys($angles)) . ') nor a pair of angles.');
+	}
+
+	/**
+	 * Angle of a harmony role: the angle, or among candidate angles, the one whose hue is farthest from the semantic hues.
+	 * @param	mixed	$angle	Angle, or list of candidate angles.
+	 * @param	float	$hue	Hue of the primary.
+	 * @param	float[]	$semanticHues	Hues of the semantic roles.
+	 * @return	float
+	 */
+	private static function harmonyAngle(mixed $angle, float $hue, array $semanticHues): float {
+		if (!is_array($angle)) {
+			return (float)$angle;
+		}
+		$best = null;
+		$bestDistance = -1;
+		foreach ($angle as $candidate) {
+			$distance = 360;
+			foreach ($semanticHues as $semanticHue) {
+				$distance = min($distance, self::hueDistance($hue + $candidate, $semanticHue));
+			}
+			if ($distance > $bestDistance) {
+				$best = (float)$candidate;
+				$bestDistance = $distance;
+			}
+		}
+		return $best;
+	}
+
+	/**
+	 * Family of a semantic role not given by the theme: the first candidate far enough ("semanticAngle") from the hues
+	 * to avoid, or the one farthest from them.
 	 * @param	string	$role	Semantic role.
-	 * @param	float	$primaryHue	Hue of the primary.
-	 * @param	bool	$isGrey	True if the primary is grey.
+	 * @param	float[]	$avoid	Hues to avoid (primary unless it is grey, derived harmony roles).
 	 * @param	array	$rules	Rules.
 	 * @return	string	Family name.
 	 */
-	private static function semanticFamily(string $role, float $primaryHue, bool $isGrey, array $rules): string {
-		$candidates = self::rule($rules, "roles.defaults.$role");
-		if ($isGrey) {
-			return $candidates[0];
-		}
+	private static function semanticFamily(string $role, array $avoid, array $rules): string {
 		$angle = self::rule($rules, 'roles.semanticAngle');
 		$best = null;
 		$bestDistance = -1;
-		foreach ($candidates as $family) {
+		foreach (self::rule($rules, "roles.defaults.$role") as $family) {
 			$hue = self::rule($rules, "palette.families.$family.hue");
-			$distance = abs($hue - $primaryHue);
-			$distance = min($distance, 360 - $distance);
+			$distance = 360;
+			foreach ($avoid as $avoided) {
+				$distance = min($distance, self::hueDistance($hue, $avoided));
+			}
 			if ($distance >= $angle) {
 				return $family;
 			}
@@ -318,6 +458,17 @@ final class MuTheme {
 			}
 		}
 		return $best;
+	}
+
+	/**
+	 * Distance between two hues.
+	 * @param	float	$a	Hue, in degrees.
+	 * @param	float	$b	Hue, in degrees.
+	 * @return	float	0..180.
+	 */
+	private static function hueDistance(float $a, float $b): float {
+		$d = fmod(abs($a - $b), 360);
+		return min($d, 360 - $d);
 	}
 
 	/* ********** SOURCES ********** */
@@ -334,13 +485,67 @@ final class MuTheme {
 	}
 
 	/**
+	 * Color source of a color given by a theme, and its fill if it is a shade or a hex color.
+	 * @param	string	$value	Family, shade ("red-250") or hex color.
+	 * @param	array	$rules	Rules.
+	 * @return	array	['source' => array, 'fill' => ?array, 'label' => string].
+	 */
+	private static function input(string $value, array $rules): array {
+		if (isset($rules['palette']['families'][$value])) {
+			return ['source' => self::familySource($value, $rules), 'fill' => null, 'label' => $value];
+		}
+		$contrast = self::rule($rules, 'roles.contrast.fill');
+		if ($value[0] !== '#') {
+			[$family, $shade] = explode('-', $value);
+			$source = self::familySource($family, $rules);
+			return ['source' => $source, 'fill' => self::fillAt($source, $rules['palette']['shades'][$shade]['lightness'], $contrast), 'label' => $value];
+		}
+		// hex color: its hue, with the intensity that gives its chroma at its lightness, at most 1 (the most vivid
+		// families); a grey below 'hexGreyChroma'
+		$hex = MuColor::rgbToHex(MuColor::hexToRgb($value));
+		[$l, $c, $h] = MuColor::hexToOklch($hex);
+		$max = MuPalette::chromaAt($rules['palette'], $h, 1, $l);
+		$intensity = ($c < self::rule($rules, 'roles.hexGreyChroma') || $max <= 0) ? 0 : min(1, $c / $max);
+		$source = ['hue' => $h, 'intensity' => $intensity, 'palette' => $rules['palette']];
+		return ['source' => $source, 'fill' => ['l' => $l, 'hex' => $hex, 'inverse' => self::inverse($hex, $contrast)], 'label' => $hex];
+	}
+
+	/**
+	 * Color source of a hue of the color wheel: its intensity is interpolated between the two nearest families of the
+	 * wheel (rule "roles.harmony.wheel").
+	 * @param	float	$hue	Hue, in degrees (any value).
+	 * @param	array	$rules	Rules.
+	 * @return	array	Source.
+	 */
+	private static function wheelSource(float $hue, array $rules): array {
+		$hue = fmod(fmod($hue, 360) + 360, 360);
+		$wheel = [];
+		foreach (self::rule($rules, 'roles.harmony.wheel') as $family) {
+			$wheel[] = self::familySource($family, $rules);
+		}
+		usort($wheel, fn($a, $b) => $a['hue'] <=> $b['hue']);
+		$below = end($wheel);
+		$above = $wheel[0];
+		foreach ($wheel as $family) {
+			if ($family['hue'] <= $hue) {
+				$below = $family;
+			} else {
+				$above = $family;
+				break;
+			}
+		}
+		$span = fmod($above['hue'] - $below['hue'] + 360, 360);
+		$t = ($span > 0) ? fmod($hue - $below['hue'] + 360, 360) / $span : 0;
+		return ['hue' => $hue, 'intensity' => $below['intensity'] + $t * ($above['intensity'] - $below['intensity']), 'palette' => $rules['palette']];
+	}
+
+	/**
 	 * Color source of the neutral colors.
-	 * @param	string	$family	Family the neutral comes from.
+	 * @param	array	$family	Source of the color the neutral comes from.
 	 * @param	array	$rules	Rules.
 	 * @return	array	Source: ['hue' => float, 'chroma' => float, 'fade' => [float, float]].
 	 */
-	private static function neutralSource(string $family, array $rules): array {
-		$family = self::familySource($family, $rules);
+	private static function neutralSource(array $family, array $rules): array {
 		$shade = (string)self::rule($rules, 'neutral.chroma.shade');
 		$l = self::rule($rules, "palette.shades.$shade.lightness");
 		$chroma = min(self::chroma($family, $l) * self::rule($rules, 'neutral.chroma.factor'), self::rule($rules, 'neutral.chroma.max'));
@@ -364,8 +569,14 @@ final class MuTheme {
 		$l = $primaryFill['l'];
 		$source = $primary;
 		if ($primaryChroma < self::rule($rules, 'roles.secondary.greyChroma')) {
-			$shift = self::rule($rules, 'roles.secondary.greyShift');
-			$l += ($primaryFill['inverse'] === '#fff') ? -$shift : $shift;
+			// lightness moved away from the text (toward it if that leaves the fill range), kept within the fill range
+			$min = self::rule($rules, 'roles.fill.minLightness');
+			$max = self::rule($rules, 'roles.fill.maxLightness');
+			$shift = self::rule($rules, 'roles.secondary.greyShift') * (($primaryFill['inverse'] === '#fff') ? -1 : 1);
+			if ($l + $shift < $min || $l + $shift > $max) {
+				$shift = -$shift;
+			}
+			$l = max($min, min($max, $l + $shift));
 		} else {
 			// the whole range of the primary is muted by the same factor
 			$chroma = max(self::rule($rules, 'roles.secondary.min'), min(self::rule($rules, 'roles.secondary.max'), $primaryChroma * self::rule($rules, 'roles.secondary.ratio')));
@@ -515,6 +726,25 @@ final class MuTheme {
 			return ['l' => $black['l'], 'hex' => self::hex($source, $black['l']), 'inverse' => '#000'];
 		}
 		return ['l' => $white['l'], 'hex' => self::hex($source, $white['l']), 'inverse' => '#fff'];
+	}
+
+	/**
+	 * Fill of a source near a lightness (kept within the fill lightness range): if neither white nor black text reaches
+	 * the contrast, the nearest darker lightness where white text does.
+	 * @param	array	$source	Color source.
+	 * @param	float	$l	Wanted lightness.
+	 * @param	array	$rules	Rules.
+	 * @return	array	['l' => float, 'hex' => string, 'inverse' => '#fff' or '#000'].
+	 */
+	private static function fillNear(array $source, float $l, array $rules): array {
+		$contrast = self::rule($rules, 'roles.contrast.fill');
+		$l = max(self::rule($rules, 'roles.fill.minLightness'), min(self::rule($rules, 'roles.fill.maxLightness'), round($l * self::SCAN_STEPS) / self::SCAN_STEPS));
+		$fill = self::fillAt($source, $l, $contrast);
+		if (MuColor::contrast($fill['hex'], $fill['inverse']) >= $contrast) {
+			return $fill;
+		}
+		$found = self::scan($source, $l, 0, 0, fn($hex) => MuColor::contrast($hex, '#fff') >= $contrast);
+		return ['l' => $found['l'], 'hex' => $found['hex'], 'inverse' => '#fff'];
 	}
 
 	/**

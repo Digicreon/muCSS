@@ -10,7 +10,8 @@
 - `build/mu.manifest.json`: ordered list of the CSS files concatenated by the build (`@colors` marks where the generated theme colors go); the order decides the cascade (tooltip must precede button and modal; the grid must follow the forms; nav must follow mu.colors and hero, breadcrumb must follow nav; accordion precedes nav, and has more specific rules for what it keeps inside it; card must follow modal and dropdown; mu.utilities comes last); every `css/mu.*.css` file must be listed
 - `build/mu.rules.json`: color rules (palette: lightness and intensity of each shade, hue and intensity of each family; neutral surfaces; role colors; contrast checks); `build/lib/MuColor.php`: color math (OKLCH, sRGB gamut, WCAG contrast); `build/lib/MuPalette.php`: computes the 380 palette colors; `build/mu-palette.php [--format=css|json]` prints them
 - `build/lib/MuTheme.php`: theme engine, called by the build: chooses the role and neutral colors by contrast, checks the contrasts of the rules (the build fails if one is missed), writes the variables on two levels (values `--mu-{name}-light` / `-dark` on `:root`, then light and dark blocks of `var()`); `--mu-{role}-background` is the light tint (alerts, colored cards; `-background-strong` for their header/footer, `-separator` for their borders), `--mu-{role}-fill` the solid background (buttons, checkboxes, badges, `.bg-*`) with `--mu-{role}-inverse` text, `--mu-{role}-gradient` the gradient of colored banners (nav, header, hero), `--mu-{role}-inverse-filter` the CSS filter that gives the inverse color to the grey icons of a solid button (chevron, loading)
-- `build/mu.theme.json` — Array of 20 theme definitions (primary, contrast, accent; secondary, tertiary, semantic roles and neutral are derived)
+- `build/mu.theme.json` — Array of 20 theme definitions (primary, contrast, accent chosen by hand; secondary, tertiary, semantic roles and neutral are derived)
+- `build/mu-theme.php`: theme generator (CLI over `MuTheme`). A theme only needs `primary`; a color is a family (`red`), a shade (`red-250`) or a hex color, and a shade or hex color is kept as the role fill (a weak text contrast on it is only a warning). Missing `contrast`/`accent` come from the harmony (`triadic` by default, `split`, `complementary`, `analogous`, `monochrome` or two angles; rules in `roles.harmony`); the semantic roles then avoid the primary and the derived hues (warning if still under 20°). `neutral` accepts `auto` (hue of the primary); `name` names the output
 - `build/mu-compat.php`: reports CSS features that break the 2.0 browser baseline (Chrome 49+, Firefox 31+, Safari 10+, Edge 16+); the build runs it with `--strict` on every theme and fails on a baseline finding (`--no-check` skips it)
 - `tests/visual/mu-visual.php`: visual regression tool (captures every example page in light/dark at 390/768/1280/1536 px with headless Chrome, compares two sets); captures in `tests/visual/shots/` (git-ignored)
 - `css/mu.base.css`: root variables (theme-independent ones), document, landmarks, embedded content
@@ -35,6 +36,8 @@ php build/mu-build.php --no-minify  # Readable output (minified by default)
 php build/mu-build.php --output=f   # Backward compat: single theme → file
 php build/mu-compat.php [--verbose]  # Browser baseline report (on a readable build)
 php build/mu-palette.php [--format=json]  # Print the palette computed from mu.rules.json
+php build/mu-theme.php --primary=#3a5ccc [--harmony=…] [--output=f]  # Colors of a custom theme
+php build/mu-build.php --theme=my.json --output=f  # Full stylesheet of a custom theme
 php tests/visual/mu-visual.php capture <set>          # Capture all example pages
 php tests/visual/mu-visual.php compare <ref> <set>    # Pixel comparison + HTML report
 ```

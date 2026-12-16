@@ -200,7 +200,7 @@ function formatSize(int $b): string {
 if ($listOnly) {
 	fprintf(STDERR, "µCSS themes (%d):\n\n", count($themes));
 	foreach ($themes as $i => $theme) {
-		$primary = $theme['primary'] ?? '?';
+		$primary = MuTheme::name($theme);
 		$file = $i === 0 ? "mu.css + mu.{$primary}.css" : "mu.{$primary}.css";
 		fprintf(STDERR, "  %2d. %-10s → %s\n", $i + 1, $primary, $file);
 	}
@@ -255,15 +255,20 @@ foreach ($baseFiles as $f) {
 
 $built = 0;
 foreach ($themes as $i => $theme) {
-	$primary = $theme['primary'] ?? 'unknown';
+	$primary = MuTheme::name($theme);
 
 	// Theme colors, and their contrasts
 	fprintf(STDERR, "[%d/%d] Computing colors for '%s'...\n", $i + 1, count($themes), $primary);
 	try {
 		$colors = MuTheme::compute($theme, $rules);
-		$errors = MuTheme::check($colors, $rules);
+		$errors = MuTheme::check($colors, $rules, $warnings);
 	} catch (InvalidArgumentException | RuntimeException $e) {
 		fail("theme '$primary': " . $e->getMessage());
+	}
+	if ($warnings) {
+		foreach ($warnings as $warning) {
+			fwrite(STDERR, "  Warning: $warning\n");
+		}
 	}
 	if ($errors) {
 		fwrite(STDERR, '  ' . implode("\n  ", $errors) . "\n");
