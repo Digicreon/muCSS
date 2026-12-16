@@ -7,7 +7,7 @@
 ## Key files
 
 - `build/mu-build.php` — Main build script, generates themed CSS files into `dist/`
-- `build/mu.manifest.json`: ordered list of the CSS files concatenated by the build (`@colors` marks where the generated theme colors go); the order decides the cascade (tooltip must precede button and modal; the grid must follow the forms; nav must follow mu.colors and hero, breadcrumb must follow nav; accordion precedes nav, and has more specific rules for what it keeps inside it; card must follow modal and dropdown; mu.utilities comes last); every `css/mu.*.css` file must be listed
+- `build/mu.manifest.json`: ordered list of the CSS files concatenated into `dist/split/mu.core.css` (the theme colors, CSS variables only, come after it); the order decides the cascade (tooltip must precede button and modal; the grid must follow the forms; nav must follow mu.colors and hero, breadcrumb must follow nav; accordion precedes nav, and has more specific rules for what it keeps inside it; card must follow modal and dropdown; mu.utilities comes last); every `css/mu.*.css` file must be listed
 - `build/mu.rules.json`: color rules (palette: lightness and intensity of each shade, hue and intensity of each family; neutral surfaces; role colors; contrast checks); `build/lib/MuColor.php`: color math (OKLCH, sRGB gamut, WCAG contrast); `build/lib/MuPalette.php`: computes the 380 palette colors; `build/mu-palette.php [--format=css|json]` prints them
 - `build/lib/MuTheme.php`: theme engine, called by the build: chooses the role and neutral colors by contrast, checks the contrasts of the rules (the build fails if one is missed), writes the variables on two levels (values `--mu-{name}-light` / `-dark` on `:root`, then light and dark blocks of `var()`); `--mu-{role}-background` is the light tint (alerts, colored cards; `-background-strong` for their header/footer, `-separator` for their borders), `--mu-{role}-fill` the solid background (buttons, checkboxes, badges, `.bg-*`) with `--mu-{role}-inverse` text, `--mu-{role}-gradient` the gradient of colored banners (nav, header, hero), `--mu-{role}-inverse-filter` the CSS filter that gives the inverse color to the grey icons of a solid button (chevron, loading)
 - `build/mu.theme.json` — Array of 20 theme definitions (primary, contrast, accent chosen by hand; secondary, tertiary, semantic roles and neutral are derived)
@@ -23,7 +23,7 @@
 - `css/mu.utilities.css`: display, positioning and cursor utilities (`.d-*`, `.sticky-top`, `.fixed-top`, `.fixed-bottom`, `.clickable`)
 - `css/mu.component.*.css`: one file per component, native element styles and µCSS classes together (accordion, alert, badge, breadcrumb, button, card, dropdown, hero, loading, modal, nav, pagination, progress, skeleton, spinner, table, tabs, toast, tooltip)
 - Code derived from Pico CSS keeps its copyright notice in the file header ("Portions derived from Pico CSS v2.1.1")
-- `dist/` — Build output (21 CSS files: `mu.css` + 20 `mu.{color}.css`)
+- `dist/` — Build output, each file readable (`.css`) and minified (`.min.css`), 86 files: `split/mu.core.css` (structure), `split/mu.color.{name}.css` (20, variables only), `mu.{name}.css` (20 bundles, each exactly core + color), `mu.css` (azure), `mu.palette.css` (380 palette colors: variables, `.c-*`, `.bg-*`, `.border-*` classes)
 - `examples/` — HTML demos (49 files: index + 19 component pages + 9 native element pages + 20 theme recap pages)
 - `README.md` — Project documentation with installation, components, grid, dark mode, build
 
@@ -32,7 +32,7 @@
 ```bash
 php build/mu-build.php              # Build all 20 themes → dist/
 php build/mu-build.php --list       # List themes and base files
-php build/mu-build.php --no-minify  # Readable output (minified by default)
+php build/mu-build.php --output=f --no-minify  # One readable stylesheet (dist/ always gets both versions)
 php build/mu-build.php --output=f   # Backward compat: single theme → file
 php build/mu-compat.php [--verbose]  # Browser baseline report (on a readable build)
 php build/mu-palette.php [--format=json]  # Print the palette computed from mu.rules.json

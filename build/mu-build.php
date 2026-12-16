@@ -3,11 +3,14 @@
 /**
  * µCSS Build Script
  *
- * Assembles mu.css files by concatenating the CSS files listed in mu.manifest.json, in that order.
- * The "@colors" entry of the manifest marks where the theme colours (computed by lib/MuTheme.php from
- * mu.rules.json) are inserted. The order of the manifest decides the cascade.
- *
- * Reads an array of themes from mu.theme.json and generates one CSS file per theme in dist/.
+ * Builds dist/ from the CSS files listed in mu.manifest.json (concatenated in that order, which decides the cascade)
+ * and the themes of mu.theme.json (colors computed by lib/MuTheme.php from mu.rules.json):
+ *   split/mu.core.css           structure: the CSS files, without colors
+ *   split/mu.color.{name}.css   colors of a theme (CSS variables only)
+ *   mu.{name}.css               full stylesheet of a theme: exactly mu.core.css followed by mu.color.{name}.css
+ *   mu.css                      full stylesheet of the first theme (azure)
+ *   mu.palette.css              optional: the 380 palette colors, as variables and classes
+ * Each file also exists minified (.min.css); a minified bundle is the concatenation of the minified parts.
  *
  * Usage: php mu-build.php [options]
  *   --dir=DIR           directory of the manifest, themes and color rules (default: directory of this script)
@@ -16,9 +19,9 @@
  *   --manifest=FILE     ordered list of CSS files (default: mu.manifest.json)
  *   --theme=FILE        theme definitions (default: mu.theme.json)
  *   --rules=FILE        color rules (default: mu.rules.json)
- *   --output=FILE       build only the first theme, into FILE
- *   --no-minify         keep the output readable (it is minified by default)
- *   --minify            minify the output (default)
+ *   --output=FILE       build only the full stylesheet of the first theme, into FILE (nothing in dist/)
+ *   --no-minify         with --output: keep the output readable (it is minified by default)
+ *   --minify            with --output: minify the output (default)
  *   --no-banner         no µCSS banner (the license notice of the Pico CSS code is always kept)
  *   --no-check          do not run mu-compat.php (by default, the build fails if a rule breaks the browser baseline;
  *                       it always fails if a theme misses a contrast of the rules)
@@ -119,9 +122,8 @@ if (!is_readable($manifest)) {
 	fail("cannot read manifest: $manifest");
 }
 $manifestFiles = json_decode(file_get_contents($manifest), true);
-if (!is_array($manifestFiles) || !array_is_list($manifestFiles) || !in_array('@colors', $manifestFiles, true)) {
-	fprintf(STDERR, "Error: invalid manifest (a list of files including \"@colors\" is expected): %s\n", $manifest);
-	exit(1);
+if (!is_array($manifestFiles) || !array_is_list($manifestFiles) || !$manifestFiles) {
+	fail("invalid manifest (a list of CSS files is expected): $manifest");
 }
 foreach ($manifestFiles as $entry) {
 	if (!is_string($entry) || $entry === '') {
@@ -137,10 +139,6 @@ if ($unlisted = array_diff(array_map('basename', glob($cssDir . '/mu.*.css')), $
 }
 $baseFiles = [];
 foreach ($manifestFiles as $entry) {
-	if ($entry === '@colors') {
-		$baseFiles[] = ['label' => 'theme colors', 'path' => null];
-		continue;
-	}
 	$path = $cssDir . '/' . $entry;
 	if (!is_file($path) || !is_readable($path)) {
 		fail("file listed in the manifest not found: $path");
@@ -202,14 +200,11 @@ if ($listOnly) {
 	foreach ($themes as $i => $theme) {
 		$primary = MuTheme::name($theme);
 		$file = $i === 0 ? "mu.css + mu.{$primary}.css" : "mu.{$primary}.css";
+		$file .= " (split/mu.color.{$primary}.css)";
 		fprintf(STDERR, "  %2d. %-10s → %s\n", $i + 1, $primary, $file);
 	}
-	fprintf(STDERR, "\nBase files:\n");
+	fprintf(STDERR, "\nBase files (split/mu.core.css):\n");
 	foreach ($baseFiles as $j => $f) {
-		if ($f['path'] === null) {
-			fprintf(STDERR, "  %2d. %-30s (computed by lib/MuTheme.php)\n", $j + 1, $f['label']);
-			continue;
-		}
 		fprintf(STDERR, "  %2d. %-30s (%s)\n", $j + 1, $f['label'], formatSize(filesize($f['path'])));
 	}
 	exit(0);
@@ -233,100 +228,87 @@ if ($outFile !== null) {
 	$themes = [array_shift($themes)];
 }
 
-// Ensure dist directory exists
-if ($outFile === null && !is_dir($distDir)) {
-	if (!@mkdir($distDir, 0755, true)) {
-		fail("cannot create dist directory: $distDir");
-	}
-}
 
-// Read base file contents once
-$baseContents = [];
+// --- Core: the CSS files, in the order of the manifest ---
+$core = $noBanner ? LICENSE_NOTICE : "/*!\n * µCSS v{$version} - https://mucss.org - MIT License\n * Portions based on Pico CSS v2.1.1 (https://picocss.com), Copyright 2019-2025 Pico CSS, MIT License\n */\n";
 foreach ($baseFiles as $f) {
-	if ($f['path'] === null) {
-		$baseContents[] = ['label' => $f['label'], 'content' => null];
-		continue;
-	}
 	$content = file_get_contents($f['path']);
 	$content = str_replace("\xEF\xBB\xBF", '', $content);
 	$content = preg_replace('/@charset\s+"[^"]*"\s*;?\s*/', '', $content);
-	$baseContents[] = ['label' => $f['label'], 'content' => trim($content)];
+	$core .= "\n/* === {$f['label']} === */\n" . trim($content) . "\n";
+}
+if (!$noCheck) {
+	checkCompatibility($core, 'core');
+}
+$coreMin = ($noBanner ? LICENSE_NOTICE : "/*! µCSS v{$version} - mucss.org - MIT License - portions based on Pico CSS, Copyright 2019-2025 Pico CSS, MIT License */\n") . trim(minify($core)) . "\n";
+
+/**
+ * Write a file, readable and minified.
+ * @param	string	$path	Path of the readable file (the minified one ends with ".min.css").
+ * @param	string	$css	Readable CSS.
+ * @param	string	$min	Minified CSS.
+ */
+function writeBoth(string $path, string $css, string $min): void {
+	foreach ([$path => $css, preg_replace('/\.css$/', '.min.css', $path) => $min] as $file => $content) {
+		if (@file_put_contents($file, $content) === false) {
+			fail("cannot write $file");
+		}
+	}
+	fprintf(STDERR, "  → %s (%s, minified %s)\n", $path, formatSize(strlen($css)), formatSize(strlen($min)));
 }
 
+if ($outFile === null) {
+	foreach ([$distDir, "$distDir/split"] as $d) {
+		if (!is_dir($d) && !@mkdir($d, 0755, true)) {
+			fail("cannot create directory: $d");
+		}
+	}
+	writeBoth("$distDir/split/mu.core.css", $core, $coreMin);
+	$palette = MuPalette::css(MuPalette::compute($rules['palette']));
+	$palette = ($noBanner ? '' : "/*! µCSS v{$version} palette - https://mucss.org - MIT License */\n") . $palette;
+	writeBoth("$distDir/mu.palette.css", $palette, trim(minify($palette)) . "\n");
+}
+
+// --- Themes: colors, then the full stylesheets (core + colors) ---
 $built = 0;
 foreach ($themes as $i => $theme) {
-	$primary = MuTheme::name($theme);
+	$name = MuTheme::name($theme);
 
 	// Theme colors, and their contrasts
-	fprintf(STDERR, "[%d/%d] Computing colors for '%s'...\n", $i + 1, count($themes), $primary);
+	fprintf(STDERR, "[%d/%d] Computing colors for '%s'...\n", $i + 1, count($themes), $name);
 	try {
 		$colors = MuTheme::compute($theme, $rules);
 		$errors = MuTheme::check($colors, $rules, $warnings);
 	} catch (InvalidArgumentException | RuntimeException $e) {
-		fail("theme '$primary': " . $e->getMessage());
+		fail("theme '$name': " . $e->getMessage());
 	}
-	if ($warnings) {
-		foreach ($warnings as $warning) {
-			fwrite(STDERR, "  Warning: $warning\n");
-		}
+	foreach ($warnings as $warning) {
+		fwrite(STDERR, "  Warning: $warning\n");
 	}
 	if ($errors) {
 		fwrite(STDERR, '  ' . implode("\n  ", $errors) . "\n");
-		fail("the theme '$primary' misses " . count($errors) . " contrast(s) of the rules (see mu.rules.json)");
+		fail("the theme '$name' misses " . count($errors) . " contrast(s) of the rules (see mu.rules.json)");
 	}
-	$colorsContent = MuTheme::css($colors);
-
-	// Assemble, in the order of the manifest
-	$parts = [];
-	if (!$noBanner) {
-		$parts[] = "/*!\n * µCSS v{$version}, theme: {$primary}\n * https://mucss.org - MIT License\n * Portions based on Pico CSS v2.1.1 (https://picocss.com), Copyright 2019-2025 Pico CSS, MIT License\n * Generated: " . date('Y-m-d H:i:s') . "\n */\n";
-	}
-	if ($noBanner) {
-		$parts[] = LICENSE_NOTICE;
-	}
-	foreach ($baseContents as $bc) {
-		$parts[] = "/* === {$bc['label']} === */\n";
-		$parts[] = trim($bc['content'] ?? $colorsContent) . "\n\n";
-	}
-
-	$output = implode('', $parts);
+	$color = ($noBanner ? '' : "\n/*! µCSS v{$version} theme colors: {$name} */\n") . MuTheme::css($colors);
 	if (!$noCheck) {
-		checkCompatibility($output, $primary);
+		checkCompatibility($color, $name);
 	}
+	$colorMin = ($noBanner ? '' : "/*! µCSS theme colors: {$name} */\n") . trim(minify($color)) . "\n";
 
-	if ($minify) {
-		$output = minify($output);
-		$banner = $noBanner ? LICENSE_NOTICE : "/*! µCSS (muCSS) - mucss.org - MIT License - portions based on Pico CSS, Copyright 2019-2025 Pico CSS, MIT License */\n";
-		$output = $banner . trim($output) . "\n";
-	}
-
-	// Write output
 	if ($outFile !== null) {
-		// Backward compat: single file output
-		$dest = $outFile;
-		if (@file_put_contents($dest, $output) === false) {
-			fail("cannot write $dest");
+		$output = $minify ? $coreMin . $colorMin : $core . $color;
+		if (@file_put_contents($outFile, $output) === false) {
+			fail("cannot write $outFile");
 		}
-		fprintf(STDERR, "  → %s (%s)%s\n", $dest, formatSize(strlen($output)), $minify ? ' [minified]' : '');
+		fprintf(STDERR, "  → %s (%s)%s\n", $outFile, formatSize(strlen($output)), $minify ? ' [minified]' : '');
 	} else {
-		// Multi-theme output to dist/
-		$namedDest = $distDir . "/mu.{$primary}.css";
-		if (@file_put_contents($namedDest, $output) === false) {
-			fail("cannot write $namedDest");
-		}
-		fprintf(STDERR, "  → %s (%s)%s\n", $namedDest, formatSize(strlen($output)), $minify ? ' [minified]' : '');
-
-		// Theme index 0 also generates mu.css (default)
+		writeBoth("$distDir/split/mu.color.{$name}.css", $color, $colorMin);
+		writeBoth("$distDir/mu.{$name}.css", $core . $color, $coreMin . $colorMin);
 		if ($i === 0) {
-			$defaultDest = $distDir . '/mu.css';
-			if (@file_put_contents($defaultDest, $output) === false) {
-				fail("cannot write $defaultDest");
-			}
-			fprintf(STDERR, "  → %s (default copy)%s\n", $defaultDest, $minify ? ' [minified]' : '');
+			writeBoth("$distDir/mu.css", $core . $color, $coreMin . $colorMin);
 		}
 	}
-
 	$built++;
 }
 
-fprintf(STDERR, "\nµCSS build complete: %d theme(s) built%s\n", $built, $minify ? ' [minified]' : '');
+fprintf(STDERR, "\nµCSS build complete: %d theme(s) built\n", $built);

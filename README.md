@@ -22,10 +22,10 @@ Full-featured themeable CSS framework with no dependency.
 
 ```html
 <!-- Default theme (azure) -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@digicreon/mucss/dist/mu.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@digicreon/mucss/dist/mu.min.css">
 
 <!-- Or pick a specific color theme -->
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@digicreon/mucss/dist/mu.violet.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@digicreon/mucss/dist/mu.violet.min.css">
 ```
 
 ### npm
@@ -38,13 +38,18 @@ npm install @digicreon/mucss
 
 ```html
 <!-- Default theme (azure) -->
-<link rel="stylesheet" href="dist/mu.css">
+<link rel="stylesheet" href="dist/mu.min.css">
 
 <!-- Or pick a specific color theme -->
-<link rel="stylesheet" href="dist/mu.violet.css">
+<link rel="stylesheet" href="dist/mu.violet.min.css">
 ```
 
-Each file is self-contained (native elements + colors + grid + all components).
+Each file is self-contained (native elements + colors + grid + all components). Every file comes readable (`.css`) and minified (`.min.css`): use the minified one in production.
+
+Other files of `dist/`:
+
+- `split/mu.core.css` (structure, no colors) and `split/mu.color.{name}.css` (colors of a theme, CSS variables only): `mu.{name}.css` is exactly the first followed by the second, so the structure can be cached once for several themes, or followed by the colors of a custom theme.
+- `mu.palette.css` (optional): the 380 colors of the palette (20 families, shades 50 to 950) as variables (`--mu-color-red-500`) and classes (`.c-red-500`, `.bg-red-500`, `.border-red-500`).
 
 ## Available themes
 
@@ -173,8 +178,7 @@ Chrome 49+, Firefox 31+, Safari 10+ and Edge 16+ (browsers supporting CSS variab
 Requires PHP. No other dependencies.
 
 ```bash
-php build/mu-build.php              # Build all 20 themes into dist/
-php build/mu-build.php --no-minify  # Readable output (minified by default)
+php build/mu-build.php              # Build all 20 themes into dist/ (readable and minified)
 php build/mu-build.php --list       # List themes and base files
 php build/mu-build.php --no-check   # Skip the browser baseline check
 ```
@@ -198,6 +202,8 @@ The same keys can be given as a JSON file (`--theme=my-theme.json`), which also 
 ```bash
 php build/mu-build.php --theme=my-theme.json --output=mu.brand.css
 ```
+
+The colors alone (`mu-theme.php`) can also follow `dist/split/mu.core.min.css`, in a second `<link>` or concatenated to it.
 
 - `contrast` and `accent`, when missing, come from the `harmony`: `triadic` (default, ±120° from the primary hue), `split` (±150°), `complementary` (180° and 90°), `analogous` (±30°), `monochrome` (same hue, darker and lighter), or two angles (`--harmony=180,90`).
 - `secondary` (muted primary), `tertiary` (neutral) and the semantic roles are derived too; the semantic roles keep away from the primary and from the derived hues.
@@ -225,7 +231,7 @@ mucss/
     mu.colors.css         # Color utility classes
     mu.utilities.css      # Display and positioning utilities
     mu.component.*.css    # Components, one file each
-  dist/                   # Build output (21 CSS files)
+  dist/                   # Build output (86 CSS files, see Installation)
   documentation/          # Component and feature documentation
   examples/               # HTML demos for each component
   tests/visual/           # Visual regression tool

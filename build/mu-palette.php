@@ -4,7 +4,8 @@
  * µCSS palette: prints the 380 colors of the palette (20 families, shades 50 to 950), computed from build/mu.rules.json.
  *
  * Usage: php mu-palette.php [--format=css|json] [--rules=mu.rules.json]
- *   --format=css   CSS variables (--mu-color-{family}-{shade}), the default
+ *   --format=css   CSS (the content of dist/mu.palette.css): variables --mu-color-{family}-{shade},
+ *                  classes .c-*, .bg-*, .border-* (the default)
  *   --format=json  {"family": {"shade": "#rrggbb"}}
  */
 require __DIR__ . '/lib/MuPalette.php';
@@ -41,11 +42,4 @@ if ($format === 'json') {
 	echo json_encode($palette, JSON_PRETTY_PRINT | JSON_FORCE_OBJECT), "\n";
 	exit(0);
 }
-echo ":root {\n";
-foreach ($palette as $family => $shades) {
-	echo "\t/* $family */\n";
-	foreach ($shades as $shade => $hex) {
-		echo "\t--mu-color-$family-$shade: $hex;\n";
-	}
-}
-echo "}\n";
+echo MuPalette::css($palette);

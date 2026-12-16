@@ -57,6 +57,30 @@ final class MuPalette {
 	}
 
 	/**
+	 * Write the palette as CSS: a variable per shade (--mu-color-{family}-{shade}), then text, background and border
+	 * classes (.c-*, .bg-*, .border-*). A background class takes white or black text, whichever contrasts most.
+	 * The colors do not change with the light or dark mode.
+	 * @param	array	$palette	Palette, as returned by compute().
+	 * @return	string
+	 */
+	public static function css(array $palette): string {
+		$vars = $c = $bg = $border = '';
+		foreach ($palette as $family => $shades) {
+			$vars .= "\t/* $family */\n";
+			foreach ($shades as $shade => $hex) {
+				$name = "$family-$shade";
+				$text = (MuColor::contrast($hex, '#fff') >= MuColor::contrast($hex, '#000')) ? '#fff' : '#000';
+				$vars .= "\t--mu-color-$name: $hex;\n";
+				$c .= ".c-$name { color: var(--mu-color-$name); }\n";
+				$bg .= ".bg-$name { background-color: var(--mu-color-$name); color: $text; }\n";
+				$border .= ".border-$name { border-color: var(--mu-color-$name); }\n";
+			}
+		}
+		return "/* Palette: " . count($palette) . " families of " . count(reset($palette)) . " shades, the same in light and dark modes. */\n"
+		       . ":root {\n$vars}\n\n/* Text color */\n$c\n/* Background color, with a readable text color */\n$bg\n/* Border color */\n$border";
+	}
+
+	/**
 	 * Chroma of a family at any lightness: the shade intensity is interpolated between the two nearest shades.
 	 * At the lightness of a shade, it gives the chroma of that shade.
 	 * @param	array	$rules	Palette rules, as returned by readRules().

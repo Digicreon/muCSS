@@ -1,6 +1,5 @@
 [
 	"mu.base.css",
-	"@colors",
 	"mu.typography.css",
 	"mu.links.css",
 	"mu.component.tooltip.css",
