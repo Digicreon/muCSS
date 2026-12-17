@@ -284,51 +284,157 @@ final class MuTheme {
 	}
 
 	/**
-	 * Write the CSS of a theme.
+	 * Write the CSS of a theme, from the template build/mu.color.template.css.
 	 * @param	array	$colors	Theme colors, as returned by compute().
 	 * @return	string
 	 */
 	public static function css(array $colors): string {
 		$names = self::variableNames($colors);
-		$out = "/*\n * Theme colors, computed from build/mu.rules.json:\n";
 		$list = [];
 		foreach ($colors['families'] as $role => $family) {
 			$list[] = "$role $family";
 		}
-		$out .= ' * ' . wordwrap(implode(', ', $list), 110, "\n * ") . ".\n */\n\n";
-
 		// level 1: the values
-		$out .= "/* Values: override them in a :root rule of your own style sheet. */\n:root {\n";
-		$out .= "\t/* neutral ({$colors['families']['neutral']}) */\n";
+		$values = ["/* neutral ({$colors['families']['neutral']}) */"];
 		foreach ($names as $group => $groupNames) {
-			if ($group !== 'neutral' && $group !== 'other') {
-				$out .= "\n\t/* $group ({$colors['families'][$group]}) */\n";
-			} elseif ($group === 'other') {
-				$out .= "\n\t/* from the roles */\n";
+			if ($group !== 'neutral') {
+				array_push($values, '', ($group === 'other') ? '/* from the roles */' : "/* $group ({$colors['families'][$group]}) */");
 			}
 			foreach ($groupNames as $name => $value) {
-				$out .= "\t--mu-$name-light: {$value['light']};\n\t--mu-$name-dark: {$value['dark']};\n";
+				array_push($values, "--mu-$name-light: {$value['light']};", "--mu-$name-dark: {$value['dark']};");
 			}
 		}
-		$out .= "}\n\n";
-
 		// level 2: the light and dark modes
-		$block = function (string $mode, string $indent) use ($names): string {
-			$s = "{$indent}\tcolor-scheme: $mode;\n";
+		$block = function (string $mode) use ($names): string {
+			$lines = ["color-scheme: $mode;"];
 			foreach ($names as $groupNames) {
 				foreach (array_keys($groupNames) as $name) {
-					$s .= "{$indent}\t--mu-$name: var(--mu-$name-$mode);\n";
+					$lines[] = "--mu-$name: var(--mu-$name-$mode);";
 				}
 			}
 			foreach (self::ALIASES as $name => $target) {
-				$s .= "{$indent}\t--mu-$name: var(--mu-$target);\n";
+				$lines[] = "--mu-$name: var(--mu-$target);";
 			}
-			return $s;
+			return implode("\n", $lines);
 		};
-		$out .= "/* Light mode (default) */\n[data-theme=light],\n:root:not([data-theme=dark]) {\n" . $block('light', '') . "}\n\n";
-		$out .= "/* Dark mode (automatic) */\n@media only screen and (prefers-color-scheme: dark) {\n\t:root:not([data-theme]) {\n" . $block('dark', "\t") . "\t}\n}\n\n";
-		$out .= "/* Dark mode (forced) */\n[data-theme=dark] {\n" . $block('dark', '') . "}\n";
-		return $out;
+		return self::template(self::readTemplate('mu.color.template.css'), [
+			'families' => wordwrap(implode(', ', $list), 110, "\n"),
+			'values'   => implode("\n", $values),
+			'light'    => $block('light'),
+			'dark'     => $block('dark'),
+		]);
+	}
+
+	/**
+	 * Write the recap page of a theme (all the components), from the template build/mu.theme.template.html. It starts
+	 * with the colors of the roles and of the neutral, with their hex values, and the warnings of the theme.
+	 * @param	array	$colors		Theme colors, as returned by compute().
+	 * @param	array	$warnings	Warnings, as returned by check().
+	 * @param	string	$name		Theme name.
+	 * @param	string	$stylesheet	HTML that loads the full stylesheet of the theme ("<link>" or "<style>").
+	 * @param	string	$back		HTML of the link back to the examples, or an empty string.
+	 * @return	string
+	 */
+	public static function page(array $colors, array $warnings, string $name, string $stylesheet, string $back = ''): string {
+		$hex = function (string $light, string $dark): string {
+			return '<small>' . (($light === $dark) ? $light : "$light / $dark") . '</small>';
+		};
+		$cell = function (string $style, string $text, string $light, string $dark) use ($hex): string {
+			return "<td><span class=\"swatch\" style=\"$style\">$text</span>" . $hex($light, $dark) . '</td>';
+		};
+		$row = function (string $role, string $from, array $cells): string {
+			return "<tr>\n\t<th scope=\"row\">$role</th>\n\t<td>" . htmlspecialchars($from) . "</td>\n\t" . implode("\n\t", $cells) . "\n</tr>";
+		};
+		$rows = [];
+		foreach (self::ROLES as $role) {
+			[$l, $d] = [$colors['roles'][$role]['light'], $colors['roles'][$role]['dark']];
+			$rows[] = $row($role, $colors['families'][$role], [
+				$cell("color: var(--mu-$role)", 'Aa', $l['base'], $d['base']),
+				$cell("background: var(--mu-$role-fill); color: var(--mu-$role-inverse)", 'Aa', $l['fill'], $d['fill']),
+				$cell("background: var(--mu-$role-background); color: var(--mu-$role)", 'Aa', $l['background'], $d['background']),
+			]);
+		}
+		[$l, $d] = [$colors['colors']['light'], $colors['colors']['dark']];
+		$rows[] = $row('neutral', $colors['families']['neutral'], [
+			$cell('color: var(--mu-color)', 'Aa', $l['color'], $d['color']),
+			$cell('background: var(--mu-surface-color); color: var(--mu-color)', 'Aa', $l['surface-color'], $d['surface-color']),
+			$cell('background: var(--mu-background-color); color: var(--mu-color)', 'Aa', $l['background-color'], $d['background-color']),
+		]);
+		$section = [
+			'<!-- Colors -->',
+			'<section>',
+			"\t<h2>Colors</h2>",
+			"\t<p>Text, fill (solid background) and tint (light background) of each role. Hex values: light mode / dark mode.</p>",
+			"\t<div class=\"overflow-auto\">",
+			"\t\t<table>",
+			"\t\t\t<thead>",
+			"\t\t\t\t<tr><th scope=\"col\">Role</th><th scope=\"col\">From</th><th scope=\"col\">Text</th><th scope=\"col\">Fill</th><th scope=\"col\">Tint</th></tr>",
+			"\t\t\t</thead>",
+			"\t\t\t<tbody>",
+			"\t\t\t\t" . str_replace("\n", "\n\t\t\t\t", implode("\n", $rows)),
+			"\t\t\t</tbody>",
+			"\t\t</table>",
+			"\t</div>",
+		];
+		if ($warnings) {
+			array_push($section, "\t<div class=\"alert alert-warning\">", "\t\t<strong class=\"alert-title\">Warnings</strong>", "\t\t<ul>");
+			foreach ($warnings as $warning) {
+				$section[] = "\t\t\t<li>" . htmlspecialchars($warning) . '</li>';
+			}
+			array_push($section, "\t\t</ul>", "\t</div>");
+		}
+		$section[] = '</section>';
+		return self::template(self::readTemplate('mu.theme.template.html'), [
+			'name'       => $name,
+			'title'      => ucfirst($name),
+			'stylesheet' => $stylesheet,
+			'back'       => $back,
+			'colors'     => implode("\n", $section),
+		]);
+	}
+
+	/**
+	 * Fill a template: each "{{key}}" marker is replaced by its value. When a value has several lines, the text before
+	 * the marker on its line is repeated before each of them (the indentation, or " * " in a comment), except on the
+	 * empty lines. A marker alone on its line with an empty value removes the line. The JavaScript version of the
+	 * generator fills the same templates the same way.
+	 * @param	string	$template	Template.
+	 * @param	array	$values		Values: key => text.
+	 * @return	string
+	 * @throws	RuntimeException	If a marker has no value.
+	 */
+	public static function template(string $template, array $values): string {
+		// a marker alone on its line, without value: the line disappears
+		$template = preg_replace_callback('/^[ \t]*\{\{([a-z]+)\}\}[ \t]*\n/m', fn(array $m) => (($values[$m[1]] ?? null) === '') ? '' : $m[0], $template);
+		return preg_replace_callback('/^(.*?)\{\{([a-z]+)\}\}/m', function (array $m) use ($values): string {
+			if (!isset($values[$m[2]])) {
+				throw new RuntimeException("no value for the template marker {{{$m[2]}}}.");
+			}
+			$lines = explode("\n", (string)$values[$m[2]]);
+			$first = array_shift($lines);
+			$out = ($first === '' && $lines) ? rtrim($m[1]) : $m[1] . $first;
+			foreach ($lines as $line) {
+				$out .= "\n" . (($line === '') ? rtrim($m[1]) : $m[1] . $line);
+			}
+			return $out;
+		}, $template);
+	}
+
+	/**
+	 * Read a template of the build directory.
+	 * @param	string	$file	File name.
+	 * @return	string
+	 * @throws	RuntimeException	If the file cannot be read.
+	 */
+	public static function readTemplate(string $file): string {
+		static $cache = [];
+		$path = dirname(__DIR__) . "/$file";
+		if (!isset($cache[$path])) {
+			if (!is_readable($path) || ($cache[$path] = file_get_contents($path)) === false) {
+				throw new RuntimeException("cannot read the template $path.");
+			}
+		}
+		return $cache[$path];
 	}
 
 	/* ********** THEME ********** */

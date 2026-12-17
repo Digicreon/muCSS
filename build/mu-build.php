@@ -11,6 +11,8 @@
  *   mu.css                      full stylesheet of the first theme (azure)
  *   mu.palette.css              optional: the 380 palette colors, as variables and classes
  * Each file also exists minified (.min.css); a minified bundle is the concatenation of the minified parts.
+ * It also writes the recap page of each theme (examples/theme-{name}.html, from mu.theme.template.html), and the
+ * list of the themes in examples/index.html (between the "@mu-themes" comments).
  *
  * Usage: php mu-build.php [options]
  *   --dir=DIR           directory of the manifest, themes and color rules (default: directory of this script)
@@ -19,9 +21,12 @@
  *   --manifest=FILE     ordered list of CSS files (default: mu.manifest.json)
  *   --theme=FILE        theme definitions (default: mu.theme.json)
  *   --rules=FILE        color rules (default: mu.rules.json)
+ *   --examples-dir=DIR  directory of the example pages (default: ../examples)
  *   --output=FILE       build only the full stylesheet of the first theme, into FILE (nothing in dist/)
- *   --no-minify         with --output: keep the output readable (it is minified by default)
- *   --minify            with --output: minify the output (default)
+ *   --page=FILE         write the recap page of the first theme into FILE (nothing in dist/); it loads the
+ *                       stylesheet of --output, or contains it without --output
+ *   --no-minify         with --output or --page: keep the stylesheet readable (it is minified by default)
+ *   --minify            with --output or --page: minify the stylesheet (default)
  *   --no-banner         no µCSS banner (the license notice of the Pico CSS code is always kept)
  *   --no-check          do not run mu-compat.php (by default, the build fails if a rule breaks the browser baseline;
  *                       it always fails if a theme misses a contrast of the rules)
@@ -31,7 +36,7 @@
 
 require __DIR__ . '/lib/MuTheme.php';
 
-const OPTIONS = ['dir:', 'css-dir:', 'dist-dir:', 'manifest:', 'output:', 'rules:', 'theme:', 'minify', 'no-minify', 'no-banner', 'no-check', 'list', 'help'];
+const OPTIONS = ['dir:', 'css-dir:', 'dist-dir:', 'examples-dir:', 'manifest:', 'output:', 'page:', 'rules:', 'theme:', 'minify', 'no-minify', 'no-banner', 'no-check', 'list', 'help'];
 
 /**
  * Prints an error and exits.
@@ -82,7 +87,10 @@ if (isset($opts['help'])) {
 $dir        = rtrim($opts['dir'] ?? __DIR__, '/');
 $cssDir     = rtrim($opts['css-dir'] ?? dirname(__DIR__) . '/css', '/');
 $distDir    = rtrim($opts['dist-dir'] ?? dirname(__DIR__) . '/dist', '/');
+$examplesDir = rtrim($opts['examples-dir'] ?? dirname(__DIR__) . '/examples', '/');
 $outFile    = $opts['output'] ?? null;
+$pageFile   = $opts['page'] ?? null;
+$single     = ($outFile !== null || $pageFile !== null);
 $manifest   = $opts['manifest'] ?? $dir . '/mu.manifest.json';
 $rulesFile  = $opts['rules'] ?? $dir . '/mu.rules.json';
 $themeFile  = $opts['theme'] ?? $dir . '/mu.theme.json';
@@ -223,8 +231,8 @@ try {
 	fail($e->getMessage());
 }
 
-// If --output is set, only build the first theme to that path (backward compat)
-if ($outFile !== null) {
+// With --output or --page, only build the first theme
+if ($single) {
 	$themes = [array_shift($themes)];
 }
 
@@ -250,15 +258,40 @@ $coreMin = ($noBanner ? LICENSE_NOTICE : "/*! µCSS v{$version} - mucss.org - MI
  */
 function writeBoth(string $path, string $css, string $min): void {
 	foreach ([$path => $css, preg_replace('/\.css$/', '.min.css', $path) => $min] as $file => $content) {
-		if (@file_put_contents($file, $content) === false) {
-			fail("cannot write $file");
-		}
+		write($file, $content);
 	}
 	fprintf(STDERR, "  → %s (%s, minified %s)\n", $path, formatSize(strlen($css)), formatSize(strlen($min)));
 }
 
-if ($outFile === null) {
-	foreach ([$distDir, "$distDir/split"] as $d) {
+/**
+ * Write a file, or stop the build.
+ * @param	string	$path		Path.
+ * @param	string	$content	Content.
+ */
+function write(string $path, string $content): void {
+	if (@file_put_contents($path, $content) === false) {
+		fail("cannot write $path");
+	}
+}
+
+/**
+ * Relative path from a directory to a file (both must exist, or at least the directory of the file).
+ * @param	string	$fromDir	Directory.
+ * @param	string	$toFile		File.
+ * @return	string
+ */
+function relativePath(string $fromDir, string $toFile): string {
+	$from = array_values(array_filter(explode('/', (string)realpath($fromDir)), 'strlen'));
+	$to   = array_values(array_filter(explode('/', (string)realpath(dirname($toFile))), 'strlen'));
+	while ($from && $to && $from[0] === $to[0]) {
+		array_shift($from);
+		array_shift($to);
+	}
+	return str_repeat('../', count($from)) . implode('', array_map(fn($d) => "$d/", $to)) . basename($toFile);
+}
+
+if (!$single) {
+	foreach ([$distDir, "$distDir/split", $examplesDir] as $d) {
 		if (!is_dir($d) && !@mkdir($d, 0755, true)) {
 			fail("cannot create directory: $d");
 		}
@@ -269,8 +302,9 @@ if ($outFile === null) {
 	writeBoth("$distDir/mu.palette.css", $palette, trim(minify($palette)) . "\n");
 }
 
-// --- Themes: colors, then the full stylesheets (core + colors) ---
-$built = 0;
+// --- Themes: colors, then the full stylesheets (core + colors) and the recap pages ---
+$built   = 0;
+$buttons = [];
 foreach ($themes as $i => $theme) {
 	$name = MuTheme::name($theme);
 
@@ -295,20 +329,50 @@ foreach ($themes as $i => $theme) {
 	}
 	$colorMin = ($noBanner ? '' : "/*! µCSS theme colors: {$name} */\n") . trim(minify($color)) . "\n";
 
-	if ($outFile !== null) {
+	if ($single) {
 		$output = $minify ? $coreMin . $colorMin : $core . $color;
-		if (@file_put_contents($outFile, $output) === false) {
-			fail("cannot write $outFile");
+		if ($outFile !== null) {
+			write($outFile, $output);
+			fprintf(STDERR, "  → %s (%s)%s\n", $outFile, formatSize(strlen($output)), $minify ? ' [minified]' : '');
 		}
-		fprintf(STDERR, "  → %s (%s)%s\n", $outFile, formatSize(strlen($output)), $minify ? ' [minified]' : '');
+		if ($pageFile !== null) {
+			$stylesheet = ($outFile !== null)
+			            ? '<link rel="stylesheet" href="' . htmlspecialchars(relativePath(dirname($pageFile), $outFile)) . '">'
+			            : "<style>\n" . trim($output) . "\n</style>";
+			write($pageFile, MuTheme::page($colors, $warnings, $name, $stylesheet));
+			fprintf(STDERR, "  → %s (recap page)\n", $pageFile);
+		}
 	} else {
 		writeBoth("$distDir/split/mu.color.{$name}.css", $color, $colorMin);
 		writeBoth("$distDir/mu.{$name}.css", $core . $color, $coreMin . $colorMin);
 		if ($i === 0) {
 			writeBoth("$distDir/mu.css", $core . $color, $coreMin . $colorMin);
 		}
+		$href = htmlspecialchars(relativePath($examplesDir, "$distDir/mu.{$name}.css"));
+		write("$examplesDir/theme-{$name}.html", MuTheme::page($colors, $warnings, $name, "<link rel=\"stylesheet\" href=\"$href\">",
+		                                                      '<a href="index.html">&larr; Back to examples</a>&nbsp;&nbsp;'));
+		$fill = $colors['roles']['primary']['light'];
+		$buttons[] = sprintf('<a class="btn btn-sm" style="background:%1$s;border-color:%1$s;color:%2$s" href="theme-%3$s.html">%4$s</a>',
+		                     $fill['fill'], $fill['inverse'], $name, ucfirst($name));
 	}
 	$built++;
+}
+
+// --- List of the themes in the examples index ---
+if (!$single) {
+	$index = "$examplesDir/index.html";
+	$html  = is_readable($index) ? file_get_contents($index) : false;
+	$count = 0;
+	if ($html !== false) {
+		$html = preg_replace_callback('/^([ \t]*)<!-- @mu-themes -->\n.*?^[ \t]*<!-- \/@mu-themes -->$/ms', function (array $m) use ($buttons): string {
+			return "{$m[1]}<!-- @mu-themes -->\n{$m[1]}" . implode("\n{$m[1]}", $buttons) . "\n{$m[1]}<!-- /@mu-themes -->";
+		}, $html, -1, $count);
+	}
+	if ($count !== 1) {
+		fail("$index: no list of themes (between <!-- @mu-themes --> and <!-- /@mu-themes -->)");
+	}
+	write($index, $html);
+	fprintf(STDERR, "  → %s (%d theme pages)\n", $index, count($buttons));
 }
 
 fprintf(STDERR, "\nµCSS build complete: %d theme(s) built\n", $built);

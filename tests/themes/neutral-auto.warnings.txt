@@ -1,0 +1,1 @@
+contrast (triadic +120°, hue 27) is only 19° from error (pink): give "contrast" or "error" in the theme to change it.

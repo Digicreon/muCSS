@@ -183,6 +183,8 @@ php build/mu-build.php --list       # List themes and base files
 php build/mu-build.php --no-check   # Skip the browser baseline check
 ```
 
+The build also writes the recap page of each theme (`examples/theme-*.html`, from `build/mu.theme.template.html`: the colors of the theme, then all the components) and the list of the themes in `examples/index.html`.
+
 ### Custom theme
 
 A theme only needs a primary color. A color is a palette family (`red`), a palette shade (`red-250`) or a hex color (`#3a5ccc`); a shade or a hex color is kept as is for the solid backgrounds (buttons, badges), and the other colors of the role are computed to reach the contrasts.
@@ -201,13 +203,25 @@ The same keys can be given as a JSON file (`--theme=my-theme.json`), which also 
 
 ```bash
 php build/mu-build.php --theme=my-theme.json --output=mu.brand.css
+php build/mu-build.php --theme=my-theme.json --output=mu.brand.css --page=brand.html
 ```
+
+`--page` writes the recap page of the theme: the text, fill and tint of each role with their hex values in light and dark modes, the warnings, then all the components. Without `--output`, the page contains the stylesheet.
 
 The colors alone (`mu-theme.php`) can also follow `dist/split/mu.core.min.css`, in a second `<link>` or concatenated to it.
 
 - `contrast` and `accent`, when missing, come from the `harmony`: `triadic` (default, ±120° from the primary hue), `split` (±150°), `complementary` (180° and 90°), `analogous` (±30°), `monochrome` (same hue, darker and lighter), or two angles (`--harmony=180,90`).
 - `secondary` (muted primary), `tertiary` (neutral) and the semantic roles are derived too; the semantic roles keep away from the primary and from the derived hues.
 - `neutral` (surfaces and greys) is `violet` by default; `auto` takes the hue of the primary.
+
+### Tests
+
+```bash
+php tests/themes/mu-theme-test.php            # Theme generator: input themes give exactly the expected colors
+php tests/themes/mu-theme-test.php --update   # Rewrite the expected files after an intended change
+php tests/visual/mu-visual.php capture <set>  # Capture every example page (headless Chrome)
+php tests/visual/mu-visual.php compare <ref> <set>
+```
 
 ## Project structure
 
@@ -219,6 +233,8 @@ mucss/
     mu.theme.json         # 20 theme definitions
     mu-palette.php        # Prints the palette (380 colors)
     mu-theme.php          # Theme generator
+    mu.color.template.css # Template of the theme colors
+    mu.theme.template.html # Template of the theme recap pages
     lib/                  # Color math, palette and theme engine (MuColor, MuPalette, MuTheme)
     mu.manifest.json      # Ordered list of the CSS files
     mu-compat.php         # Browser baseline checker
@@ -234,6 +250,7 @@ mucss/
   dist/                   # Build output (86 CSS files, see Installation)
   documentation/          # Component and feature documentation
   examples/               # HTML demos for each component
+  tests/themes/           # Reference tests of the theme generator
   tests/visual/           # Visual regression tool
 ```
 

@@ -1,0 +1,2 @@
+contrast (triadic +120°, hue 22) is only 14° from error (pink): give "contrast" or "error" in the theme to change it.
+accent (triadic -120°, hue 142) is only 19° from success (jade): give "accent" or "success" in the theme to change it.

@@ -5,7 +5,11 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>µCSS — Theme: Zinc</title>
 	<link rel="stylesheet" href="../dist/mu.zinc.css">
-	<style>.demo-grid [class*="col-"] > div { background: var(--mu-primary-background); color: var(--mu-primary); padding: 0.5rem; text-align: center; border-radius: 0.25rem; font-size: 0.875rem; }</style>
+	<style>
+		.demo-grid [class*="col-"] > div { background: var(--mu-primary-background); color: var(--mu-primary); padding: 0.5rem; text-align: center; border-radius: 0.25rem; font-size: 0.875rem; }
+		.swatch { display: inline-block; min-width: 2.5rem; margin-right: 0.25rem; padding: 0 0.5rem; border: 1px solid var(--mu-muted-border-color); border-radius: 0.25rem; text-align: center; }
+		.swatch + small { white-space: nowrap; }
+	</style>
 </head>
 <body>
 	<main class="container">
@@ -18,6 +22,105 @@
 			<a href="index.html">&larr; Back to examples</a>&nbsp;&nbsp;
 			<button class="btn btn-sm btn-secondary" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">Toggle dark mode</button>
 		</p>
+
+		<!-- Colors -->
+		<section>
+			<h2>Colors</h2>
+			<p>Text, fill (solid background) and tint (light background) of each role. Hex values: light mode / dark mode.</p>
+			<div class="overflow-auto">
+				<table>
+					<thead>
+						<tr><th scope="col">Role</th><th scope="col">From</th><th scope="col">Text</th><th scope="col">Fill</th><th scope="col">Tint</th></tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row">primary</th>
+							<td>zinc</td>
+							<td><span class="swatch" style="color: var(--mu-primary)">Aa</span><small>#5d6677 / #868c99</small></td>
+							<td><span class="swatch" style="background: var(--mu-primary-fill); color: var(--mu-primary-inverse)">Aa</span><small>#4c5569</small></td>
+							<td><span class="swatch" style="background: var(--mu-primary-background); color: var(--mu-primary)">Aa</span><small>#e2e3e6 / #21262f</small></td>
+						</tr>
+						<tr>
+							<th scope="row">secondary</th>
+							<td>zinc (muted)</td>
+							<td><span class="swatch" style="color: var(--mu-secondary)">Aa</span><small>#59667f / #838da0</small></td>
+							<td><span class="swatch" style="background: var(--mu-secondary-fill); color: var(--mu-secondary-inverse)">Aa</span><small>#475572</small></td>
+							<td><span class="swatch" style="background: var(--mu-secondary-background); color: var(--mu-secondary)">Aa</span><small>#e1e3e7 / #1f2633</small></td>
+						</tr>
+						<tr>
+							<th scope="row">tertiary</th>
+							<td>neutral</td>
+							<td><span class="swatch" style="color: var(--mu-tertiary)">Aa</span><small>#3f3a48 / #c9c4d5</small></td>
+							<td><span class="swatch" style="background: var(--mu-tertiary-fill); color: var(--mu-tertiary-inverse)">Aa</span><small>#f1eff4 / #2d2935</small></td>
+							<td><span class="swatch" style="background: var(--mu-tertiary-background); color: var(--mu-tertiary)">Aa</span><small>#f1eff4 / #2d2935</small></td>
+						</tr>
+						<tr>
+							<th scope="row">contrast</th>
+							<td>violet</td>
+							<td><span class="swatch" style="color: var(--mu-contrast)">Aa</span><small>#7d4ac0 / #9d78d7</small></td>
+							<td><span class="swatch" style="background: var(--mu-contrast-fill); color: var(--mu-contrast-inverse)">Aa</span><small>#8650cc</small></td>
+							<td><span class="swatch" style="background: var(--mu-contrast-background); color: var(--mu-contrast)">Aa</span><small>#e6e0f3 / #2c1a46</small></td>
+						</tr>
+						<tr>
+							<th scope="row">spark</th>
+							<td>violet (light)</td>
+							<td><span class="swatch" style="color: var(--mu-spark)">Aa</span><small>#7d4ac0 / #bca7e4</small></td>
+							<td><span class="swatch" style="background: var(--mu-spark-fill); color: var(--mu-spark-inverse)">Aa</span><small>#c5b3e7</small></td>
+							<td><span class="swatch" style="background: var(--mu-spark-background); color: var(--mu-spark)">Aa</span><small>#f0ecf7 / #2c1a46</small></td>
+						</tr>
+						<tr>
+							<th scope="row">accent</th>
+							<td>pumpkin</td>
+							<td><span class="swatch" style="color: var(--mu-accent)">Aa</span><small>#965500 / #ff9500</small></td>
+							<td><span class="swatch" style="background: var(--mu-accent-fill); color: var(--mu-accent-inverse)">Aa</span><small>#ff9500</small></td>
+							<td><span class="swatch" style="background: var(--mu-accent-background); color: var(--mu-accent)">Aa</span><small>#fcddc3 / #381f04</small></td>
+						</tr>
+						<tr>
+							<th scope="row">pop</th>
+							<td>pumpkin (light)</td>
+							<td><span class="swatch" style="color: var(--mu-pop)">Aa</span><small>#965500 / #fccfa8</small></td>
+							<td><span class="swatch" style="background: var(--mu-pop-fill); color: var(--mu-pop-inverse)">Aa</span><small>#fea751</small></td>
+							<td><span class="swatch" style="background: var(--mu-pop-background); color: var(--mu-pop)">Aa</span><small>#fcebdd / #381f04</small></td>
+						</tr>
+						<tr>
+							<th scope="row">success</th>
+							<td>green</td>
+							<td><span class="swatch" style="color: var(--mu-success)">Aa</span><small>#32770f / #65de2a</small></td>
+							<td><span class="swatch" style="background: var(--mu-success-fill); color: var(--mu-success-inverse)">Aa</span><small>#65de2a</small></td>
+							<td><span class="swatch" style="background: var(--mu-success-background); color: var(--mu-success)">Aa</span><small>#b0fb97 / #122d07</small></td>
+						</tr>
+						<tr>
+							<th scope="row">info</th>
+							<td>cyan</td>
+							<td><span class="swatch" style="color: var(--mu-info)">Aa</span><small>#047474 / #18d8d8</small></td>
+							<td><span class="swatch" style="background: var(--mu-info-fill); color: var(--mu-info-inverse)">Aa</span><small>#18d8d8</small></td>
+							<td><span class="swatch" style="background: var(--mu-info-background); color: var(--mu-info)">Aa</span><small>#77fcfb / #062c2c</small></td>
+						</tr>
+						<tr>
+							<th scope="row">warning</th>
+							<td>amber</td>
+							<td><span class="swatch" style="color: var(--mu-warning)">Aa</span><small>#826000 / #eeb30b</small></td>
+							<td><span class="swatch" style="background: var(--mu-warning-fill); color: var(--mu-warning-inverse)">Aa</span><small>#eeb30b</small></td>
+							<td><span class="swatch" style="background: var(--mu-warning-background); color: var(--mu-warning)">Aa</span><small>#fce0a8 / #312305</small></td>
+						</tr>
+						<tr>
+							<th scope="row">error</th>
+							<td>red</td>
+							<td><span class="swatch" style="color: var(--mu-error)">Aa</span><small>#be2e20 / #f25240</small></td>
+							<td><span class="swatch" style="background: var(--mu-error-fill); color: var(--mu-error-inverse)">Aa</span><small>#dd3727</small></td>
+							<td><span class="swatch" style="background: var(--mu-error-background); color: var(--mu-error)">Aa</span><small>#f9dcd7 / #46100a</small></td>
+						</tr>
+						<tr>
+							<th scope="row">neutral</th>
+							<td>violet</td>
+							<td><span class="swatch" style="color: var(--mu-color)">Aa</span><small>#3f3a48 / #c9c4d5</small></td>
+							<td><span class="swatch" style="background: var(--mu-surface-color); color: var(--mu-color)">Aa</span><small>#f1eff4 / #2d2935</small></td>
+							<td><span class="swatch" style="background: var(--mu-background-color); color: var(--mu-color)">Aa</span><small>#ffffff / #18161e</small></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
 
 		<!-- Buttons -->
 		<section>
