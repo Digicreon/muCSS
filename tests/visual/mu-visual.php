@@ -8,7 +8,8 @@
  *
  * Usage:
  *   php mu-visual.php capture <set> [--widths=390,768,1280,1536] [--modes=light,dark]
- *                                   [--pages=button,card] [--jobs=8] [--chrome=/path/to/chrome] [--force]
+ *                                   [--pages=button,card] [--density=compact|comfortable] [--jobs=8]
+ *                                   [--chrome=/path/to/chrome] [--force]
  *   php mu-visual.php compare <reference-set> <set> [--threshold=0]
  *   php mu-visual.php list
  *   php mu-visual.php help
@@ -21,6 +22,7 @@
  *
  * To make two captures of an unchanged page identical, the pages and dist/ are copied to a temporary
  * directory. A small snippet injected in each page forces the colour scheme with data-theme on <html>
+ * (and the density mode with data-density, when --density is given; default: the Pro density)
  * and disables animations, transitions and the text caret; animations embedded in SVG data URLs
  * (such as the aria-busy spinner) are removed from the copied stylesheets.
  * Each capture is full height: the page is first loaded at 900 px high to measure its height. Headless Chrome
@@ -30,11 +32,12 @@
 
 const DEFAULT_WIDTHS = [390, 768, 1280, 1536];
 const DEFAULT_MODES  = ['light', 'dark'];
+const DENSITIES      = ['compact', 'comfortable'];
 const MEASURE_HEIGHT = 900;
 const MIN_WINDOW     = 500;
 const TIME_BUDGET    = 3000;
 const OPTIONS        = [
-	'capture' => ['widths=', 'modes=', 'pages=', 'jobs=', 'chrome=', 'force'],
+	'capture' => ['widths=', 'modes=', 'pages=', 'density=', 'jobs=', 'chrome=', 'force'],
 	'compare' => ['threshold='],
 ];
 
@@ -123,6 +126,10 @@ function capture(string $set, array $options) : int {
 			fail("unknown mode: $mode");
 		}
 	}
+	$density = $options['density'] ?? null;
+	if ($density !== null && !in_array($density, DENSITIES, true)) {
+		fail("unknown density: $density (" . implode(', ', DENSITIES) . ")");
+	}
 	if (!$pages) {
 		fail("no page to capture");
 	}
@@ -144,7 +151,7 @@ function capture(string $set, array $options) : int {
 		symlink("$tmp/dist", "$tmp/$mode/dist");
 		foreach ($pages as $page) {
 			$html = file_get_contents("$examplesDir/$page.html");
-			$html = preg_replace('/<head\b[^>]*>/i', '$0' . snippet($mode), $html, 1);
+			$html = preg_replace('/<head\b[^>]*>/i', '$0' . snippet($mode, $density), $html, 1);
 			file_put_contents("$tmp/$mode/examples/$page.html", $html);
 		}
 	}
@@ -303,11 +310,13 @@ function listSets() : int {
 
 /**
  * Returns the snippet injected at the top of <head>.
- * @param	string	$mode	Colour scheme ('light' or 'dark').
+ * @param	string	$mode		Colour scheme ('light' or 'dark').
+ * @param	?string	$density	Density mode ('compact', 'comfortable'), or null for the default one.
  * @return	string	HTML snippet.
  */
-function snippet(string $mode) : string {
+function snippet(string $mode, ?string $density) : string {
 	return "\n<script>document.documentElement.setAttribute('data-theme', '$mode');" .
+	       ($density ? "document.documentElement.setAttribute('data-density', '$density');" : '') .
 	       "addEventListener('load', function () { document.title = 'MUH:' + Math.ceil(Math.max(document.documentElement.scrollHeight, document.body.scrollHeight)); });</script>" .
 	       "<style>*, *::before, *::after { animation: none !important; transition: none !important; caret-color: transparent !important; }</style>\n";
 }

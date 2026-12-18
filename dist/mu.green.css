@@ -21,7 +21,7 @@
 	--mu-font-family: var(--mu-font-family-sans-serif);
 	--mu-line-height: 1.5;
 	--mu-font-weight: 400;
-	--mu-font-size: 100%;
+	--mu-font-size: 93.75%;
 	--mu-text-underline-offset: 0.1rem;
 	--mu-border-radius: 0.375rem;
 	--mu-border-width: 0.0625rem;
@@ -29,10 +29,12 @@
 	--mu-transition: 0.2s ease-in-out;
 	--mu-spacing: 1rem;
 	--mu-typography-spacing-vertical: 1rem;
-	--mu-block-spacing-vertical: var(--mu-spacing);
-	--mu-block-spacing-horizontal: var(--mu-spacing);
-	--mu-form-element-spacing-vertical: 0.75rem;
-	--mu-form-element-spacing-horizontal: 1rem;
+	--mu-block-spacing-vertical: 1.25rem;
+	--mu-block-spacing-horizontal: 1.25rem;
+	--mu-landmark-spacing-vertical: 1rem;
+	--mu-form-element-spacing-vertical: 0.4375rem;
+	--mu-form-element-spacing-horizontal: 0.75rem;
+	--mu-form-element-lg-scale: 1.5;
 	--mu-form-label-font-weight: 500;
 	--mu-button-font-weight: 500;
 	--mu-group-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
@@ -44,11 +46,19 @@
 	--mu-group-box-shadow-focus-with-button: 0 0 0 var(--mu-outline-width) var(--mu-primary-focus);
 	--mu-group-box-shadow-focus-with-input: 0 0 0 0.0625rem var(--mu-form-element-border-color);
 	--mu-modal-overlay-backdrop-filter: blur(0.375rem);
-	--mu-nav-element-spacing-vertical: 1rem;
+	--mu-nav-element-spacing-vertical: 0.5rem;
 	--mu-nav-element-spacing-horizontal: 0.5rem;
 	--mu-nav-link-spacing-vertical: 0.5rem;
 	--mu-nav-link-spacing-horizontal: 0.5rem;
 	--mu-nav-breadcrumb-divider: ">";
+	--mu-h1-font-size: 1.75rem;
+	--mu-h2-font-size: 1.375rem;
+	--mu-h3-font-size: 1.125rem;
+	--mu-h4-font-size: 1rem;
+	--mu-h5-font-size: 0.9375rem;
+	--mu-h6-font-size: 0.875rem;
+	--mu-table-cell-spacing-vertical: 0.5rem;
+	--mu-table-cell-spacing-horizontal: 1rem;
 	--mu-icon-checkbox: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='20 6 9 17 4 12'%3E%3C/polyline%3E%3C/svg%3E");
 	--mu-icon-minus: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(255, 255, 255)' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='5' y1='12' x2='19' y2='12'%3E%3C/line%3E%3C/svg%3E");
 	--mu-icon-chevron: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'%3E%3C/polyline%3E%3C/svg%3E");
@@ -58,28 +68,64 @@
 	--mu-icon-close: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='24' height='24' viewBox='0 0 24 24' fill='none' stroke='rgb(136, 145, 164)' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cline x1='18' y1='6' x2='6' y2='18'%3E%3C/line%3E%3Cline x1='6' y1='6' x2='18' y2='18'%3E%3C/line%3E%3C/svg%3E");
 	--mu-icon-loading: url("data:image/svg+xml,%3Csvg fill='none' height='24' width='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' %3E%3Cstyle%3E g %7B animation: rotate 2s linear infinite; transform-origin: center center; %7D circle %7B stroke-dasharray: 75,100; stroke-dashoffset: -5; animation: dash 1.5s ease-in-out infinite; stroke-linecap: round; %7D @keyframes rotate %7B 0%25 %7B transform: rotate(0deg); %7D 100%25 %7B transform: rotate(360deg); %7D %7D @keyframes dash %7B 0%25 %7B stroke-dasharray: 1,100; stroke-dashoffset: 0; %7D 50%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -17.5; %7D 100%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -62; %7D %7D %3C/style%3E%3Cg%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='rgb(136, 145, 164)' stroke-width='4' /%3E%3C/g%3E%3C/svg%3E");
 }
+/*
+ * Density modes (data-density on <html>, the sizes follow the root font size)
+ * - default (Pro): 15px, no progressive scaling, for applications
+ * - compact: 14px, tighter spacings, for screens full of data
+ * - comfortable: the sizes and spacings of µCSS 1.x, root font size growing with the viewport, for content sites
+ */
+[data-density=compact] {
+	--mu-font-size: 87.5%;
+	--mu-spacing: 0.75rem;
+	--mu-typography-spacing-vertical: 0.75rem;
+	--mu-block-spacing-vertical: 1rem;
+	--mu-block-spacing-horizontal: 1rem;
+	--mu-form-element-spacing-vertical: 0.375rem;
+	--mu-form-element-spacing-horizontal: 0.625rem;
+	--mu-h1-font-size: 1.5rem;
+	--mu-h2-font-size: 1.25rem;
+	--mu-table-cell-spacing-vertical: 0.375rem;
+	--mu-table-cell-spacing-horizontal: 0.625rem;
+}
+[data-density=comfortable] {
+	--mu-font-size: 100%;
+	--mu-spacing: 1rem;
+	--mu-typography-spacing-vertical: 1rem;
+	--mu-block-spacing-vertical: 1rem;
+	--mu-block-spacing-horizontal: 1rem;
+	--mu-form-element-spacing-vertical: 0.75rem;
+	--mu-form-element-spacing-horizontal: 1rem;
+	--mu-form-element-lg-scale: 1;
+	--mu-nav-element-spacing-vertical: 1rem;
+	--mu-h1-font-size: 2rem;
+	--mu-h2-font-size: 1.75rem;
+	--mu-h3-font-size: 1.5rem;
+	--mu-h4-font-size: 1.25rem;
+	--mu-h5-font-size: 1.125rem;
+	--mu-h6-font-size: 1rem;
+}
 @media (min-width: 576px) {
-	:root {
+	[data-density=comfortable] {
 		--mu-font-size: 106.25%;
 	}
 }
 @media (min-width: 768px) {
-	:root {
+	[data-density=comfortable] {
 		--mu-font-size: 112.5%;
 	}
 }
 @media (min-width: 1024px) {
-	:root {
+	[data-density=comfortable] {
 		--mu-font-size: 118.75%;
 	}
 }
 @media (min-width: 1280px) {
-	:root {
+	[data-density=comfortable] {
 		--mu-font-size: 125%;
 	}
 }
 @media (min-width: 1536px) {
-	:root {
+	[data-density=comfortable] {
 		--mu-font-size: 131.25%;
 	}
 }
@@ -143,15 +189,15 @@ main {
 body > header,
 body > main,
 body > footer {
-	padding-top: var(--mu-block-spacing-vertical);
-	padding-bottom: var(--mu-block-spacing-vertical);
+	padding-top: var(--mu-landmark-spacing-vertical);
+	padding-bottom: var(--mu-landmark-spacing-vertical);
 }
 
 /**
  * Section
  */
 section {
-	margin-bottom: var(--mu-block-spacing-vertical);
+	margin-bottom: var(--mu-landmark-spacing-vertical);
 }
 
 /**
@@ -240,39 +286,39 @@ h6 {
 }
 
 h1 {
-	--mu-font-size: 2rem;
+	--mu-font-size: var(--mu-h1-font-size);
 	--mu-line-height: 1.125;
-	--mu-typography-spacing-top: 3rem;
+	--mu-typography-spacing-top: calc(var(--mu-h1-font-size) * 1.5);
 }
 
 h2 {
-	--mu-font-size: 1.75rem;
+	--mu-font-size: var(--mu-h2-font-size);
 	--mu-line-height: 1.15;
-	--mu-typography-spacing-top: 2.625rem;
+	--mu-typography-spacing-top: calc(var(--mu-h2-font-size) * 1.5);
 }
 
 h3 {
-	--mu-font-size: 1.5rem;
+	--mu-font-size: var(--mu-h3-font-size);
 	--mu-line-height: 1.175;
-	--mu-typography-spacing-top: 2.25rem;
+	--mu-typography-spacing-top: calc(var(--mu-h3-font-size) * 1.5);
 }
 
 h4 {
-	--mu-font-size: 1.25rem;
+	--mu-font-size: var(--mu-h4-font-size);
 	--mu-line-height: 1.2;
-	--mu-typography-spacing-top: 1.874rem;
+	--mu-typography-spacing-top: calc(var(--mu-h4-font-size) * 1.5);
 }
 
 h5 {
-	--mu-font-size: 1.125rem;
+	--mu-font-size: var(--mu-h5-font-size);
 	--mu-line-height: 1.225;
-	--mu-typography-spacing-top: 1.6875rem;
+	--mu-typography-spacing-top: calc(var(--mu-h5-font-size) * 1.5);
 }
 
 h6 {
-	--mu-font-size: 1rem;
+	--mu-font-size: var(--mu-h6-font-size);
 	--mu-line-height: 1.25;
-	--mu-typography-spacing-top: 1.5rem;
+	--mu-typography-spacing-top: calc(var(--mu-h6-font-size) * 1.5);
 }
 
 small {
@@ -910,13 +956,13 @@ button[aria-current]:not([aria-current=false]):focus,
 	outline-offset: 2px;
 }
 
-/* Sizes */
+/* Sizes, derived from the field spacings of the density mode */
 .btn-sm {
-	padding: 0.375rem 0.625rem;
+	padding: calc(var(--mu-form-element-spacing-vertical) * 0.5) calc(var(--mu-form-element-spacing-horizontal) * 0.625);
 	font-size: 0.8125rem;
 }
 .btn-lg {
-	padding: 0.75rem 1.25rem;
+	padding: calc(var(--mu-form-element-spacing-vertical) * var(--mu-form-element-lg-scale)) calc(var(--mu-form-element-spacing-horizontal) * 1.25);
 	font-size: 1.125rem;
 }
 
@@ -1125,7 +1171,7 @@ table {
 
 th,
 td {
-	padding: calc(var(--mu-spacing) / 2) var(--mu-spacing);
+	padding: var(--mu-table-cell-spacing-vertical) var(--mu-table-cell-spacing-horizontal);
 	border-bottom: var(--mu-border-width) solid var(--mu-table-border-color);
 	background-color: var(--mu-background-color);
 	color: var(--mu-color);
@@ -2137,15 +2183,15 @@ input[type=search][type][aria-invalid=true] {
 /**
  * Field classes (.input-*)
  */
-/* Sizes */
+/* Sizes, derived from the field spacings of the density mode */
 input.input-sm, textarea.input-sm, select.input-sm {
 	height: auto;
-	padding: 0.375rem 0.625rem;
+	padding: calc(var(--mu-form-element-spacing-vertical) * 0.5) calc(var(--mu-form-element-spacing-horizontal) * 0.625);
 	font-size: 0.8125rem;
 }
 input.input-lg, textarea.input-lg, select.input-lg {
 	height: auto;
-	padding: 0.75rem 1rem;
+	padding: calc(var(--mu-form-element-spacing-vertical) * var(--mu-form-element-lg-scale)) var(--mu-form-element-spacing-horizontal);
 	font-size: 1.125rem;
 }
 

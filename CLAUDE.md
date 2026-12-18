@@ -15,8 +15,8 @@
 - `build/mu.color.template.css` (theme colors) and `build/mu.theme.template.html` (theme recap page) are filled by `MuTheme::template()`: `{{key}}` markers; a multi-line value repeats the text before its marker on each line; a marker alone on its line with an empty value removes the line. The build writes the 20 `examples/theme-*.html` pages (never edit them by hand) and the theme list of `examples/index.html` (between the `@mu-themes` comments)
 - `tests/themes/mu-theme-test.php`: reference tests of the generator (`{case}.json` → `{case}.css`, `{case}.warnings.txt`; `errors.json`: invalid themes and their messages; also checks `dist/split/mu.color.*.css` against `mu.theme.json`); `--update` rewrites the expected files after an intended change
 - `build/mu-compat.php`: reports CSS features that break the 2.0 browser baseline (Chrome 49+, Firefox 31+, Safari 10+, Edge 16+); the build runs it with `--strict` on every theme and fails on a baseline finding (`--no-check` skips it)
-- `tests/visual/mu-visual.php`: visual regression tool (captures every example page in light/dark at 390/768/1280/1536 px with headless Chrome, compares two sets); captures in `tests/visual/shots/` (git-ignored)
-- `css/mu.base.css`: root variables (theme-independent ones), document, landmarks, embedded content
+- `tests/visual/mu-visual.php`: visual regression tool (captures every example page in light/dark at 390/768/1280/1536 px with headless Chrome, in the default density or `--density=compact|comfortable`, compares two sets); captures in `tests/visual/shots/` (git-ignored)
+- `css/mu.base.css`: root variables (theme-independent ones), density modes, document, landmarks, embedded content
 - `css/mu.typography.css`, `css/mu.links.css`, `css/mu.code.css`: text elements
 - `css/mu.forms.css`, `css/mu.forms.checkbox.css`, `css/mu.forms.range.css`: form elements, groups, field classes
 - `css/mu.accessibility.css`: interaction cursors, reduced motion
@@ -41,7 +41,7 @@ php build/mu-palette.php [--format=json]  # Print the palette computed from mu.r
 php build/mu-theme.php --primary=#3a5ccc [--harmony=…] [--output=f]  # Colors of a custom theme
 php build/mu-build.php --theme=my.json --output=f [--page=p.html]  # Full stylesheet (and recap page) of a custom theme
 php tests/themes/mu-theme-test.php [--update]  # Reference tests of the theme generator
-php tests/visual/mu-visual.php capture <set>          # Capture all example pages
+php tests/visual/mu-visual.php capture <set> [--density=compact|comfortable]  # Capture all example pages
 php tests/visual/mu-visual.php compare <ref> <set>    # Pixel comparison + HTML report
 ```
 
@@ -61,6 +61,16 @@ php tests/visual/mu-visual.php compare <ref> <set>    # Pixel comparison + HTML 
 - A recent feature goes in its own rule, preceded by a `/* @mu-comfort: ... */` comment, or in an `@supports` block. Fallbacks for older browsers go in `@supports not (accent-color: red)`: every browser knowing `accent-color` also knows `:focus-visible`, `:where()`, `:is()` and flex `gap`
 - Right to left: physical properties plus a `[dir=rtl]` rule
 - After modifying CSS, always rebuild with `php build/mu-build.php`
+
+## Density modes
+
+`data-density` on `<html>` (the sizes are in `rem`, so the mode only works fully on the root). A mode only sets variables in `mu.base.css`, never weights, borders, shadows or radius:
+
+- default (Pro, applications): root 93.75% (15 px) at every width, fields `0.4375rem 0.75rem`, nav `0.5rem`, cards `1.25rem`, `lg` sizes with 1.5 × the field vertical padding, h1-h6 1.75 / 1.375 / 1.125 / 1 / 0.9375 / 0.875rem
+- `compact` (screens full of data): root 87.5% (14 px), spacings `0.75rem`, fields `0.375rem 0.625rem`, cards `1rem`, h1 1.5rem, h2 1.25rem, table cells `0.375rem 0.625rem`
+- `comfortable` (content sites): the sizes and spacings of 1.x, root 100% growing to 131.25% at 576 / 768 / 1024 / 1280 / 1536 px (the coherence choices below apply to it too)
+
+Size variables: `--mu-h1-font-size` … `--mu-h6-font-size` (heading top margin = 1.5 × size), `--mu-table-cell-spacing-vertical` / `-horizontal`, `--mu-landmark-spacing-vertical` (`body > header/main/footer` and `section`, 1rem in every mode; cards use `--mu-block-spacing-*`); `.btn-sm`/`.btn-lg` and `.input-sm`/`.input-lg` are derived from `--mu-form-element-spacing-*` (`lg`: vertical padding × `--mu-form-element-lg-scale`, 1.5, 1 in comfortable as in 1.x). A new size must be a variable of `mu.base.css` or derived from one, so that it follows the modes.
 
 ## Design choices
 

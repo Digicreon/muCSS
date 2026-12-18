@@ -32,7 +32,7 @@ table {
 
 th,
 td {
-	padding: calc(var(--mu-spacing) / 2) var(--mu-spacing);
+	padding: var(--mu-table-cell-spacing-vertical) var(--mu-table-cell-spacing-horizontal);
 	border-bottom: var(--mu-border-width) solid var(--mu-table-border-color);
 	background-color: var(--mu-background-color);
 	color: var(--mu-color);

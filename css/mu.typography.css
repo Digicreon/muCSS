@@ -18,39 +18,39 @@ h6 {
 }
 
 h1 {
-	--mu-font-size: 2rem;
+	--mu-font-size: var(--mu-h1-font-size);
 	--mu-line-height: 1.125;
-	--mu-typography-spacing-top: 3rem;
+	--mu-typography-spacing-top: calc(var(--mu-h1-font-size) * 1.5);
 }
 
 h2 {
-	--mu-font-size: 1.75rem;
+	--mu-font-size: var(--mu-h2-font-size);
 	--mu-line-height: 1.15;
-	--mu-typography-spacing-top: 2.625rem;
+	--mu-typography-spacing-top: calc(var(--mu-h2-font-size) * 1.5);
 }
 
 h3 {
-	--mu-font-size: 1.5rem;
+	--mu-font-size: var(--mu-h3-font-size);
 	--mu-line-height: 1.175;
-	--mu-typography-spacing-top: 2.25rem;
+	--mu-typography-spacing-top: calc(var(--mu-h3-font-size) * 1.5);
 }
 
 h4 {
-	--mu-font-size: 1.25rem;
+	--mu-font-size: var(--mu-h4-font-size);
 	--mu-line-height: 1.2;
-	--mu-typography-spacing-top: 1.874rem;
+	--mu-typography-spacing-top: calc(var(--mu-h4-font-size) * 1.5);
 }
 
 h5 {
-	--mu-font-size: 1.125rem;
+	--mu-font-size: var(--mu-h5-font-size);
 	--mu-line-height: 1.225;
-	--mu-typography-spacing-top: 1.6875rem;
+	--mu-typography-spacing-top: calc(var(--mu-h5-font-size) * 1.5);
 }
 
 h6 {
-	--mu-font-size: 1rem;
+	--mu-font-size: var(--mu-h6-font-size);
 	--mu-line-height: 1.25;
-	--mu-typography-spacing-top: 1.5rem;
+	--mu-typography-spacing-top: calc(var(--mu-h6-font-size) * 1.5);
 }
 
 small {
