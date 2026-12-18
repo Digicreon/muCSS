@@ -91,7 +91,7 @@ details summary[role=button]::after {
  */
 .accordion {
 	border: 1px solid var(--mu-muted-border-color);
-	border-radius: 0.375rem;
+	border-radius: var(--mu-border-radius);
 	overflow: hidden;
 }
 .accordion > details {

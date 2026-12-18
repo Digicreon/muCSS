@@ -45,5 +45,5 @@
 /* Image placeholder */
 .skeleton-image {
 	height: 12rem;
-	border-radius: 0.5rem;
+	border-radius: var(--mu-border-radius);
 }

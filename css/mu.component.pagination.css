@@ -37,7 +37,7 @@
 	line-height: 1;
 	text-decoration: none;
 	border: 1px solid var(--mu-muted-border-color);
-	border-radius: 0.25rem;
+	border-radius: var(--mu-border-radius);
 	color: var(--mu-primary);
 	background-color: transparent;
 	transition: color 0.15s ease-in-out,

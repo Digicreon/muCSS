@@ -23,7 +23,7 @@
 	--mu-font-weight: 400;
 	--mu-font-size: 100%;
 	--mu-text-underline-offset: 0.1rem;
-	--mu-border-radius: 0.25rem;
+	--mu-border-radius: 0.375rem;
 	--mu-border-width: 0.0625rem;
 	--mu-outline-width: 0.125rem;
 	--mu-transition: 0.2s ease-in-out;
@@ -33,6 +33,8 @@
 	--mu-block-spacing-horizontal: var(--mu-spacing);
 	--mu-form-element-spacing-vertical: 0.75rem;
 	--mu-form-element-spacing-horizontal: 1rem;
+	--mu-form-label-font-weight: 500;
+	--mu-button-font-weight: 500;
 	--mu-group-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
 	--mu-button-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
 	--mu-button-hover-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
@@ -234,7 +236,7 @@ h3,
 h4,
 h5,
 h6 {
-	--mu-font-weight: 700;
+	--mu-font-weight: 600;
 }
 
 h1 {
@@ -327,6 +329,7 @@ h6 {
 	font-size: var(--mu-font-size);
 	line-height: var(--mu-line-height);
 	font-family: var(--mu-font-family);
+	letter-spacing: -0.011em;
 }
 
 h1 {
@@ -745,11 +748,13 @@ button {
 	-webkit-appearance: button;
 }
 
+/* <button> and .btn: same size, border, radius and weight */
 button,
 [type=submit],
 [type=reset],
 [type=button],
-[role=button] {
+[role=button],
+.btn {
 	--mu-background-color: var(--mu-button-bg);
 	--mu-border-color: var(--mu-button-bd);
 	--mu-color: var(--mu-button-fg);
@@ -762,7 +767,7 @@ button,
 	background-color: var(--mu-background-color);
 	box-shadow: var(--mu-box-shadow);
 	color: var(--mu-color);
-	font-weight: var(--mu-font-weight);
+	font-weight: var(--mu-button-font-weight);
 	font-size: 1rem;
 	line-height: var(--mu-line-height);
 	text-align: center;
@@ -831,7 +836,7 @@ button[aria-current]:not([aria-current=false]):focus,
 	background-color: var(--mu-background-color);
 	box-shadow: var(--mu-box-shadow);
 	color: var(--mu-color);
-	font-weight: var(--mu-font-weight);
+	font-weight: var(--mu-button-font-weight);
 	font-size: 1rem;
 	line-height: var(--mu-line-height);
 	text-align: center;
@@ -873,26 +878,11 @@ button[aria-current]:not([aria-current=false]):focus,
  */
 /* .btn gives the look of a button to another element (a link...); it is not needed on <button> */
 .btn {
-	--mu-background-color: var(--mu-button-bg);
-	--mu-border-color: var(--mu-button-bd);
-	--mu-color: var(--mu-button-fg);
-	--mu-icon-filter: var(--mu-button-icon);
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	padding: 0.5rem 1rem;
-	font-size: 1rem;
-	font-weight: 600;
-	line-height: 1.5;
 	white-space: nowrap;
 	vertical-align: middle;
-	text-decoration: none;
-	border: 1px solid var(--mu-border-color);
-	border-radius: 0.375rem;
-	background-color: var(--mu-background-color);
-	color: var(--mu-color);
-	cursor: pointer;
-	transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out;
 }
 .btn[aria-current]:not([aria-current=false]),
 .btn:hover,
@@ -1116,7 +1106,12 @@ thead td,
 tfoot th,
 tfoot td {
 	--mu-font-weight: 600;
-	--mu-border-width: 0.1875rem;
+}
+/* Column headers: smaller, muted */
+thead th,
+thead td {
+	--mu-color: var(--mu-muted-color);
+	font-size: 0.8125rem;
 }
 
 table {
@@ -1124,6 +1119,8 @@ table {
 	border-collapse: collapse;
 	border-spacing: 0;
 	text-indent: 0;
+	/* figures of the same width, aligned in columns */
+	font-variant-numeric: tabular-nums;
 }
 
 th,
@@ -2530,7 +2527,7 @@ details summary[role=button]::after {
  */
 .accordion {
 	border: 1px solid var(--mu-muted-border-color);
-	border-radius: 0.375rem;
+	border-radius: var(--mu-border-radius);
 	overflow: hidden;
 }
 .accordion > details {
@@ -3080,6 +3077,7 @@ article {
 	margin-bottom: var(--mu-block-spacing-vertical);
 	padding: var(--mu-block-spacing-vertical) var(--mu-block-spacing-horizontal);
 	border-radius: var(--mu-border-radius);
+	border: var(--mu-border-width) solid var(--mu-card-border-color);
 	background: var(--mu-card-background-color);
 	box-shadow: var(--mu-card-box-shadow);
 }
@@ -3168,6 +3166,7 @@ article > *:last-child:not(header):not(footer) {
 }
 
 article[class*="card-"] {
+	border-color: var(--card-separator);
 	background-color: var(--card-bg);
 }
 article[class*="card-"] > header,
@@ -3783,7 +3782,7 @@ a.c-spark:hover, a.c-spark:active, a.c-spark:focus, a.c-spark[aria-current]:not(
 	padding: 0.75rem 1rem;
 	margin-bottom: 1rem;
 	border: 1px solid transparent;
-	border-radius: 0.375rem;
+	border-radius: var(--mu-border-radius);
 	font-size: 0.9375rem;
 	line-height: 1.5;
 }
@@ -3892,7 +3891,7 @@ a.c-spark:hover, a.c-spark:active, a.c-spark:focus, a.c-spark[aria-current]:not(
 	white-space: nowrap;
 	vertical-align: baseline;
 	border: 1px solid transparent;
-	border-radius: 0.25rem;
+	border-radius: var(--mu-border-radius);
 	color: var(--mu-contrast-inverse);
 	background-color: var(--mu-contrast-fill);
 }
@@ -4525,7 +4524,7 @@ nav.fixed-bottom {
 .breadcrumb-boxed {
 	padding: 0.5rem 1rem;
 	background-color: var(--mu-surface-color);
-	border-radius: 0.375rem;
+	border-radius: var(--mu-border-radius);
 }
 
 /* === mu.component.pagination.css === */
@@ -4568,7 +4567,7 @@ nav.fixed-bottom {
 	line-height: 1;
 	text-decoration: none;
 	border: 1px solid var(--mu-muted-border-color);
-	border-radius: 0.25rem;
+	border-radius: var(--mu-border-radius);
 	color: var(--mu-primary);
 	background-color: transparent;
 	transition: color 0.15s ease-in-out,
@@ -4668,7 +4667,7 @@ nav.fixed-bottom {
 /* Image placeholder */
 .skeleton-image {
 	height: 12rem;
-	border-radius: 0.5rem;
+	border-radius: var(--mu-border-radius);
 }
 
 /* === mu.component.spinner.css === */
@@ -4757,7 +4756,7 @@ nav.fixed-bottom {
 }
 .tabs-pills a {
 	border-bottom: none;
-	border-radius: 0.375rem;
+	border-radius: var(--mu-border-radius);
 }
 .tabs-pills a:hover {
 	background-color: var(--mu-surface-color);
@@ -4961,6 +4960,10 @@ nav.fixed-bottom {
 	--mu-modal-overlay-background-color-dark: rgba(4, 3, 5, 0.75);
 	--mu-box-shadow-light: 0.0145rem 0.029rem 0.174rem rgba(145, 140, 156, 0.01698), 0.0335rem 0.067rem 0.402rem rgba(145, 140, 156, 0.024), 0.0625rem 0.125rem 0.75rem rgba(145, 140, 156, 0.03), 0.1125rem 0.225rem 1.35rem rgba(145, 140, 156, 0.036), 0.2085rem 0.417rem 2.502rem rgba(145, 140, 156, 0.04302), 0.5rem 1rem 6rem rgba(145, 140, 156, 0.06), 0 0 0 0.0625rem rgba(145, 140, 156, 0.015);
 	--mu-box-shadow-dark: 0.0145rem 0.029rem 0.174rem rgba(4, 3, 5, 0.01698), 0.0335rem 0.067rem 0.402rem rgba(4, 3, 5, 0.024), 0.0625rem 0.125rem 0.75rem rgba(4, 3, 5, 0.03), 0.1125rem 0.225rem 1.35rem rgba(4, 3, 5, 0.036), 0.2085rem 0.417rem 2.502rem rgba(4, 3, 5, 0.04302), 0.5rem 1rem 6rem rgba(4, 3, 5, 0.06), 0 0 0 0.0625rem rgba(4, 3, 5, 0.015);
+	--mu-card-box-shadow-light: 0 0.0625rem 0.125rem rgba(145, 140, 156, 0.2);
+	--mu-card-box-shadow-dark: 0 0.0625rem 0.125rem rgba(4, 3, 5, 0.2);
+	--mu-dropdown-box-shadow-light: 0 0.25rem 0.75rem rgba(145, 140, 156, 0.2), 0 0.0625rem 0.1875rem rgba(145, 140, 156, 0.12);
+	--mu-dropdown-box-shadow-dark: 0 0.25rem 0.75rem rgba(4, 3, 5, 0.2), 0 0.0625rem 0.1875rem rgba(4, 3, 5, 0.12);
 
 	/* primary (green) */
 	--mu-primary-light: #32770f;
@@ -5334,6 +5337,8 @@ nav.fixed-bottom {
 	--mu-inverted-color: var(--mu-inverted-color-light);
 	--mu-modal-overlay-background-color: var(--mu-modal-overlay-background-color-light);
 	--mu-box-shadow: var(--mu-box-shadow-light);
+	--mu-card-box-shadow: var(--mu-card-box-shadow-light);
+	--mu-dropdown-box-shadow: var(--mu-dropdown-box-shadow-light);
 	--mu-primary: var(--mu-primary-light);
 	--mu-primary-hover: var(--mu-primary-hover-light);
 	--mu-primary-focus: var(--mu-primary-focus-light);
@@ -5507,8 +5512,6 @@ nav.fixed-bottom {
 	--mu-accordion-active-summary-color: var(--mu-primary-hover);
 	--mu-accordion-close-summary-color: var(--mu-color);
 	--mu-accordion-open-summary-color: var(--mu-muted-color);
-	--mu-card-box-shadow: var(--mu-box-shadow);
-	--mu-dropdown-box-shadow: var(--mu-box-shadow);
 	--mu-dropdown-color: var(--mu-color);
 }
 
@@ -5551,6 +5554,8 @@ nav.fixed-bottom {
 		--mu-inverted-color: var(--mu-inverted-color-dark);
 		--mu-modal-overlay-background-color: var(--mu-modal-overlay-background-color-dark);
 		--mu-box-shadow: var(--mu-box-shadow-dark);
+		--mu-card-box-shadow: var(--mu-card-box-shadow-dark);
+		--mu-dropdown-box-shadow: var(--mu-dropdown-box-shadow-dark);
 		--mu-primary: var(--mu-primary-dark);
 		--mu-primary-hover: var(--mu-primary-hover-dark);
 		--mu-primary-focus: var(--mu-primary-focus-dark);
@@ -5724,8 +5729,6 @@ nav.fixed-bottom {
 		--mu-accordion-active-summary-color: var(--mu-primary-hover);
 		--mu-accordion-close-summary-color: var(--mu-color);
 		--mu-accordion-open-summary-color: var(--mu-muted-color);
-		--mu-card-box-shadow: var(--mu-box-shadow);
-		--mu-dropdown-box-shadow: var(--mu-box-shadow);
 		--mu-dropdown-color: var(--mu-color);
 	}
 }
@@ -5768,6 +5771,8 @@ nav.fixed-bottom {
 	--mu-inverted-color: var(--mu-inverted-color-dark);
 	--mu-modal-overlay-background-color: var(--mu-modal-overlay-background-color-dark);
 	--mu-box-shadow: var(--mu-box-shadow-dark);
+	--mu-card-box-shadow: var(--mu-card-box-shadow-dark);
+	--mu-dropdown-box-shadow: var(--mu-dropdown-box-shadow-dark);
 	--mu-primary: var(--mu-primary-dark);
 	--mu-primary-hover: var(--mu-primary-hover-dark);
 	--mu-primary-focus: var(--mu-primary-focus-dark);
@@ -5941,7 +5946,5 @@ nav.fixed-bottom {
 	--mu-accordion-active-summary-color: var(--mu-primary-hover);
 	--mu-accordion-close-summary-color: var(--mu-color);
 	--mu-accordion-open-summary-color: var(--mu-muted-color);
-	--mu-card-box-shadow: var(--mu-box-shadow);
-	--mu-dropdown-box-shadow: var(--mu-box-shadow);
 	--mu-dropdown-color: var(--mu-color);
 }

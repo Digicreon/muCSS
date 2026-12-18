@@ -13,7 +13,7 @@
 	white-space: nowrap;
 	vertical-align: baseline;
 	border: 1px solid transparent;
-	border-radius: 0.25rem;
+	border-radius: var(--mu-border-radius);
 	color: var(--mu-contrast-inverse);
 	background-color: var(--mu-contrast-fill);
 }

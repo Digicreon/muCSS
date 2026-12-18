@@ -12,6 +12,7 @@ article {
 	margin-bottom: var(--mu-block-spacing-vertical);
 	padding: var(--mu-block-spacing-vertical) var(--mu-block-spacing-horizontal);
 	border-radius: var(--mu-border-radius);
+	border: var(--mu-border-width) solid var(--mu-card-border-color);
 	background: var(--mu-card-background-color);
 	box-shadow: var(--mu-card-box-shadow);
 }
@@ -100,6 +101,7 @@ article > *:last-child:not(header):not(footer) {
 }
 
 article[class*="card-"] {
+	border-color: var(--card-separator);
 	background-color: var(--card-bg);
 }
 article[class*="card-"] > header,

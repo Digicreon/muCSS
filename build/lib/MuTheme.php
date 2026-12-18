@@ -70,8 +70,6 @@ final class MuTheme {
 		'accordion-active-summary-color'   => 'primary-hover',
 		'accordion-close-summary-color'    => 'color',
 		'accordion-open-summary-color'     => 'muted-color',
-		'card-box-shadow'                  => 'box-shadow',
-		'dropdown-box-shadow'              => 'box-shadow',
 		'dropdown-color'                   => 'color',
 	];
 	/** Colors that come from the roles (written after them). */
@@ -81,10 +79,6 @@ final class MuTheme {
 		'form-element-invalid-border-color' => true, 'form-element-invalid-active-border-color' => true,
 		'icon-valid' => true, 'icon-invalid' => true,
 	];
-	/** Shadow, from Pico CSS: offsets and alphas of its layers ("%s" is the shadow color). */
-	private const SHADOW = '0.0145rem 0.029rem 0.174rem rgba(%1$s, 0.01698), 0.0335rem 0.067rem 0.402rem rgba(%1$s, 0.024), '
-		. '0.0625rem 0.125rem 0.75rem rgba(%1$s, 0.03), 0.1125rem 0.225rem 1.35rem rgba(%1$s, 0.036), '
-		. '0.2085rem 0.417rem 2.502rem rgba(%1$s, 0.04302), 0.5rem 1rem 6rem rgba(%1$s, 0.06), 0 0 0 0.0625rem rgba(%1$s, 0.015)';
 	/** Form validation icons ("%s" is the stroke color, URL-encoded). */
 	private const ICON_VALID = 'url("data:image/svg+xml,%%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'24\' height=\'24\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%s\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%%3E%%3Cpolyline points=\'20 6 9 17 4 12\'%%3E%%3C/polyline%%3E%%3C/svg%%3E")';
 	private const ICON_INVALID = 'url("data:image/svg+xml,%%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'24\' height=\'24\' viewBox=\'0 0 24 24\' fill=\'none\' stroke=\'%s\' stroke-width=\'2\' stroke-linecap=\'round\' stroke-linejoin=\'round\'%%3E%%3Ccircle cx=\'12\' cy=\'12\' r=\'10\'%%3E%%3C/circle%%3E%%3Cline x1=\'12\' y1=\'8\' x2=\'12\' y2=\'12\'%%3E%%3C/line%%3E%%3Cline x1=\'12\' y1=\'16\' x2=\'12.01\' y2=\'16\'%%3E%%3C/line%%3E%%3C/svg%%3E")';
@@ -787,8 +781,8 @@ final class MuTheme {
 				$colors[$name] = $found['hex'];
 			} elseif (isset($spec['lightness'], $spec['alpha'])) {
 				$colors[$name] = self::rgba(self::hex($neutral, $spec['lightness']), $spec['alpha']);
-			} elseif (isset($spec['shadow'])) {
-				$colors[$name] = sprintf(self::SHADOW, self::rgbList(self::hex($neutral, $spec['shadow'])));
+			} elseif (isset($spec['shadow'], $spec['layers'])) {
+				$colors[$name] = str_replace('{rgb}', self::rgbList(self::hex($neutral, $spec['shadow'])), self::rule($rules, "neutral.shadows.{$spec['layers']}"));
 			} else {
 				throw new RuntimeException("neutral color '$name': invalid '$mode' value.");
 			}

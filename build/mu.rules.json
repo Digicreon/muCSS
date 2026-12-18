@@ -46,9 +46,14 @@
 		}
 	},
 	"neutral": {
-		"about": "Surfaces, text and borders, from a single near grey: hue of the source family, chroma of its shade 'shade' times 'factor', capped at 'max', then faded near white ('fadeLight') and near black ('fadeDark'). Each color is a lightness, a fixed value, a lightness with an alpha, a shadow, or the lightness that reaches a contrast against colors listed before it.",
+		"about": "Surfaces, text and borders, from a single near grey: hue of the source family, chroma of its shade 'shade' times 'factor', capped at 'max', then faded near white ('fadeLight') and near black ('fadeDark'). Each color is a lightness, a fixed value, a lightness with an alpha, a shadow (layers of 'shadows', '{rgb}' being the neutral color at the given lightness), or the lightness that reaches a contrast against colors listed before it.",
 		"family": "violet",
 		"chroma": { "shade": 550, "factor": 0.48, "max": 0.024, "fadeLight": 0.15, "fadeDark": 0.30 },
+		"shadows": {
+			"halo":     "0.0145rem 0.029rem 0.174rem rgba({rgb}, 0.01698), 0.0335rem 0.067rem 0.402rem rgba({rgb}, 0.024), 0.0625rem 0.125rem 0.75rem rgba({rgb}, 0.03), 0.1125rem 0.225rem 1.35rem rgba({rgb}, 0.036), 0.2085rem 0.417rem 2.502rem rgba({rgb}, 0.04302), 0.5rem 1rem 6rem rgba({rgb}, 0.06), 0 0 0 0.0625rem rgba({rgb}, 0.015)",
+			"card":     "0 0.0625rem 0.125rem rgba({rgb}, 0.2)",
+			"dropdown": "0 0.25rem 0.75rem rgba({rgb}, 0.2), 0 0.0625rem 0.1875rem rgba({rgb}, 0.12)"
+		},
 		"colors": {
 			"background-color":                       { "light": 1.000, "dark": 0.205 },
 			"card-background-color":                  { "light": 1.000, "dark": 0.225 },
@@ -93,7 +98,9 @@
 			"inverted-background":                    { "light": 0.227, "dark": 0.957 },
 			"inverted-color":                         { "light": "#fff", "dark": "#000" },
 			"modal-overlay-background-color":         { "light": { "lightness": 0.930, "alpha": 0.75 }, "dark": { "lightness": 0.100, "alpha": 0.75 } },
-			"box-shadow":                             { "light": { "shadow": 0.650 }, "dark": { "shadow": 0.100 } }
+			"box-shadow":                             { "light": { "shadow": 0.650, "layers": "halo" }, "dark": { "shadow": 0.100, "layers": "halo" } },
+			"card-box-shadow":                        { "light": { "shadow": 0.650, "layers": "card" }, "dark": { "shadow": 0.100, "layers": "card" } },
+			"dropdown-box-shadow":                    { "light": { "shadow": 0.650, "layers": "dropdown" }, "dark": { "shadow": 0.100, "layers": "dropdown" } }
 		}
 	},
 	"roles": {

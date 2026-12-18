@@ -13,7 +13,12 @@ thead td,
 tfoot th,
 tfoot td {
 	--mu-font-weight: 600;
-	--mu-border-width: 0.1875rem;
+}
+/* Column headers: smaller, muted */
+thead th,
+thead td {
+	--mu-color: var(--mu-muted-color);
+	font-size: 0.8125rem;
 }
 
 table {
@@ -21,6 +26,8 @@ table {
 	border-collapse: collapse;
 	border-spacing: 0;
 	text-indent: 0;
+	/* figures of the same width, aligned in columns */
+	font-variant-numeric: tabular-nums;
 }
 
 th,

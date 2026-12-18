@@ -53,11 +53,13 @@ button {
 	-webkit-appearance: button;
 }
 
+/* <button> and .btn: same size, border, radius and weight */
 button,
 [type=submit],
 [type=reset],
 [type=button],
-[role=button] {
+[role=button],
+.btn {
 	--mu-background-color: var(--mu-button-bg);
 	--mu-border-color: var(--mu-button-bd);
 	--mu-color: var(--mu-button-fg);
@@ -70,7 +72,7 @@ button,
 	background-color: var(--mu-background-color);
 	box-shadow: var(--mu-box-shadow);
 	color: var(--mu-color);
-	font-weight: var(--mu-font-weight);
+	font-weight: var(--mu-button-font-weight);
 	font-size: 1rem;
 	line-height: var(--mu-line-height);
 	text-align: center;
@@ -139,7 +141,7 @@ button[aria-current]:not([aria-current=false]):focus,
 	background-color: var(--mu-background-color);
 	box-shadow: var(--mu-box-shadow);
 	color: var(--mu-color);
-	font-weight: var(--mu-font-weight);
+	font-weight: var(--mu-button-font-weight);
 	font-size: 1rem;
 	line-height: var(--mu-line-height);
 	text-align: center;
@@ -181,26 +183,11 @@ button[aria-current]:not([aria-current=false]):focus,
  */
 /* .btn gives the look of a button to another element (a link...); it is not needed on <button> */
 .btn {
-	--mu-background-color: var(--mu-button-bg);
-	--mu-border-color: var(--mu-button-bd);
-	--mu-color: var(--mu-button-fg);
-	--mu-icon-filter: var(--mu-button-icon);
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	padding: 0.5rem 1rem;
-	font-size: 1rem;
-	font-weight: 600;
-	line-height: 1.5;
 	white-space: nowrap;
 	vertical-align: middle;
-	text-decoration: none;
-	border: 1px solid var(--mu-border-color);
-	border-radius: 0.375rem;
-	background-color: var(--mu-background-color);
-	color: var(--mu-color);
-	cursor: pointer;
-	transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out;
 }
 .btn[aria-current]:not([aria-current=false]),
 .btn:hover,

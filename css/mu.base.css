@@ -17,7 +17,7 @@
 	--mu-font-weight: 400;
 	--mu-font-size: 100%;
 	--mu-text-underline-offset: 0.1rem;
-	--mu-border-radius: 0.25rem;
+	--mu-border-radius: 0.375rem;
 	--mu-border-width: 0.0625rem;
 	--mu-outline-width: 0.125rem;
 	--mu-transition: 0.2s ease-in-out;
@@ -27,6 +27,8 @@
 	--mu-block-spacing-horizontal: var(--mu-spacing);
 	--mu-form-element-spacing-vertical: 0.75rem;
 	--mu-form-element-spacing-horizontal: 1rem;
+	--mu-form-label-font-weight: 500;
+	--mu-button-font-weight: 500;
 	--mu-group-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
 	--mu-button-box-shadow: 0 0 0 rgba(0, 0, 0, 0);
 	--mu-button-hover-box-shadow: 0 0 0 rgba(0, 0, 0, 0);

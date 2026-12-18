@@ -78,6 +78,10 @@
 	--mu-modal-overlay-background-color-dark: rgba(4, 3, 5, 0.75);
 	--mu-box-shadow-light: 0.0145rem 0.029rem 0.174rem rgba(145, 140, 156, 0.01698), 0.0335rem 0.067rem 0.402rem rgba(145, 140, 156, 0.024), 0.0625rem 0.125rem 0.75rem rgba(145, 140, 156, 0.03), 0.1125rem 0.225rem 1.35rem rgba(145, 140, 156, 0.036), 0.2085rem 0.417rem 2.502rem rgba(145, 140, 156, 0.04302), 0.5rem 1rem 6rem rgba(145, 140, 156, 0.06), 0 0 0 0.0625rem rgba(145, 140, 156, 0.015);
 	--mu-box-shadow-dark: 0.0145rem 0.029rem 0.174rem rgba(4, 3, 5, 0.01698), 0.0335rem 0.067rem 0.402rem rgba(4, 3, 5, 0.024), 0.0625rem 0.125rem 0.75rem rgba(4, 3, 5, 0.03), 0.1125rem 0.225rem 1.35rem rgba(4, 3, 5, 0.036), 0.2085rem 0.417rem 2.502rem rgba(4, 3, 5, 0.04302), 0.5rem 1rem 6rem rgba(4, 3, 5, 0.06), 0 0 0 0.0625rem rgba(4, 3, 5, 0.015);
+	--mu-card-box-shadow-light: 0 0.0625rem 0.125rem rgba(145, 140, 156, 0.2);
+	--mu-card-box-shadow-dark: 0 0.0625rem 0.125rem rgba(4, 3, 5, 0.2);
+	--mu-dropdown-box-shadow-light: 0 0.25rem 0.75rem rgba(145, 140, 156, 0.2), 0 0.0625rem 0.1875rem rgba(145, 140, 156, 0.12);
+	--mu-dropdown-box-shadow-dark: 0 0.25rem 0.75rem rgba(4, 3, 5, 0.2), 0 0.0625rem 0.1875rem rgba(4, 3, 5, 0.12);
 
 	/* primary (#3a5ccc) */
 	--mu-primary-light: #3b5dcc;
@@ -451,6 +455,8 @@
 	--mu-inverted-color: var(--mu-inverted-color-light);
 	--mu-modal-overlay-background-color: var(--mu-modal-overlay-background-color-light);
 	--mu-box-shadow: var(--mu-box-shadow-light);
+	--mu-card-box-shadow: var(--mu-card-box-shadow-light);
+	--mu-dropdown-box-shadow: var(--mu-dropdown-box-shadow-light);
 	--mu-primary: var(--mu-primary-light);
 	--mu-primary-hover: var(--mu-primary-hover-light);
 	--mu-primary-focus: var(--mu-primary-focus-light);
@@ -624,8 +630,6 @@
 	--mu-accordion-active-summary-color: var(--mu-primary-hover);
 	--mu-accordion-close-summary-color: var(--mu-color);
 	--mu-accordion-open-summary-color: var(--mu-muted-color);
-	--mu-card-box-shadow: var(--mu-box-shadow);
-	--mu-dropdown-box-shadow: var(--mu-box-shadow);
 	--mu-dropdown-color: var(--mu-color);
 }
 
@@ -668,6 +672,8 @@
 		--mu-inverted-color: var(--mu-inverted-color-dark);
 		--mu-modal-overlay-background-color: var(--mu-modal-overlay-background-color-dark);
 		--mu-box-shadow: var(--mu-box-shadow-dark);
+		--mu-card-box-shadow: var(--mu-card-box-shadow-dark);
+		--mu-dropdown-box-shadow: var(--mu-dropdown-box-shadow-dark);
 		--mu-primary: var(--mu-primary-dark);
 		--mu-primary-hover: var(--mu-primary-hover-dark);
 		--mu-primary-focus: var(--mu-primary-focus-dark);
@@ -841,8 +847,6 @@
 		--mu-accordion-active-summary-color: var(--mu-primary-hover);
 		--mu-accordion-close-summary-color: var(--mu-color);
 		--mu-accordion-open-summary-color: var(--mu-muted-color);
-		--mu-card-box-shadow: var(--mu-box-shadow);
-		--mu-dropdown-box-shadow: var(--mu-box-shadow);
 		--mu-dropdown-color: var(--mu-color);
 	}
 }
@@ -885,6 +889,8 @@
 	--mu-inverted-color: var(--mu-inverted-color-dark);
 	--mu-modal-overlay-background-color: var(--mu-modal-overlay-background-color-dark);
 	--mu-box-shadow: var(--mu-box-shadow-dark);
+	--mu-card-box-shadow: var(--mu-card-box-shadow-dark);
+	--mu-dropdown-box-shadow: var(--mu-dropdown-box-shadow-dark);
 	--mu-primary: var(--mu-primary-dark);
 	--mu-primary-hover: var(--mu-primary-hover-dark);
 	--mu-primary-focus: var(--mu-primary-focus-dark);
@@ -1058,7 +1064,5 @@
 	--mu-accordion-active-summary-color: var(--mu-primary-hover);
 	--mu-accordion-close-summary-color: var(--mu-color);
 	--mu-accordion-open-summary-color: var(--mu-muted-color);
-	--mu-card-box-shadow: var(--mu-box-shadow);
-	--mu-dropdown-box-shadow: var(--mu-box-shadow);
 	--mu-dropdown-color: var(--mu-color);
 }
