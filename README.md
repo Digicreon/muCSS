@@ -175,7 +175,7 @@ Chrome 49+, Firefox 31+, Safari 10+ and Edge 16+ (browsers supporting CSS variab
 
 ## Build
 
-Requires PHP. No other dependencies.
+Requires PHP. No other dependencies (the theme generator also exists in JavaScript, see below).
 
 ```bash
 php build/mu-build.php              # Build all 20 themes into dist/ (readable and minified)
@@ -214,11 +214,22 @@ The colors alone (`mu-theme.php`) can also follow `dist/split/mu.core.min.css`, 
 - `secondary` (muted primary), `tertiary` (neutral) and the semantic roles are derived too; the semantic roles keep away from the primary and from the derived hues.
 - `neutral` (surfaces and greys) is `violet` by default; `auto` takes the hue of the primary.
 
+Without PHP, the same generator runs on Node.js, with the same options and the same output, plus the full stylesheet and the recap page (it needs the built `dist/split/mu.core.css`, part of the repository):
+
+```bash
+node build/mu-theme.mjs --primary=#3a5ccc                   # Same as mu-theme.php
+node build/mu-theme.mjs --theme=my-theme.json --bundle=mu.brand.css --page=brand.html
+```
+
+`--bundle` writes the full stylesheet (minified, unless `--no-minify`), exactly what `mu-build.php --output` writes. The JavaScript modules (`build/lib/MuColor.js`, `MuPalette.js`, `MuTheme.js`) have no dependency and no file access: they also run in browsers. The generator is not published as a package: take it from this repository.
+
 ### Tests
 
 ```bash
 php tests/themes/mu-theme-test.php            # Theme generator: input themes give exactly the expected colors
 php tests/themes/mu-theme-test.php --update   # Rewrite the expected files after an intended change
+node tests/themes/mu-theme-test.mjs           # Same tests on the JavaScript generator (same expected files)
+node tests/themes/mu-theme-test.mjs --browser # The same, computed in headless Chrome
 php tests/visual/mu-visual.php capture <set>  # Capture every example page (headless Chrome)
 php tests/visual/mu-visual.php compare <ref> <set>
 ```
@@ -233,9 +244,10 @@ mucss/
     mu.theme.json         # 20 theme definitions
     mu-palette.php        # Prints the palette (380 colors)
     mu-theme.php          # Theme generator
+    mu-theme.mjs          # Theme generator, JavaScript version (Node.js)
     mu.color.template.css # Template of the theme colors
     mu.theme.template.html # Template of the theme recap pages
-    lib/                  # Color math, palette and theme engine (MuColor, MuPalette, MuTheme)
+    lib/                  # Color math, palette and theme engine (MuColor, MuPalette, MuTheme), in PHP and JS
     mu.manifest.json      # Ordered list of the CSS files
     mu-compat.php         # Browser baseline checker
   css/
