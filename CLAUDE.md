@@ -2,7 +2,7 @@
 
 ## Project overview
 
-µCSS is a CSS framework derived from PicoCSS v2 (MIT), part of the Temma-UI project. Version 2.0 (branch `v2`) makes it fully standalone: the Pico code now lives in µCSS source files. All tooling is PHP (no Node.js). CSS files are plain CSS (no preprocessor).
+µCSS is a CSS framework derived from PicoCSS v2 (MIT), part of the Temma-UI project. Version 2.0 (branch `v2`) makes it fully standalone: the Pico code now lives in µCSS source files. The build is PHP; the theme generator also exists in JavaScript (Node only runs its command and tests, never the build). CSS files are plain CSS (no preprocessor).
 
 ## Key files
 
@@ -13,7 +13,8 @@
 - `build/mu.theme.json` — Array of 20 theme definitions (primary, contrast, accent chosen by hand; secondary, tertiary, semantic roles and neutral are derived)
 - `build/mu-theme.php`: theme generator (CLI over `MuTheme`). A theme only needs `primary`; a color is a family (`red`), a shade (`red-250`) or a hex color, and a shade or hex color is kept as the role fill (a weak text contrast on it is only a warning). Missing `contrast`/`accent` come from the harmony (`triadic` by default, `split`, `complementary`, `analogous`, `monochrome` or two angles; rules in `roles.harmony`); the semantic roles then avoid the primary and the derived hues (warning if still under 20°). `neutral` accepts `auto` (hue of the primary); `name` names the output
 - `build/mu.color.template.css` (theme colors) and `build/mu.theme.template.html` (theme recap page) are filled by `MuTheme::template()`: `{{key}}` markers; a multi-line value repeats the text before its marker on each line; a marker alone on its line with an empty value removes the line. The build writes the 20 `examples/theme-*.html` pages (never edit them by hand) and the theme list of `examples/index.html` (between the `@mu-themes` comments)
-- `tests/themes/mu-theme-test.php`: reference tests of the generator (`{case}.json` → `{case}.css`, `{case}.warnings.txt`; `errors.json`: invalid themes and their messages; also checks `dist/split/mu.color.*.css` against `mu.theme.json`); `--update` rewrites the expected files after an intended change
+- `build/lib/MuColor.js`, `MuPalette.js`, `MuTheme.js`: JavaScript version of the generator (ES modules without dependency, Node and browsers; `build/package.json` only marks them as modules). Same functions, same formulas in the same order, same messages: any change to a PHP file of `build/lib/` must be made in its JS twin. PHP functions whose JS equivalent differs are reproduced by the `Php` class of `MuColor.js` (PHP 8.3 `round()` with its pre-rounding, `json_encode()`, `wordwrap()` in bytes, 14-digit cache keys); JS objects list integer keys in increasing order, so the shades of `mu.rules.json` must stay in increasing order. No file access: the rules and the templates are given as text (`readRules(json)`, `css(colors, template)`, `page(..., template)`); `check()` returns `{errors, warnings}`
+- `tests/themes/mu-theme-test.php`: reference tests of the generator (`{case}.json` → `{case}.css`, `{case}.warnings.txt`; `errors.json`: invalid themes and their messages; also checks `dist/split/mu.color.*.css` against `mu.theme.json`); `--update` rewrites the expected files after an intended change; `tests/themes/mu-theme-test.mjs` runs the same tests on the JS version (plus the recap pages `examples/theme-*.html` and `dist/mu.palette.css`), never writes the expected files: the PHP version is the reference
 - `build/mu-compat.php`: reports CSS features that break the 2.0 browser baseline (Chrome 49+, Firefox 31+, Safari 10+, Edge 16+); the build runs it with `--strict` on every theme and fails on a baseline finding (`--no-check` skips it)
 - `tests/visual/mu-visual.php`: visual regression tool (captures every example page in light/dark at 390/768/1280/1536 px with headless Chrome, in the default density or `--density=compact|comfortable`, compares two sets); captures in `tests/visual/shots/` (git-ignored)
 - `css/mu.base.css`: root variables (theme-independent ones), density modes, document, landmarks, embedded content
@@ -41,6 +42,7 @@ php build/mu-palette.php [--format=json]  # Print the palette computed from mu.r
 php build/mu-theme.php --primary=#3a5ccc [--harmony=…] [--output=f]  # Colors of a custom theme
 php build/mu-build.php --theme=my.json --output=f [--page=p.html]  # Full stylesheet (and recap page) of a custom theme
 php tests/themes/mu-theme-test.php [--update]  # Reference tests of the theme generator
+node tests/themes/mu-theme-test.mjs   # Same tests on the JS generator (must give the same output)
 php tests/visual/mu-visual.php capture <set> [--density=compact|comfortable]  # Capture all example pages
 php tests/visual/mu-visual.php compare <ref> <set>    # Pixel comparison + HTML report
 ```
@@ -54,7 +56,7 @@ php tests/visual/mu-visual.php compare <ref> <set>    # Pixel comparison + HTML 
 - 11 color roles: primary, secondary, tertiary, contrast, spark, accent, pop, success, info, warning, error (secondary is the muted primary, tertiary the neutral role, spark the light variant of contrast, pop the light variant of accent); surfaces and greys come from the `neutral` family (violet by default): never use a role (e.g. secondary) as a grey
 - No JavaScript in CSS files — behavior is the application's JS responsibility
 - Mobile-first, accessible (ARIA), semantic HTML
-- PHP tooling only, no Node.js/SASS dependencies
+- The build is PHP only, no Node.js/SASS dependencies; the theme generator has a JS twin, kept identical (run both test scripts)
 - Examples load `../dist/mu.css` (or `../dist/mu.{color}.css` for theme pages)
 - Each example page: HTML5, `<main class="container">`, dark mode toggle, back link to index
 - Browser baseline: rules use simple selectors only (no `:is()`, `:where()`, `:has()`, list in `:not()`, `:host`), no logical properties, `inset`, `aspect-ratio`, flex `gap` nor `color-mix()`; keep specificity low: style all the fields on `input`, then undo for the types that differ, instead of chaining `:not()`
