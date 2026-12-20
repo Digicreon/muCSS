@@ -60,7 +60,7 @@ php tests/visual/mu-visual.php compare <ref> <set>    # Pixel comparison + HTML 
 - Mobile-first, accessible (ARIA), semantic HTML
 - The build is PHP only, no Node.js/SASS dependencies; the theme generator has a JS twin, kept identical (run both test scripts)
 - Examples load `../dist/mu.css` (or `../dist/mu.{color}.css` for theme pages)
-- Each example page: HTML5, `<main class="container">`, dark mode toggle, back link to index
+- Each example page: HTML5, `<main class="container">`, dark mode toggle and density button (inline `onclick`, no shared script, nothing stored), back link to index
 - Browser baseline: rules use simple selectors only (no `:is()`, `:where()`, `:has()`, list in `:not()`, `:host`), no logical properties, `inset`, `aspect-ratio`, flex `gap` nor `color-mix()`; keep specificity low: style all the fields on `input`, then undo for the types that differ, instead of chaining `:not()`
 - A recent feature goes in its own rule, preceded by a `/* @mu-comfort: ... */` comment, or in an `@supports` block. Fallbacks for older browsers go in `@supports not (accent-color: red)`: every browser knowing `accent-color` also knows `:focus-visible`, `:where()`, `:is()` and flex `gap`
 - Right to left: physical properties plus a `[dir=rtl]` rule
