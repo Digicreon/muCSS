@@ -55,11 +55,11 @@ All code elements use the theme's monospace font:
 
 | Property | Value |
 |----------|-------|
-| Font | `--mu-font-family` (monospace) |
+| Font | `--mu-font-family-monospace`, `0.875em` |
 | Size | `0.875em` (relative to parent) |
 | Weight | `--mu-font-weight` |
 | Border-radius | `--mu-border-radius` |
-| Padding (inline) | `0.375rem` |
+| Padding (inline) | `0.125rem 0.375rem` |
 | Padding (block) | `var(--mu-spacing)` |
 
 ---
@@ -82,4 +82,4 @@ All code elements use the theme's monospace font:
 
 ---
 
-> See also : [µTypography](mu.typography.md) · [µVariables](mu.variables.md)
+> See also: [µTypography](mu.typography.md) · [µVariables](mu.variables.md)

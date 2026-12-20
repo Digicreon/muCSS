@@ -90,6 +90,14 @@ Long tooltip text wraps automatically (max-width: 20rem). You can also force exp
 
 ---
 
+## Appearance
+
+- The tooltip uses the inverted surface of the theme (`--mu-inverted-background`, `--mu-inverted-color`): dark in light mode, light in dark mode, readable whatever the theme colors. Set `--mu-tooltip-background-color` and `--mu-tooltip-color` to give the tooltips other colors.
+- An element with `data-tooltip` is displayed as `inline-block`, so that the tooltip is placed correctly in every browser.
+- A busy element (`aria-busy="true"`) shows its loading indicator instead of its tooltip (both use `::before`).
+
+---
+
 ## Attribute summary
 
 | Attribute | Required | Description |
@@ -105,6 +113,6 @@ Long tooltip text wraps automatically (max-width: 20rem). You can also force exp
 - The `data-tooltip` content is read by assistive technologies.
 - Avoid placing essential information only in a tooltip; the content should remain understandable without hover interaction.
 
-> See also : [µLink](mu.link.md)
+> See also: [µLink](mu.link.md)
 
-> [See example](../examples/tooltip.html)
+→ [See example](../examples/tooltip.html)

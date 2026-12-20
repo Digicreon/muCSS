@@ -125,10 +125,10 @@ On viewports narrower than 640px, all toast positions switch to full-width (`lef
 
 - Use `role="alert"` on the inner alert element so screen readers announce the notification.
 - Dismissible toasts should include `aria-label="Close"` on the close button.
-- Auto-dismiss timing (e.g. 4 seconds) is the application's JS responsibility — µCSS provides only the CSS positioning.
+- Auto-dismiss timing (e.g. 4 seconds) is the application's JS responsibility; µCSS provides only the CSS positioning.
 
 ---
 
-> See also : [µAlert](mu.alert.md)
+> See also: [µAlert](mu.alert.md)
 
 → [See example](../examples/toast.html)

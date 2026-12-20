@@ -1,6 +1,6 @@
 # µLink
 
-**µLink** describes the styling of hyperlinks (`<a>`) in [µCSS](.). Links use the theme's primary color with an animated underline, and support color variants.
+**µLink** describes the styling of hyperlinks (`<a>`) in [µCSS](.). Links use the theme's primary color with an animated underline, and can take any color role.
 
 ---
 
@@ -16,21 +16,23 @@ The link is displayed in `--mu-primary` color with a semi-transparent underline.
 
 ---
 
-## Color variants
+## Colors
 
-Three variants are available via CSS classes:
+The color classes `.c-{role}` also color the underline and the hover state of a link:
 
 ```html
 <a href="#">Primary link (default)</a>
-<a href="#" class="secondary">Secondary link</a>
-<a href="#" class="contrast">Contrast link</a>
+<a href="#" class="c-secondary">Secondary link</a>
+<a href="#" class="c-contrast">Contrast link</a>
+<a href="#" class="c-error">Error link</a>
 ```
 
-| Class | Color | Hover |
-|-------|-------|-------|
-| *(default)* | `--mu-primary` | `--mu-primary-hover` |
-| `.secondary` | `--mu-secondary` | `--mu-secondary-hover` |
-| `.contrast` | `--mu-contrast` | `--mu-contrast-hover` |
+| Class | Color | Underline | Hover (color and underline) |
+|-------|-------|-----------|-----------------------------|
+| *(default)* | `--mu-primary` | `--mu-primary-underline` | `--mu-primary-hover` |
+| `.c-{role}` | `--mu-{role}` | `--mu-{role}-underline` | `--mu-{role}-hover` |
+
+The 11 roles are available: `primary`, `secondary`, `tertiary`, `contrast`, `spark`, `accent`, `pop`, `success`, `info`, `warning`, `error` (see [µColors](mu.colors.md)).
 
 ---
 
@@ -40,8 +42,8 @@ Links support several visual states:
 
 | State | Trigger | Effect |
 |-------|---------|--------|
-| Rest | — | Primary color, transparent underline |
-| Hover | `:hover` | Darker color, solid underline |
+| Rest | | Primary color, semi-transparent underline |
+| Hover | `:hover` | Hover color, solid underline |
 | Active | `:active` | Same style as hover |
 | Focus | `:focus` | Same style as hover |
 | Focus visible | `:focus-visible` | Focus ring (`box-shadow`) |
@@ -51,10 +53,10 @@ Links support several visual states:
 
 ## Link as button
 
-A link can be styled as a button with `role="button"`:
+A link can be styled as a button with `.btn` (or `role="button"`):
 
 ```html
-<a href="#" role="button">Action</a>
+<a class="btn" href="#">Action</a>
 ```
 
 The link then adopts the appearance of a button (see [µButton](mu.button.md)).
@@ -83,7 +85,7 @@ The link with `aria-current` (except `aria-current="false"`) permanently receive
 The underline is managed via `text-decoration-color` for a subtle rendering:
 
 - **Rest**: underline with reduced opacity (`--mu-primary-underline`)
-- **Hover**: solid underline (`--mu-primary-hover-underline`)
+- **Hover**: solid underline, in the hover color (`--mu-primary-hover`)
 - **Offset**: `text-underline-offset: 0.125em`
 
 To disable the underline globally:
@@ -100,9 +102,9 @@ a {
 
 - Links must have descriptive text or an `aria-label` for screen readers.
 - The focus ring (`:focus-visible`) is visible for keyboard navigation.
-- The color transition uses `var(--mu-transition)` (0.2s) for smooth visual feedback.
+- The color transition uses `var(--mu-transition)` (`0.2s ease-in-out`) for smooth visual feedback.
 - Avoid links without `href`; use `<button>` or `role="link"` with a keyboard handler.
 
 ---
 
-> See also : [µButton](mu.button.md) · [µNav](mu.nav.md) · [µTypography](mu.typography.md)
+> See also: [µButton](mu.button.md) · [µNav](mu.nav.md) · [µTypography](mu.typography.md)

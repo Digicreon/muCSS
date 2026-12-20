@@ -118,6 +118,6 @@ Checkboxes and radio buttons can be combined inside a card (`<article>`) for str
 
 ---
 
-> See also : [µSwitch](mu.switch.md) · [µForms](mu.forms.md)
+> See also: [µSwitch](mu.switch.md) · [µForms](mu.forms.md)
 
 → [See example](../examples/checkbox-radio.html)

@@ -161,6 +161,6 @@ Use `aria-invalid` to indicate validation state visually. Add a `<small>` elemen
 
 ---
 
-> See also : [µForms](mu.forms.md) · [µGroup](mu.group.md)
+> See also: [µForms](mu.forms.md) · [µGroup](mu.group.md)
 
 → [See example](../examples/forms-advanced.html)

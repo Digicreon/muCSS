@@ -135,6 +135,6 @@ Each color variant sets three properties for full browser support:
 
 ---
 
-> See also : [µLoading](mu.loading.md) · [µSpinner](mu.spinner.md)
+> See also: [µLoading](mu.loading.md) · [µSpinner](mu.spinner.md)
 
 → [See example](../examples/progress.html)

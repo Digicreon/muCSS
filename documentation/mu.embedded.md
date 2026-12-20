@@ -98,4 +98,4 @@ See [µFigure](mu.figure.md) for more details.
 
 ---
 
-> See also : [µFigure](mu.figure.md) · [µTypography](mu.typography.md)
+> See also: [µFigure](mu.figure.md) · [µTypography](mu.typography.md)

@@ -12,7 +12,7 @@ Use `<var>` to represent a variable name in code or a mathematical expression:
 <p>Set <var>x</var> to the return value of <code>getData()</code>.</p>
 ```
 
-No class is needed — the styling applies directly to the `<var>` element.
+No class is needed: the styling applies directly to the `<var>` element.
 
 ---
 
@@ -23,7 +23,7 @@ No class is needed — the styling applies directly to the `<var>` element.
 | Font family | `--mu-font-family-monospace` |
 | Font size | `0.875em` |
 | Font style | `italic` |
-| Padding | `0.375rem` |
+| Padding | `0.125rem 0.375rem` |
 | Border radius | `--mu-border-radius` |
 | Background | `--mu-code-background-color` |
 | Color | `--mu-code-color` |
@@ -45,9 +45,9 @@ The italic style distinguishes `<var>` from `<code>`, `<kbd>`, and `<samp>`.
 
 ## Accessibility
 
-- Use `<var>` only for variable names or placeholders — not for general emphasis (use `<em>` instead).
+- Use `<var>` only for variable names or placeholders, not for general emphasis (use `<em>` instead).
 - Screen readers may announce `<var>` differently depending on the browser, helping distinguish it from surrounding code.
 
 ---
 
-> See also : [Typography](../examples/typography.html)
+> See also: [Typography](../examples/typography.html)

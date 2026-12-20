@@ -17,7 +17,7 @@ Wrap the main content in an element with the `.container` class:
 
 ---
 
-## `.container` — Constrained width
+## `.container`: constrained width
 
 The container is fluid (100%) on mobile, then constrained to a maximum width at each breakpoint:
 
@@ -34,7 +34,7 @@ In fluid mode (< 576px), a horizontal padding of `var(--mu-spacing)` (1rem) is a
 
 ---
 
-## `.container-fluid` — Full width
+## `.container-fluid`: full width
 
 The fluid container always occupies 100% of the width, with constant horizontal padding:
 
@@ -68,7 +68,7 @@ The fluid container always occupies 100% of the width, with constant horizontal 
 </body>
 ```
 
-The `<body> > header`, `<body> > main`, and `<body> > footer` elements receive a vertical padding of `var(--mu-block-spacing-vertical)`.
+The `<body> > header`, `<body> > main`, and `<body> > footer` elements receive a vertical padding of `var(--mu-landmark-spacing-vertical)` (`1rem` in every [density mode](mu.density.md)).
 
 ---
 
@@ -84,4 +84,4 @@ The `--mu-spacing` variable (default: `1rem`) controls the horizontal padding of
 
 ---
 
-> See also : [µGrid](mu.grid.md)
+> See also: [µGrid](mu.grid.md)

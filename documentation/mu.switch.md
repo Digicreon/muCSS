@@ -107,6 +107,6 @@ Switches work well inside cards (`<article>`) for settings or preference panels.
 
 ---
 
-> See also : [µCheckbox & Radio](mu.checkbox-radio.md) · [µForms](mu.forms.md)
+> See also: [µCheckbox & Radio](mu.checkbox-radio.md) · [µForms](mu.forms.md)
 
 → [See example](../examples/switch.html)

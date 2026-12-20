@@ -91,7 +91,7 @@ A common pattern is placing a small spinner inside a disabled button to indicate
 
 ## How it works
 
-The spinner is a bordered `inline-block` element with a colored top border and a transparent-ish track (using `--mu-secondary-background`). It rotates continuously via the `mu-spin` keyframe animation (0.6s linear infinite).
+The spinner is a bordered `inline-block` element with a colored top border and a light track (`--mu-muted-border-color`). It rotates continuously via the `mu-spin` keyframe animation (0.6s linear infinite).
 
 ---
 
@@ -105,6 +105,6 @@ The spinner is purely visual. For screen readers, pair it with appropriate text 
 
 ---
 
-> See also : [µLoading](mu.loading.md) · [µSkeleton](mu.skeleton.md)
+> See also: [µLoading](mu.loading.md) · [µSkeleton](mu.skeleton.md)
 
 → [See example](../examples/spinner.html)

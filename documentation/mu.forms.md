@@ -22,11 +22,15 @@ Two size modifiers adjust padding and font size. Without a size class, the defau
 
 ### Size reference
 
-| Class       | Padding                  | Font size     | Applies to                       |
-|-------------|--------------------------|---------------|----------------------------------|
-| `.input-sm` | `0.375rem 0.625rem`      | `0.8125rem`   | `input`, `textarea`, `select`    |
-| *(default)* | *(default)*              | *(default)*   | `input`, `textarea`, `select`    |
-| `.input-lg` | `0.75rem 1rem`           | `1.125rem`    | `input`, `textarea`, `select`    |
+The padding of the fields is `--mu-form-element-spacing-vertical` / `-horizontal`, the same as the buttons, so a field and a button side by side have the same height. The sizes are derived from it, and follow the [density mode](mu.density.md):
+
+| Class       | Padding | Default density | Font size |
+|-------------|---------|-----------------|-----------|
+| `.input-sm` | field padding × 0.5 (vertical), × 0.625 (horizontal) | `0.21875rem 0.46875rem` | `0.8125rem` |
+| *(default)* | field padding | `0.4375rem 0.75rem` | `1rem` |
+| `.input-lg` | vertical field padding × `--mu-form-element-lg-scale` (1.5; 1 in the comfortable mode) | `0.65625rem 0.75rem` | `1.125rem` |
+
+The classes apply to `input`, `textarea` and `select`.
 
 ### Textarea sizes
 
@@ -131,8 +135,8 @@ Size and validation classes can be used together on the same element:
 |-------------------|------------|------------------------------------------------------|
 | `.input-sm`       | Size       | Smaller padding and font size                        |
 | `.input-lg`       | Size       | Larger padding and font size                         |
-| `.input-success`  | Validation | Green border, green focus ring                       |
-| `.input-warning`  | Validation | Orange/yellow border, orange/yellow focus ring       |
+| `.input-success`  | Validation | Success border and focus ring                        |
+| `.input-warning`  | Validation | Warning border and focus ring                        |
 
 ---
 
@@ -144,6 +148,6 @@ Size and validation classes can be used together on the same element:
 
 ---
 
-> See also : [µForms (advanced)](mu.forms-advanced.md) · [µGroup](mu.group.md) · [µCheckbox & Radio](mu.checkbox-radio.md)
+> See also: [µForms (advanced)](mu.forms-advanced.md) · [µGroup](mu.group.md) · [µCheckbox & Radio](mu.checkbox-radio.md)
 
 → [See example](../examples/forms.html)

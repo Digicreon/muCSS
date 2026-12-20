@@ -39,16 +39,16 @@ Add `role="button"` to the `<summary>` to give it the appearance of a button.
 
 ---
 
-## Native variants
+## Colors and styles
 
-µCSS provides style variants via classes on the `<summary role="button">`:
+The button classes work on the `<summary role="button">`: `.btn-{role}` for the 11 color roles, and the styles `.btn-outline` and `.btn-cancel` (see [µButton](mu.button.md)):
 
 | Class | Appearance |
 |-------|------------|
-| *(none)* | Primary (default) |
-| `.secondary` | Secondary |
-| `.contrast` | Contrast |
-| `.outline` | Outline |
+| *(none)* | Solid primary (default) |
+| `.btn-{role}` | Solid, in the color of the role (`secondary`, `tertiary`, `contrast`, `spark`, `accent`, `pop`, `success`, `info`, `warning`, `error`) |
+| `.btn-outline` | Outline, with a role class or primary |
+| `.btn-cancel` | Secondary outline |
 
 ```html
 <details class="dropdown">
@@ -60,7 +60,7 @@ Add `role="button"` to the `<summary>` to give it the appearance of a button.
 </details>
 
 <details class="dropdown">
-    <summary role="button" class="secondary">Secondary</summary>
+    <summary role="button" class="btn-secondary">Secondary</summary>
     <ul>
         <li><a href="#">Item A</a></li>
         <li><a href="#">Item B</a></li>
@@ -68,15 +68,7 @@ Add `role="button"` to the `<summary>` to give it the appearance of a button.
 </details>
 
 <details class="dropdown">
-    <summary role="button" class="contrast">Contrast</summary>
-    <ul>
-        <li><a href="#">Item A</a></li>
-        <li><a href="#">Item B</a></li>
-    </ul>
-</details>
-
-<details class="dropdown">
-    <summary role="button" class="outline">Outline</summary>
+    <summary role="button" class="btn-outline btn-success">Outline success</summary>
     <ul>
         <li><a href="#">Item A</a></li>
         <li><a href="#">Item B</a></li>
@@ -84,51 +76,7 @@ Add `role="button"` to the `<summary>` to give it the appearance of a button.
 </details>
 ```
 
----
-
-## µCSS color variants
-
-µCSS extends dropdowns with `.btn-*` classes on the `<summary>` for the 11 color roles:
-
-| Class | Color |
-|-------|-------|
-| `.btn-primary` | Primary |
-| `.btn-secondary` | Secondary |
-| `.btn-tertiary` | Tertiary |
-| `.btn-contrast` | Contrast |
-| `.btn-accent` | Accent |
-| `.btn-success` | Success |
-| `.btn-info` | Info |
-| `.btn-warning` | Warning |
-| `.btn-error` | Error |
-| `.btn-pop` | Pop |
-| `.btn-spark` | Spark |
-
-```html
-<details class="dropdown">
-    <summary role="button" class="btn-primary">Primary</summary>
-    <ul>
-        <li><a href="#">Item A</a></li>
-        <li><a href="#">Item B</a></li>
-    </ul>
-</details>
-
-<details class="dropdown">
-    <summary role="button" class="btn-success">Success</summary>
-    <ul>
-        <li><a href="#">Item A</a></li>
-        <li><a href="#">Item B</a></li>
-    </ul>
-</details>
-
-<details class="dropdown">
-    <summary role="button" class="btn-error">Error</summary>
-    <ul>
-        <li><a href="#">Item A</a></li>
-        <li><a href="#">Item B</a></li>
-    </ul>
-</details>
-```
+On a solid button, the chevron takes the inverse color of the role.
 
 ---
 
@@ -183,6 +131,6 @@ A dropdown can serve as a styled alternative to a native `<select>` by placing i
 - The `role="button"` attribute on `<summary>` informs assistive technologies that the element acts as a button.
 - The menu closes automatically when the user clicks outside (native `<details>` behavior).
 
-> See also : [µNav](mu.nav.md) · [µButton](mu.button.md)
+> See also: [µNav](mu.nav.md) · [µButton](mu.button.md)
 
-> [See example](../examples/dropdown.html)
+→ [See example](../examples/dropdown.html)

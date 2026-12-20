@@ -6,7 +6,7 @@
 
 ## Headings
 
-The six HTML heading levels are styled with progressive sizes and weights.
+The six HTML heading levels have progressive sizes and colors (from the darker `--mu-h1-color` to the lighter `--mu-h5-color`; `<h6>` uses the muted color). All the headings have a weight of 600 and a letter spacing of `-0.011em`.
 
 ```html
 <h1>Heading 1</h1>
@@ -16,6 +16,17 @@ The six HTML heading levels are styled with progressive sizes and weights.
 <h5>Heading 5</h5>
 <h6>Heading 6</h6>
 ```
+
+| Heading | Size (default density) | Variable |
+|---------|------------------------|----------|
+| `<h1>` | `1.75rem` | `--mu-h1-font-size` |
+| `<h2>` | `1.375rem` | `--mu-h2-font-size` |
+| `<h3>` | `1.125rem` | `--mu-h3-font-size` |
+| `<h4>` | `1rem` | `--mu-h4-font-size` |
+| `<h5>` | `0.9375rem` | `--mu-h5-font-size` |
+| `<h6>` | `0.875rem` | `--mu-h6-font-size` |
+
+The sizes change with the [density mode](mu.density.md). A heading that follows other content has a top margin of 1.5 × its size.
 
 ### Heading group
 
@@ -28,7 +39,7 @@ The `<hgroup>` element allows associating a main heading with a subtitle or tagl
 </hgroup>
 ```
 
-The paragraph inside `<hgroup>` is displayed in a muted style (secondary color, reduced size).
+The paragraph inside `<hgroup>` is displayed in a muted style (muted color, normal weight, `1rem`).
 
 ---
 
@@ -180,7 +191,7 @@ The `<figure>` element wraps content (table, image, etc.) with a caption via `<f
         <thead><tr><th>Name</th><th>Value</th></tr></thead>
         <tbody><tr><td>Alpha</td><td>100</td></tr></tbody>
     </table>
-    <figcaption>Figure 1 — A table inside a figure element.</figcaption>
+    <figcaption>Figure 1: a table inside a figure element.</figcaption>
 </figure>
 ```
 
@@ -193,6 +204,6 @@ The `<figure>` element wraps content (table, image, etc.) with a caption via `<f
 - `<blockquote>` with `<cite>` allows screen readers to identify the source of a quote.
 - The `<mark>` element is announced as "highlight" by screen readers.
 
-> See also : [µLink](mu.link.md) · [µCode](mu.code.md)
+> See also: [µLink](mu.link.md) · [µCode](mu.code.md)
 
-> [See example](../examples/typography.html)
+→ [See example](../examples/typography.html)

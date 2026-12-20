@@ -68,7 +68,7 @@ All links inside `<nav>` have no underline (including on hover), whether in the 
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `--mu-nav-element-spacing-vertical` | `1rem` | Vertical padding of items |
+| `--mu-nav-element-spacing-vertical` | `0.5rem` (`1rem` in the comfortable [density mode](mu.density.md)) | Vertical padding of items |
 | `--mu-nav-element-spacing-horizontal` | `0.5rem` | Horizontal padding of items |
 | `--mu-nav-link-spacing-vertical` | `0.5rem` | Vertical padding of links |
 | `--mu-nav-link-spacing-horizontal` | `0.5rem` | Horizontal padding of links |
@@ -104,7 +104,7 @@ A dropdown menu can be integrated inside the `.navbar-menu` via `<details class=
 
 ## Colored navbars
 
-Use `.bg-{role}` on the `<nav>` or on a parent element (e.g. `<header>`) — a gradient (same as [µHero](mu.hero.md)) is applied automatically, and text/links switch to inverse (light) color.
+Use `.bg-{role}` on the `<nav>` or on its parent element (e.g. `<header>`): the gradient of the role (same as [µHero](mu.hero.md)) is applied over the solid background, and the text and links take the inverse color of the role.
 
 Directly on `<nav>`:
 
@@ -136,7 +136,7 @@ For a full-width colored bar with a contained nav, place `.bg-{role}` on the par
 </header>
 ```
 
-The gradient uses `color-mix(in oklch)` to darken the role color, ensuring good contrast with white text. On mobile, the dropdown uses standard dropdown colors (not the navbar background), so links remain readable.
+The gradient (`--mu-{role}-gradient`) is computed by the theme, so that the inverse text stays readable on it. On the parent of a nav, the gradient needs a browser that supports `:has()`; older browsers show the solid background. On mobile, the dropdown uses standard dropdown colors (not the navbar background), so links remain readable.
 
 ---
 
@@ -170,9 +170,9 @@ Use the utility classes `.sticky-top`, `.fixed-top`, or `.fixed-bottom` on a `<n
 </nav>
 ```
 
-- `.sticky-top` — stays in flow, sticks to the top on scroll (recommended for navbars)
-- `.fixed-top` — always fixed to the viewport top (content flows behind, add `padding-top` on body)
-- `.fixed-bottom` — fixed to the viewport bottom (useful for mobile action bars)
+- `.sticky-top`: stays in flow, sticks to the top on scroll (recommended for navbars)
+- `.fixed-top`: always fixed to the viewport top (content flows behind, add `padding-top` on body)
+- `.fixed-bottom`: fixed to the viewport bottom (useful for mobile action bars)
 
 These classes are generic utilities defined in `mu.utilities.css` and work on any element (e.g., sticky `<thead>`, sticky sidebar). See [µUtilities](mu.utilities.md).
 
@@ -188,4 +188,4 @@ These classes are generic utilities defined in `mu.utilities.css` and work on an
 
 ---
 
-> See also : [µBreadcrumb](mu.breadcrumb.md) · [µDropdown](mu.dropdown.md) · [µContainer](mu.container.md)
+> See also: [µBreadcrumb](mu.breadcrumb.md) · [µDropdown](mu.dropdown.md) · [µContainer](mu.container.md)

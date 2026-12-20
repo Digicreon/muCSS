@@ -18,12 +18,12 @@ Remove the loading state by setting `aria-busy="false"` or removing the attribut
 
 ## Button loading
 
-Apply `aria-busy="true"` on `<button>` elements to show a spinner alongside the button text. This works with all button variants.
+Apply `aria-busy="true"` on `<button>` elements to show a spinner alongside the button text. This works with all button classes; on a solid button, the spinner takes the inverse color of the role.
 
 ```html
 <button aria-busy="true">Please wait...</button>
-<button aria-busy="true" class="secondary">Loading</button>
-<button aria-busy="true" class="contrast">Processing</button>
+<button aria-busy="true" class="btn-secondary">Loading</button>
+<button aria-busy="true" class="btn-outline btn-contrast">Processing</button>
 ```
 
 ---
@@ -96,6 +96,6 @@ Any element that accepts `aria-busy` can display the loading indicator.
 
 ---
 
-> See also : [µSpinner](mu.spinner.md) · [µSkeleton](mu.skeleton.md)
+> See also: [µSpinner](mu.spinner.md) · [µSkeleton](mu.skeleton.md)
 
 → [See example](../examples/loading.html)

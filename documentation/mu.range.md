@@ -100,6 +100,6 @@ Range sliders work well inside cards (`<article>`) for settings panels.
 
 ---
 
-> See also : [µForms](mu.forms.md)
+> See also: [µForms](mu.forms.md)
 
 → [See example](../examples/range.html)

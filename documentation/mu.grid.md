@@ -12,7 +12,7 @@
 
 | Name | Prefix | Min-width | Typical use          |
 |------|--------|-----------|----------------------|
-| —    | *(none)* | 0       | Mobile (default)     |
+| xs   | *(none)* | 0       | Mobile (default)     |
 | sm   | `-sm-` | 576px     | Mobile landscape     |
 | md   | `-md-` | 768px     | Tablet               |
 | lg   | `-lg-` | 1024px    | Desktop              |
@@ -176,6 +176,6 @@ When showing a `.row` that was previously hidden, use `d-{bp}-flex` instead of `
 
 ---
 
-> See also : [µContainer](mu.container.md)
+> See also: [µContainer](mu.container.md)
 
-> [See example](../examples/grid.html)
+→ [See example](../examples/grid.html)

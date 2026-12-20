@@ -39,21 +39,13 @@ All 11 color roles are available:
 <section class="hero hero-spark">...</section>
 ```
 
-Each variant defines `--hero-color` and `--hero-text` using the corresponding `--mu-{role}` and `--mu-{role}-inverse` variables (bridge pattern).
+Each variant sets `--hero-color` (solid background), `--hero-gradient` and `--hero-text` from the variables of its role:
 
-| Class | Background | Text color |
-|-------|-----------|------------|
-| `.hero-primary` | `--mu-primary` | `--mu-primary-inverse` |
-| `.hero-secondary` | `--mu-secondary` | `--mu-secondary-inverse` |
-| `.hero-tertiary` | `--mu-tertiary` | `--mu-tertiary-inverse` |
-| `.hero-contrast` | `--mu-contrast` | `--mu-contrast-inverse` |
-| `.hero-success` | `--mu-success` | `--mu-success-inverse` |
-| `.hero-info` | `--mu-info` | `--mu-info-inverse` |
-| `.hero-warning` | `--mu-warning` | `--mu-warning-inverse` |
-| `.hero-error` | `--mu-error` | `--mu-error-inverse` |
-| `.hero-accent` | `--mu-accent` | `--mu-accent-inverse` |
-| `.hero-pop` | `--mu-pop` | `--mu-pop-inverse` |
-| `.hero-spark` | `--mu-spark` | `--mu-spark-inverse` |
+| Class | Background | Gradient | Text color |
+|-------|-----------|----------|------------|
+| `.hero-{role}` | `--mu-{role}-fill` | `--mu-{role}-gradient` | `--mu-{role}-inverse` |
+
+The gradient is computed by the theme from the fill color of the role, so that the inverse text stays readable on the whole hero.
 
 ---
 
@@ -84,8 +76,8 @@ A complete hero with title, tagline, subtitle, badges and action buttons:
 
 ## Tagline and subtitle
 
-- `.hero-tagline` — Larger text (1.35rem), opacity 0.9
-- `.hero-subtitle` — Smaller text (1.05rem), opacity 0.75
+- `.hero-tagline`: larger text (1.35rem), opacity 0.9
+- `.hero-subtitle`: smaller text (1.05rem), opacity 0.75
 
 ---
 
@@ -106,8 +98,8 @@ Wrap `.badge` elements inside `.hero-badges` for a centered flex row with semi-t
 
 Wrap `.btn` elements inside `.hero-actions`. Inside a hero, buttons are styled to contrast with the gradient background:
 
-- `.btn-primary` — White background, hero color text (inverted)
-- `.btn-secondary` — Semi-transparent white background, inherited text color
+- `.btn-primary`: background in the hero text color, text in the hero color (inverted)
+- `.btn-secondary`: semi-transparent white background, inherited text color
 
 ```html
 <div class="hero-actions">
@@ -168,7 +160,7 @@ Use `.hero-start` for left-aligned content:
 | Property | Value |
 |----------|-------|
 | Padding | `4rem 0 3rem` (default), `3rem 0 2rem` (mobile), `5rem 0 4rem` (desktop) |
-| Gradient | `linear-gradient(135deg, color-mix(in oklch, --hero-color 80%, #000) 0%, color-mix(in oklch, --hero-color 50%, #000) 100%)` |
+| Gradient | `--mu-{role}-gradient` (computed by the theme, 135°) |
 | Title size | `3.5rem` (default), `2.5rem` (mobile), `4rem` (desktop) |
 | Badge background | `rgba(255, 255, 255, 0.2)` with `backdrop-filter: blur(4px)` |
 
@@ -181,7 +173,7 @@ The hero adapts across three breakpoints:
 | Breakpoint | Title | Tagline | Padding |
 |------------|-------|---------|---------|
 | < 640px | 2.5rem | 1.15rem | 3rem / 2rem |
-| 640–960px | 3.5rem | 1.35rem | 4rem / 3rem |
+| 640-960px | 3.5rem | 1.35rem | 4rem / 3rem |
 | > 960px | 4rem | 1.5rem | 5rem / 4rem |
 
 ---
@@ -195,6 +187,6 @@ The hero adapts across three breakpoints:
 
 ---
 
-> See also : [µButton](mu.button.md) · [µBadge](mu.badge.md)
+> See also: [µButton](mu.button.md) · [µBadge](mu.badge.md)
 
 → [See example](../examples/hero.html)

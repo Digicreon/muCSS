@@ -124,7 +124,7 @@ The `.modal-close` class styles a close button positioned absolutely in the top-
 | Position          | Absolute, top-right corner      |
 | Size              | 3rem x 3rem                     |
 | Background        | Transparent                     |
-| Color             | `--mu-secondary`              |
+| Color             | `--mu-muted-color`              |
 | Opacity           | 0.6 (1 on hover)               |
 | Focus indicator   | 2px solid outline, 0.25rem radius |
 
@@ -166,6 +166,6 @@ Modals use the native `<dialog>` element. Browsers older than Chrome 37, Firefox
 
 ---
 
-> See also : [µButton](mu.button.md)
+> See also: [µButton](mu.button.md)
 
 → [See example](../examples/modal.html)

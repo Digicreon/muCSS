@@ -122,7 +122,7 @@ Links inside alerts are styled with `font-weight: 600`, inherit the alert color,
 | Property | Value |
 |----------|-------|
 | Padding | `0.75rem 1rem` |
-| Border radius | `0.375rem` |
+| Border radius | `--mu-border-radius` (`0.375rem`) |
 | Font size | `0.9375rem` |
 | Margin bottom | `1rem` |
 | Close button width | `3rem` |
@@ -133,10 +133,10 @@ Links inside alerts are styled with `font-weight: 600`, inherit the alert color,
 
 - Use `aria-label="Close"` on the `.alert-close` button so screen readers announce its purpose.
 - The close button has a `:focus-visible` outline (`2px solid currentColor`) for keyboard navigation.
-- The dismiss behavior (removing the element) is handled by application JavaScript -- µCSS provides only the CSS styling.
+- The dismiss behavior (removing the element) is handled by application JavaScript; µCSS provides only the CSS styling.
 
 ---
 
-> See also : [µToast](mu.toast.md) · [µBadge](mu.badge.md)
+> See also: [µToast](mu.toast.md) · [µBadge](mu.badge.md)
 
 → [See example](../examples/alert.html)

@@ -79,4 +79,4 @@ console.log(greeting);</code></pre>
 
 ---
 
-> See also : [µEmbedded](mu.embedded.md) · [µCode](mu.code.md) · [µTypography](mu.typography.md)
+> See also: [µEmbedded](mu.embedded.md) · [µCode](mu.code.md) · [µTypography](mu.typography.md)

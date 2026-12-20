@@ -119,13 +119,13 @@ The boxed variant can be combined with any separator style:
 |----------|-------|
 | Font size | `0.875rem` |
 | Separator margin | `0 0.5rem` |
-| Separator color | `var(--mu-secondary)` at 60% opacity |
+| Separator color | `var(--mu-muted-color)` at 60% opacity |
 | Link color | `var(--mu-primary)` |
 | Link hover | `var(--mu-primary-hover)` with underline |
-| Current page color | `var(--mu-secondary)` |
+| Current page color | `var(--mu-muted-color)` |
 | Boxed padding | `0.5rem 1rem` |
-| Boxed background | `var(--mu-secondary-background)` |
-| Boxed border radius | `0.375rem` |
+| Boxed background | `var(--mu-surface-color)` |
+| Boxed border radius | `var(--mu-border-radius)` (`0.375rem`) |
 
 ---
 
@@ -133,10 +133,10 @@ The boxed variant can be combined with any separator style:
 
 - Wrap the breadcrumb in a `<nav>` element with `aria-label="Breadcrumb"`.
 - Mark the current page item with `aria-current="page"` (no `<a>` tag needed).
-- The last item and items with `aria-current` are automatically styled in the secondary color to indicate the active page.
+- The last item and items with `aria-current` are automatically styled in the muted color to indicate the active page.
 
 ---
 
-> See also : [µNav](mu.nav.md) · [µPagination](mu.pagination.md)
+> See also: [µNav](mu.nav.md) · [µPagination](mu.pagination.md)
 
 → [See example](../examples/breadcrumb.html)

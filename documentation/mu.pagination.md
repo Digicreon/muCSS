@@ -193,6 +193,6 @@ On mobile (<640px), only `.pagination-prev`, `.pagination-next`, and `.active` i
 
 ---
 
-> See also : [µNav](mu.nav.md) · [µBreadcrumb](mu.breadcrumb.md)
+> See also: [µNav](mu.nav.md) · [µBreadcrumb](mu.breadcrumb.md)
 
 → [See example](../examples/pagination.html)
