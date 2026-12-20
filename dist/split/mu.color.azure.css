@@ -207,10 +207,10 @@
 	--mu-spark-underline-dark: rgba(250, 145, 204, 0.5);
 	--mu-spark-border-light: #b91e85;
 	--mu-spark-border-dark: #fa91cc;
-	--mu-spark-fill-light: #fa9acf;
-	--mu-spark-fill-dark: #fa9acf;
-	--mu-spark-fill-hover-light: #fabcdc;
-	--mu-spark-fill-hover-dark: #fabcdc;
+	--mu-spark-fill-light: #f2a1cc;
+	--mu-spark-fill-dark: #f2a1cc;
+	--mu-spark-fill-hover-light: #f4bfda;
+	--mu-spark-fill-hover-dark: #f4bfda;
 	--mu-spark-inverse-light: #000;
 	--mu-spark-inverse-dark: #000;
 	--mu-spark-inverse-filter-light: brightness(0);
@@ -221,8 +221,8 @@
 	--mu-spark-background-strong-dark: #510c39;
 	--mu-spark-separator-light: rgba(185, 30, 133, 0.2);
 	--mu-spark-separator-dark: rgba(250, 145, 204, 0.2);
-	--mu-spark-gradient-light: linear-gradient(135deg, #faa6d3 0%, #f966be 100%);
-	--mu-spark-gradient-dark: linear-gradient(135deg, #faa6d3 0%, #f966be 100%);
+	--mu-spark-gradient-light: linear-gradient(135deg, #f2abd1 0%, #ee73bb 100%);
+	--mu-spark-gradient-dark: linear-gradient(135deg, #f2abd1 0%, #ee73bb 100%);
 
 	/* accent (lime) */
 	--mu-accent-light: #38762a;
@@ -263,10 +263,10 @@
 	--mu-pop-underline-dark: rgba(197, 251, 74, 0.5);
 	--mu-pop-border-light: #38762a;
 	--mu-pop-border-dark: #c5fb4a;
-	--mu-pop-fill-light: #a0d20b;
-	--mu-pop-fill-dark: #a0d20b;
-	--mu-pop-fill-hover-light: #b2e72b;
-	--mu-pop-fill-hover-dark: #b2e72b;
+	--mu-pop-fill-light: #c6e493;
+	--mu-pop-fill-dark: #c6e493;
+	--mu-pop-fill-hover-light: #dff5bc;
+	--mu-pop-fill-hover-dark: #dff5bc;
 	--mu-pop-inverse-light: #000;
 	--mu-pop-inverse-dark: #000;
 	--mu-pop-inverse-filter-light: brightness(0);
@@ -277,8 +277,8 @@
 	--mu-pop-background-strong-dark: #263404;
 	--mu-pop-separator-light: rgba(56, 118, 42, 0.2);
 	--mu-pop-separator-dark: rgba(197, 251, 74, 0.2);
-	--mu-pop-gradient-light: linear-gradient(135deg, #a6d918 0%, #5ebf48 100%);
-	--mu-pop-gradient-dark: linear-gradient(135deg, #a6d918 0%, #5ebf48 100%);
+	--mu-pop-gradient-light: linear-gradient(135deg, #cdeb9a 0%, #99cf8d 100%);
+	--mu-pop-gradient-dark: linear-gradient(135deg, #cdeb9a 0%, #99cf8d 100%);
 
 	/* success (green) */
 	--mu-success-light: #32770f;

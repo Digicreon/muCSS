@@ -142,8 +142,11 @@
 			"black": [0.02, -0.08]
 		},
 		"lightVariant": {
-			"about": "spark (from contrast) and pop (from accent): same text color as their role in light mode, lighter in dark mode; light fill and tint.",
+			"about": "spark (from contrast) and pop (from accent): same text color as their role in light mode, lighter in dark mode; light fill and tint. The fill lightness is 'fill', or 'gap' above the fill of the role if it is lighter (at most 'maxFill'); if the chroma of the fill is above 'maxChroma', the chromas of the fill, its hover and its gradient are scaled down so that the fill gets it (the variant stays pastel).",
 			"fill": 0.80,
+			"gap": 0.08,
+			"maxFill": 0.92,
+			"maxChroma": 0.11,
 			"background": { "light": 0.95, "dark": 0.2667 },
 			"darkShift": 0.12
 		},

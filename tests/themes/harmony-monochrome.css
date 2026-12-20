@@ -262,10 +262,10 @@
 	--mu-pop-underline-dark: rgba(194, 207, 237, 0.5);
 	--mu-pop-border-light: #3b5dcc;
 	--mu-pop-border-dark: #c2cfed;
-	--mu-pop-fill-light: #abbde9;
-	--mu-pop-fill-dark: #abbde9;
-	--mu-pop-fill-hover-light: #c4d1ee;
-	--mu-pop-fill-hover-dark: #c4d1ee;
+	--mu-pop-fill-light: #b1c2ea;
+	--mu-pop-fill-dark: #b1c2ea;
+	--mu-pop-fill-hover-light: #cbd6ef;
+	--mu-pop-fill-hover-dark: #cbd6ef;
 	--mu-pop-inverse-light: #000;
 	--mu-pop-inverse-dark: #000;
 	--mu-pop-inverse-filter-light: brightness(0);
@@ -276,8 +276,8 @@
 	--mu-pop-background-strong-dark: #12246b;
 	--mu-pop-separator-light: rgba(59, 93, 204, 0.2);
 	--mu-pop-separator-dark: rgba(194, 207, 237, 0.2);
-	--mu-pop-gradient-light: linear-gradient(135deg, #b3c4ea 0%, #8aa3e1 100%);
-	--mu-pop-gradient-dark: linear-gradient(135deg, #b3c4ea 0%, #8aa3e1 100%);
+	--mu-pop-gradient-light: linear-gradient(135deg, #bac9ec 0%, #90a8e2 100%);
+	--mu-pop-gradient-dark: linear-gradient(135deg, #bac9ec 0%, #90a8e2 100%);
 
 	/* success (green) */
 	--mu-success-light: #32770f;

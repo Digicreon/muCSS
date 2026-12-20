@@ -702,14 +702,17 @@ export class MuTheme {
 	 * @return	{number}
 	 */
 	static chroma(source, l) {
+		let chroma;
 		if (MuTheme.isset(source, 'intensity')) {
-			return MuPalette.chromaAt(source.palette, source.hue, source.intensity, l);
+			chroma = MuPalette.chromaAt(source.palette, source.hue, source.intensity, l);
+		} else {
+			chroma = source.chroma;
+			if (MuTheme.isset(source, 'fade')) {
+				chroma *= Math.min(1, (1 - l) / source.fade[0]) * Math.min(1, l / source.fade[1]);
+			}
+			chroma = MuColor.maxChroma(l, chroma, source.hue);
 		}
-		let chroma = source.chroma;
-		if (MuTheme.isset(source, 'fade')) {
-			chroma *= Math.min(1, (1 - l) / source.fade[0]) * Math.min(1, l / source.fade[1]);
-		}
-		return MuColor.maxChroma(l, chroma, source.hue);
+		return chroma * (MuTheme.isset(source, 'chromaScale') ? source.chromaScale : 1);
 	}
 
 	/**
@@ -726,6 +729,7 @@ export class MuTheme {
 			MuTheme.isset(source, 'intensity') ? Php.key(source.intensity) : '',
 			MuTheme.isset(source, 'chroma') ? Php.key(source.chroma) : '',
 			MuTheme.isset(source, 'fade') ? source.fade.map(Php.key).join(',') : '',
+			MuTheme.isset(source, 'chromaScale') ? Php.key(source.chromaScale) : '',
 			Php.key(l),
 			Php.key(shift),
 		].join('|');
@@ -949,7 +953,7 @@ export class MuTheme {
 
 	/**
 	 * Colors of a light variant (spark, pop): same text color as its role in light mode, lighter in dark mode;
-	 * light fill and tint.
+	 * light fill and tint. The fill is lighter than the fill of the role, and pastel (its chroma is scaled down).
 	 * @param	{Object}	source	Color source of the role it derives from.
 	 * @param	{Object}	parent	Colors of the role it derives from.
 	 * @param	{Object}	colors	Neutral colors, by mode.
@@ -959,7 +963,11 @@ export class MuTheme {
 	 * @return	{Object}	Mode => kind => CSS value.
 	 */
 	static lightVariant(source, parent, colors, internal, role, rules) {
-		const fill = MuTheme.fillAt(source, MuTheme.rule(rules, 'roles.lightVariant.fill'), MuTheme.rule(rules, 'roles.contrast.fill'));
+		const l = Math.min(Math.max(MuTheme.rule(rules, 'roles.lightVariant.fill'), MuColor.hexToOklch(parent.light.fill)[0] + MuTheme.rule(rules, 'roles.lightVariant.gap')), MuTheme.rule(rules, 'roles.lightVariant.maxFill'));
+		const chroma = MuTheme.chroma(source, l);
+		const maxChroma = MuTheme.rule(rules, 'roles.lightVariant.maxChroma');
+		const pastel = { ...source, chromaScale: (chroma > maxChroma) ? maxChroma / chroma : 1 };
+		const fill = MuTheme.fillAt(pastel, l, MuTheme.rule(rules, 'roles.contrast.fill'));
 		const textContrast = MuTheme.rule(rules, 'roles.contrast.text');
 		const out = {};
 		for (const mode of MuTheme.MODES) {
@@ -979,7 +987,7 @@ export class MuTheme {
 				hover = MuTheme.hex(source, found.l + MuTheme.rule(rules, 'roles.text.hover'));
 			}
 			const strong = MuTheme.hex(source, MuTheme.rule(rules, `roles.lightVariant.background.${mode}`) + MuTheme.rule(rules, `roles.backgroundStrong.${mode}`) - MuTheme.rule(rules, `roles.background.${mode}`));
-			out[mode] = MuTheme.roleColors(source, fill, base, hover, base, background, strong, internal, mode, role, rules);
+			out[mode] = MuTheme.roleColors(pastel, fill, base, hover, base, background, strong, internal, mode, role, rules);
 		}
 		return out;
 	}

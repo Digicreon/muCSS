@@ -693,13 +693,15 @@ final class MuTheme {
 	 */
 	private static function chroma(array $source, float $l): float {
 		if (isset($source['intensity'])) {
-			return MuPalette::chromaAt($source['palette'], $source['hue'], $source['intensity'], $l);
+			$chroma = MuPalette::chromaAt($source['palette'], $source['hue'], $source['intensity'], $l);
+		} else {
+			$chroma = $source['chroma'];
+			if (isset($source['fade'])) {
+				$chroma *= min(1, (1 - $l) / $source['fade'][0]) * min(1, $l / $source['fade'][1]);
+			}
+			$chroma = MuColor::maxChroma($l, $chroma, $source['hue']);
 		}
-		$chroma = $source['chroma'];
-		if (isset($source['fade'])) {
-			$chroma *= min(1, (1 - $l) / $source['fade'][0]) * min(1, $l / $source['fade'][1]);
-		}
-		return MuColor::maxChroma($l, $chroma, $source['hue']);
+		return $chroma * ($source['chromaScale'] ?? 1);
 	}
 
 	/**
@@ -712,7 +714,7 @@ final class MuTheme {
 	private static function hex(array $source, float $l, float $shift = 0): string {
 		static $cache = [];
 		$l = max(0.0, min(1.0, $l));
-		$key = implode('|', [$source['hue'], $source['intensity'] ?? '', $source['chroma'] ?? '', isset($source['fade']) ? implode(',', $source['fade']) : '', $l, $shift]);
+		$key = implode('|', [$source['hue'], $source['intensity'] ?? '', $source['chroma'] ?? '', isset($source['fade']) ? implode(',', $source['fade']) : '', $source['chromaScale'] ?? '', $l, $shift]);
 		return $cache[$key] ??= MuColor::oklchToHex($l, self::chroma($source, $l), fmod($source['hue'] + $shift + 360, 360));
 	}
 
@@ -923,7 +925,7 @@ final class MuTheme {
 
 	/**
 	 * Colors of a light variant (spark, pop): same text color as its role in light mode, lighter in dark mode;
-	 * light fill and tint.
+	 * light fill and tint. The fill is lighter than the fill of the role, and pastel (its chroma is scaled down).
 	 * @param	array	$source	Color source of the role it derives from.
 	 * @param	array	$parent	Colors of the role it derives from.
 	 * @param	array	$colors	Neutral colors, by mode.
@@ -933,7 +935,12 @@ final class MuTheme {
 	 * @return	array	Mode => kind => CSS value.
 	 */
 	private static function lightVariant(array $source, array $parent, array $colors, array &$internal, string $role, array $rules): array {
-		$fill = self::fillAt($source, self::rule($rules, 'roles.lightVariant.fill'), self::rule($rules, 'roles.contrast.fill'));
+		$l = max(self::rule($rules, 'roles.lightVariant.fill'), MuColor::hexToOklch($parent['light']['fill'])[0] + self::rule($rules, 'roles.lightVariant.gap'));
+		$l = min($l, self::rule($rules, 'roles.lightVariant.maxFill'));
+		$chroma = self::chroma($source, $l);
+		$maxChroma = self::rule($rules, 'roles.lightVariant.maxChroma');
+		$pastel = $source + ['chromaScale' => ($chroma > $maxChroma) ? $maxChroma / $chroma : 1];
+		$fill = self::fillAt($pastel, $l, self::rule($rules, 'roles.contrast.fill'));
 		$textContrast = self::rule($rules, 'roles.contrast.text');
 		$out = [];
 		foreach (self::MODES as $mode) {
@@ -952,7 +959,7 @@ final class MuTheme {
 				$hover = self::hex($source, $found['l'] + self::rule($rules, 'roles.text.hover'));
 			}
 			$strong = self::hex($source, self::rule($rules, "roles.lightVariant.background.$mode") + self::rule($rules, "roles.backgroundStrong.$mode") - self::rule($rules, "roles.background.$mode"));
-			$out[$mode] = self::roleColors($source, $fill, $base, $hover, $base, $background, $strong, $internal, $mode, $role, $rules);
+			$out[$mode] = self::roleColors($pastel, $fill, $base, $hover, $base, $background, $strong, $internal, $mode, $role, $rules);
 		}
 		return $out;
 	}

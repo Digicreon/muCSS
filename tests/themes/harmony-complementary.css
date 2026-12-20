@@ -206,10 +206,10 @@
 	--mu-spark-underline-dark: rgba(253, 245, 227, 0.5);
 	--mu-spark-border-light: #806100;
 	--mu-spark-border-dark: #fdf5e3;
-	--mu-spark-fill-light: #eab50b;
-	--mu-spark-fill-dark: #eab50b;
-	--mu-spark-fill-hover-light: #fdc941;
-	--mu-spark-fill-hover-dark: #fdc941;
+	--mu-spark-fill-light: #fce2a6;
+	--mu-spark-fill-dark: #fce2a6;
+	--mu-spark-fill-hover-light: #fef8eb;
+	--mu-spark-fill-hover-dark: #fef8eb;
 	--mu-spark-inverse-light: #000;
 	--mu-spark-inverse-dark: #000;
 	--mu-spark-inverse-filter-light: brightness(0);
@@ -220,8 +220,8 @@
 	--mu-spark-background-strong-dark: #3a2b03;
 	--mu-spark-separator-light: rgba(128, 97, 0, 0.2);
 	--mu-spark-separator-dark: rgba(253, 245, 227, 0.2);
-	--mu-spark-gradient-light: linear-gradient(135deg, #f1bc18 0%, #cc9d00 100%);
-	--mu-spark-gradient-dark: linear-gradient(135deg, #f1bc18 0%, #cc9d00 100%);
+	--mu-spark-gradient-light: linear-gradient(135deg, #fceac0 0%, #f9c222 100%);
+	--mu-spark-gradient-dark: linear-gradient(135deg, #fceac0 0%, #f9c222 100%);
 
 	/* accent (complementary +90°, hue 357) */
 	--mu-accent-light: #bc1f6d;
@@ -262,10 +262,10 @@
 	--mu-pop-underline-dark: rgba(250, 147, 185, 0.5);
 	--mu-pop-border-light: #bc1f6d;
 	--mu-pop-border-dark: #fa93b9;
-	--mu-pop-fill-light: #fa9ebf;
-	--mu-pop-fill-dark: #fa9ebf;
-	--mu-pop-fill-hover-light: #f9bed1;
-	--mu-pop-fill-hover-dark: #f9bed1;
+	--mu-pop-fill-light: #f7a0bf;
+	--mu-pop-fill-dark: #f7a0bf;
+	--mu-pop-fill-hover-light: #f8bfd1;
+	--mu-pop-fill-hover-dark: #f8bfd1;
 	--mu-pop-inverse-light: #000;
 	--mu-pop-inverse-dark: #000;
 	--mu-pop-inverse-filter-light: brightness(0);
@@ -276,8 +276,8 @@
 	--mu-pop-background-strong-dark: #530d2e;
 	--mu-pop-separator-light: rgba(188, 31, 109, 0.2);
 	--mu-pop-separator-dark: rgba(250, 147, 185, 0.2);
-	--mu-pop-gradient-light: linear-gradient(135deg, #f9a9c5 0%, #f86da6 100%);
-	--mu-pop-gradient-dark: linear-gradient(135deg, #f9a9c5 0%, #f86da6 100%);
+	--mu-pop-gradient-light: linear-gradient(135deg, #f7aac5 0%, #f571a6 100%);
+	--mu-pop-gradient-dark: linear-gradient(135deg, #f7aac5 0%, #f571a6 100%);
 
 	/* success (green) */
 	--mu-success-light: #32770f;

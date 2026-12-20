@@ -205,10 +205,10 @@
 	--mu-spark-underline-dark: rgba(254, 172, 138, 0.5);
 	--mu-spark-border-light: #ae4300;
 	--mu-spark-border-dark: #feac8a;
-	--mu-spark-fill-light: #fea47d;
-	--mu-spark-fill-dark: #fea47d;
-	--mu-spark-fill-hover-light: #fdc2a9;
-	--mu-spark-fill-hover-dark: #fdc2a9;
+	--mu-spark-fill-light: #faa683;
+	--mu-spark-fill-dark: #faa683;
+	--mu-spark-fill-hover-light: #f9c3ad;
+	--mu-spark-fill-hover-dark: #f9c3ad;
 	--mu-spark-inverse-light: #000;
 	--mu-spark-inverse-dark: #000;
 	--mu-spark-inverse-filter-light: brightness(0);
@@ -219,8 +219,8 @@
 	--mu-spark-background-strong-dark: #4e1c03;
 	--mu-spark-separator-light: rgba(174, 67, 0, 0.2);
 	--mu-spark-separator-dark: rgba(254, 172, 138, 0.2);
-	--mu-spark-gradient-light: linear-gradient(135deg, #feae8d 0%, #ff7635 100%);
-	--mu-spark-gradient-dark: linear-gradient(135deg, #feae8d 0%, #ff7635 100%);
+	--mu-spark-gradient-light: linear-gradient(135deg, #f9b092 0%, #f87c43 100%);
+	--mu-spark-gradient-dark: linear-gradient(135deg, #f9b092 0%, #f87c43 100%);
 
 	/* accent (violet-400) */
 	--mu-accent-light: #7d4ac0;

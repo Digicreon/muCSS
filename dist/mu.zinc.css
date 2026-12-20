@@ -5317,10 +5317,10 @@ nav.fixed-bottom {
 	--mu-pop-underline-dark: rgba(252, 207, 168, 0.5);
 	--mu-pop-border-light: #965500;
 	--mu-pop-border-dark: #fccfa8;
-	--mu-pop-fill-light: #fea751;
-	--mu-pop-fill-dark: #fea751;
-	--mu-pop-fill-hover-light: #fdc492;
-	--mu-pop-fill-hover-dark: #fdc492;
+	--mu-pop-fill-light: #fdbd84;
+	--mu-pop-fill-dark: #fdbd84;
+	--mu-pop-fill-hover-light: #fcd8b9;
+	--mu-pop-fill-hover-dark: #fcd8b9;
 	--mu-pop-inverse-light: #000;
 	--mu-pop-inverse-dark: #000;
 	--mu-pop-inverse-filter-light: brightness(0);
@@ -5331,8 +5331,8 @@ nav.fixed-bottom {
 	--mu-pop-background-strong-dark: #442503;
 	--mu-pop-separator-light: rgba(150, 85, 0, 0.2);
 	--mu-pop-separator-dark: rgba(252, 207, 168, 0.2);
-	--mu-pop-gradient-light: linear-gradient(135deg, #feb16a 0%, #eb8900 100%);
-	--mu-pop-gradient-dark: linear-gradient(135deg, #feb16a 0%, #eb8900 100%);
+	--mu-pop-gradient-light: linear-gradient(135deg, #fdc697 0%, #ff9500 100%);
+	--mu-pop-gradient-dark: linear-gradient(135deg, #fdc697 0%, #ff9500 100%);
 
 	/* success (green) */
 	--mu-success-light: #32770f;

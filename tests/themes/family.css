@@ -262,10 +262,10 @@
 	--mu-pop-underline-dark: rgba(175, 251, 167, 0.5);
 	--mu-pop-border-light: #15790d;
 	--mu-pop-border-dark: #affba7;
-	--mu-pop-fill-light: #33e326;
-	--mu-pop-fill-dark: #33e326;
-	--mu-pop-fill-hover-light: #48f93b;
-	--mu-pop-fill-hover-dark: #48f93b;
+	--mu-pop-fill-light: #adeaa7;
+	--mu-pop-fill-dark: #adeaa7;
+	--mu-pop-fill-hover-light: #dbf3d8;
+	--mu-pop-fill-hover-dark: #dbf3d8;
 	--mu-pop-inverse-light: #000;
 	--mu-pop-inverse-dark: #000;
 	--mu-pop-inverse-filter-light: brightness(0);
@@ -276,8 +276,8 @@
 	--mu-pop-background-strong-dark: #093806;
 	--mu-pop-separator-light: rgba(21, 121, 13, 0.2);
 	--mu-pop-separator-dark: rgba(175, 251, 167, 0.2);
-	--mu-pop-gradient-light: linear-gradient(135deg, #3aea2d 0%, #28c61c 100%);
-	--mu-pop-gradient-dark: linear-gradient(135deg, #3aea2d 0%, #28c61c 100%);
+	--mu-pop-gradient-light: linear-gradient(135deg, #beedb8 0%, #8fd188 100%);
+	--mu-pop-gradient-dark: linear-gradient(135deg, #beedb8 0%, #8fd188 100%);
 
 	/* success (jade) */
 	--mu-success-light: #00784f;
