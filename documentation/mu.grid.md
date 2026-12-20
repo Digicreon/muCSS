@@ -123,6 +123,8 @@ Offsets push a column to the right by a given number of columns using `margin-le
 
 Use `.offset-{bp}-0` to reset an offset at a given breakpoint.
 
+In right to left (`dir="rtl"`), the columns go from right to left and the offsets are on the right (see [µRTL](mu.rtl.md)).
+
 ---
 
 ## Ordering

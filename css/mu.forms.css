@@ -513,6 +513,11 @@ input[type=week][aria-invalid] {
 	padding: calc(var(--mu-form-element-spacing-vertical) * 0.5) var(--mu-form-element-spacing-horizontal);
 }
 /* @mu-comfort */
+[dir=rtl] [type=file]::file-selector-button {
+	margin-right: 0;
+	margin-left: calc(var(--mu-spacing) / 2);
+}
+/* @mu-comfort */
 [type=file]:is(:hover, :active, :focus)::file-selector-button {
 	--mu-background-color: var(--mu-secondary-fill-hover);
 	--mu-border-color: var(--mu-secondary-fill-hover);

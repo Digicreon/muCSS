@@ -40,6 +40,9 @@ details.dropdown > a::after {
 [dir=rtl] details.dropdown > a::after {
 	margin-right: 0.25rem;
 	margin-left: 0;
+	float: left;
+	transform: rotate(0deg) translateX(-0.2rem);
+	background-position: left center;
 }
 
 nav details.dropdown {
@@ -85,6 +88,9 @@ nav details.dropdown {
 	margin: calc(var(--mu-nav-element-spacing-vertical) * -1) 0;
 }
 nav details.dropdown > summary::after {
+	transform: rotate(0deg) translateX(0rem);
+}
+[dir=rtl] nav details.dropdown > summary::after {
 	transform: rotate(0deg) translateX(0rem);
 }
 nav details.dropdown > summary:not([role]) {

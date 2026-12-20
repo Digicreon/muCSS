@@ -154,3 +154,9 @@ details summary[role=button]::after {
 	margin-left: 0;
 	padding-left: 2.5rem;
 }
+[dir=rtl] .accordion > details > summary ~ ul,
+[dir=rtl] .accordion > details > summary ~ ol {
+	margin-right: 0;
+	padding-right: 2.5rem;
+	padding-left: 0;
+}

@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+	<meta charset="utf-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>µCSS: Right to left</title>
+	<link rel="stylesheet" href="../dist/mu.css">
+	<style>
+		.demo-grid .row > * > div { padding: 0.5rem; background: var(--mu-primary-background); border-radius: var(--mu-border-radius); text-align: center; }
+	</style>
+</head>
+<body>
+	<main class="container">
+		<hgroup>
+			<h1>Right to left</h1>
+			<p>Every component with a side, mirrored by <code>dir="rtl"</code> on the <code>&lt;html&gt;</code> element.</p>
+		</hgroup>
+
+		<p><a href="index.html">&larr; Back to examples</a></p>
+		<p>
+			<button class="btn btn-sm btn-secondary" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">Toggle dark mode</button>
+			<button class="btn btn-sm btn-secondary" onclick="var h = document.documentElement, m = ['', 'compact', 'comfortable'], d = m[(m.indexOf(h.getAttribute('data-density') || '') + 1) % 3]; if (d) h.setAttribute('data-density', d); else h.removeAttribute('data-density'); this.textContent = 'Density: ' + (d || 'default')">Density: default</button>
+			<button class="btn btn-sm btn-secondary" onclick="var h = document.documentElement; h.dir = h.dir === 'rtl' ? 'ltr' : 'rtl'; this.textContent = 'Direction: ' + h.dir">Direction: rtl</button>
+		</p>
+
+		<section>
+			<h2>Navigation</h2>
+			<nav style="background-color: var(--mu-surface-color); border-radius: var(--mu-border-radius); padding: 0.5rem 1rem;">
+				<ul>
+					<li><strong>Brand</strong></li>
+				</ul>
+				<input type="checkbox" id="nav-rtl" class="navbar-toggle" hidden>
+				<label for="nav-rtl" class="navbar-burger">☰</label>
+				<ul class="navbar-menu">
+					<li><a href="#" class="active">Home</a></li>
+					<li><a href="#">About</a></li>
+					<li>
+						<details class="dropdown">
+							<summary>More</summary>
+							<ul>
+								<li><a href="#">Blog</a></li>
+								<li><a href="#">Contact</a></li>
+							</ul>
+						</details>
+					</li>
+				</ul>
+			</nav>
+		</section>
+
+		<section>
+			<h2>Breadcrumb</h2>
+			<nav aria-label="breadcrumb">
+				<ul>
+					<li><a href="#">Home</a></li>
+					<li><a href="#">Products</a></li>
+					<li>Current page</li>
+				</ul>
+			</nav>
+			<nav>
+				<ul class="breadcrumb breadcrumb-arrow">
+					<li><a href="#">Home</a></li>
+					<li><a href="#">Products</a></li>
+					<li aria-current="page">Current page</li>
+				</ul>
+			</nav>
+			<nav>
+				<ul class="breadcrumb breadcrumb-chevron">
+					<li><a href="#">Home</a></li>
+					<li><a href="#">Products</a></li>
+					<li aria-current="page">Current page</li>
+				</ul>
+			</nav>
+		</section>
+
+		<section>
+			<h2>Tabs and pagination</h2>
+			<ul class="tabs" role="tablist">
+				<li><a href="#" role="tab" aria-selected="true">Overview</a></li>
+				<li><a href="#" role="tab">Details</a></li>
+				<li><a href="#" role="tab">Reviews</a></li>
+			</ul>
+			<ul class="tabs tabs-pills" role="tablist">
+				<li><a href="#" role="tab" aria-selected="true">Overview</a></li>
+				<li><a href="#" role="tab">Details</a></li>
+				<li><a href="#" role="tab">Reviews</a></li>
+			</ul>
+			<nav aria-label="Pagination">
+				<ul class="pagination">
+					<li class="pagination-prev"><a href="#">&laquo; Prev</a></li>
+					<li><a href="#">1</a></li>
+					<li class="active"><a href="#" aria-current="page">2</a></li>
+					<li><a href="#">3</a></li>
+					<li class="pagination-next"><a href="#">Next &raquo;</a></li>
+				</ul>
+			</nav>
+		</section>
+
+		<section>
+			<h2>Dropdown</h2>
+			<details class="dropdown">
+				<summary>Select an option</summary>
+				<ul>
+					<li><a href="#">Option 1</a></li>
+					<li><a href="#">Option 2</a></li>
+				</ul>
+			</details>
+		</section>
+
+		<section>
+			<h2>Accordion</h2>
+			<details>
+				<summary>Native details</summary>
+				<p>The marker moves to the other side.</p>
+			</details>
+			<div class="accordion">
+				<details open>
+					<summary>Section one</summary>
+					<p>The chevron is on the left and points to the left when closed.</p>
+					<ul>
+						<li>List inside a section</li>
+						<li>Second item</li>
+					</ul>
+				</details>
+				<details>
+					<summary>Section two</summary>
+					<p>Second section.</p>
+				</details>
+			</div>
+		</section>
+
+		<section>
+			<h2>Forms</h2>
+			<div class="row">
+				<div class="col-12 col-md-6">
+					<label>Valid field <input type="text" value="Correct" aria-invalid="false"></label>
+					<label>Invalid field <input type="email" value="wrong" aria-invalid="true"></label>
+					<label>Select
+						<select>
+							<option>First option</option>
+							<option>Second option</option>
+						</select>
+					</label>
+					<label>Search <input type="search" placeholder="Search"></label>
+					<label>Date <input type="date" value="2026-12-20"></label>
+				</div>
+				<div class="col-12 col-md-6">
+					<fieldset>
+						<legend>Checkboxes</legend>
+						<input type="checkbox" id="rtl-c1" checked> <label for="rtl-c1">First</label>
+						<input type="checkbox" id="rtl-c2"> <label for="rtl-c2">Second</label>
+					</fieldset>
+					<fieldset>
+						<legend>Radios</legend>
+						<label><input type="radio" name="rtl-r" checked> First</label>
+						<label><input type="radio" name="rtl-r"> Second</label>
+					</fieldset>
+					<label><input type="checkbox" role="switch" checked> Switch on</label>
+					<label><input type="checkbox" role="switch"> Switch off</label>
+					<label>File <input type="file"></label>
+				</div>
+			</div>
+			<div role="group">
+				<input type="email" placeholder="Enter your email">
+				<button>Subscribe</button>
+			</div>
+			<form role="search" onsubmit="return false">
+				<input type="search" placeholder="Search">
+				<button type="submit">Search</button>
+			</form>
+		</section>
+
+		<section>
+			<h2>Buttons, badges, loading</h2>
+			<p>
+				<button class="btn btn-primary"><span>&#9733;</span> <span>With icon</span></button>
+				<button aria-busy="true">Please wait</button>
+				<span style="position: relative; display: inline-block; padding: 0.5rem 1rem; border: 1px solid var(--mu-muted-border-color); border-radius: var(--mu-border-radius);">
+					Inbox
+					<span class="badge badge-error badge-attached badge-pill">3</span>
+				</span>
+				<span data-tooltip="Tooltip text">Tooltip</span>
+			</p>
+			<progress></progress>
+			<progress value="40" max="100"></progress>
+		</section>
+
+		<section>
+			<h2>Alerts and text</h2>
+			<div class="alert alert-info alert-dismissible">
+				<span class="alert-title">Heads up!</span>
+				<p>This alert can be dismissed with the close button.</p>
+				<button class="alert-close" aria-label="Close" onclick="this.parentElement.remove()">&times;</button>
+			</div>
+			<blockquote>
+				A quotation, with its border on the start side.
+				<footer><cite>Someone</cite></footer>
+			</blockquote>
+			<ul>
+				<li>Unordered list</li>
+				<li>Second item
+					<ol>
+						<li>Nested ordered list</li>
+					</ol>
+				</li>
+			</ul>
+		</section>
+
+		<section>
+			<h2>Table</h2>
+			<table>
+				<thead>
+					<tr><th>Name</th><th>Role</th><th>Score</th></tr>
+				</thead>
+				<tbody>
+					<tr><td>Alice</td><td>Admin</td><td>42</td></tr>
+					<tr><td>Bob</td><td>Editor</td><td>17</td></tr>
+				</tbody>
+			</table>
+		</section>
+
+		<section class="demo-grid">
+			<h2>Grid</h2>
+			<div class="row">
+				<div class="col-4"><div>col-4</div></div>
+				<div class="col-8"><div>col-8</div></div>
+			</div>
+			<div class="row">
+				<div class="col-6 offset-3"><div>col-6 offset-3</div></div>
+			</div>
+		</section>
+
+		<section>
+			<h2>Card and modal</h2>
+			<article>
+				<header>Card header</header>
+				<p>Card content.</p>
+				<footer>Card footer</footer>
+			</article>
+			<p><button class="btn btn-primary" onclick="document.getElementById('rtl-modal').showModal()">Open modal</button></p>
+			<dialog id="rtl-modal">
+				<article>
+					<button class="modal-close" aria-label="Close" onclick="document.getElementById('rtl-modal').close()">&times;</button>
+					<h3>Modal</h3>
+					<p>The close button is in the top left corner.</p>
+					<footer>
+						<button class="btn btn-outline btn-secondary" onclick="document.getElementById('rtl-modal').close()">Cancel</button>
+						<button class="btn btn-primary" onclick="document.getElementById('rtl-modal').close()">Confirm</button>
+					</footer>
+				</article>
+			</dialog>
+		</section>
+	</main>
+
+	<section class="hero hero-start hero-primary">
+		<div class="container">
+			<h2>Start-aligned hero</h2>
+			<p class="hero-tagline">With <code>.hero-start</code>, the content is aligned on the start side.</p>
+			<div class="hero-actions">
+				<a class="btn btn-primary" href="#">Get started</a>
+				<a class="btn btn-secondary" href="#">GitHub</a>
+			</div>
+		</div>
+	</section>
+</body>
+</html>

@@ -63,3 +63,7 @@ a.badge:hover, button.badge:hover { opacity: 0.85; }
 	font-size: 0.625rem;
 	border-radius: 50rem;
 }
+[dir=rtl] .badge-attached {
+	right: auto;
+	left: -0.4em;
+}

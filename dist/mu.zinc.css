@@ -916,6 +916,10 @@ button[aria-current]:not([aria-current=false]):focus,
 		line-height: var(--mu-line-height);
 		cursor: pointer;
 	}
+	[dir=rtl] [type=file]::-webkit-file-upload-button {
+		margin-right: 0;
+		margin-left: calc(var(--mu-spacing) / 2);
+	}
 }
 
 
@@ -1845,6 +1849,11 @@ input[type=week][aria-invalid] {
 	padding: calc(var(--mu-form-element-spacing-vertical) * 0.5) var(--mu-form-element-spacing-horizontal);
 }
 /* @mu-comfort */
+[dir=rtl] [type=file]::file-selector-button {
+	margin-right: 0;
+	margin-left: calc(var(--mu-spacing) / 2);
+}
+/* @mu-comfort */
 [type=file]:is(:hover, :active, :focus)::file-selector-button {
 	--mu-background-color: var(--mu-secondary-fill-hover);
 	--mu-border-color: var(--mu-secondary-fill-hover);
@@ -2636,6 +2645,12 @@ details summary[role=button]::after {
 	margin-left: 0;
 	padding-left: 2.5rem;
 }
+[dir=rtl] .accordion > details > summary ~ ul,
+[dir=rtl] .accordion > details > summary ~ ol {
+	margin-right: 0;
+	padding-right: 2.5rem;
+	padding-left: 0;
+}
 
 /* === mu.component.dropdown.css === */
 /*
@@ -2680,6 +2695,9 @@ details.dropdown > a::after {
 [dir=rtl] details.dropdown > a::after {
 	margin-right: 0.25rem;
 	margin-left: 0;
+	float: left;
+	transform: rotate(0deg) translateX(-0.2rem);
+	background-position: left center;
 }
 
 nav details.dropdown {
@@ -2725,6 +2743,9 @@ nav details.dropdown {
 	margin: calc(var(--mu-nav-element-spacing-vertical) * -1) 0;
 }
 nav details.dropdown > summary::after {
+	transform: rotate(0deg) translateX(0rem);
+}
+[dir=rtl] nav details.dropdown > summary::after {
 	transform: rotate(0deg) translateX(0rem);
 }
 nav details.dropdown > summary:not([role]) {
@@ -3491,6 +3512,19 @@ textarea,
 .offset-10 { margin-left: 83.3333%; }
 .offset-11 { margin-left: 91.6667%; }
 
+[dir=rtl] .offset-0  { margin-right: 0; margin-left: 0; }
+[dir=rtl] .offset-1  { margin-right: 8.3333%; margin-left: 0; }
+[dir=rtl] .offset-2  { margin-right: 16.6667%; margin-left: 0; }
+[dir=rtl] .offset-3  { margin-right: 25%; margin-left: 0; }
+[dir=rtl] .offset-4  { margin-right: 33.3333%; margin-left: 0; }
+[dir=rtl] .offset-5  { margin-right: 41.6667%; margin-left: 0; }
+[dir=rtl] .offset-6  { margin-right: 50%; margin-left: 0; }
+[dir=rtl] .offset-7  { margin-right: 58.3333%; margin-left: 0; }
+[dir=rtl] .offset-8  { margin-right: 66.6667%; margin-left: 0; }
+[dir=rtl] .offset-9  { margin-right: 75%; margin-left: 0; }
+[dir=rtl] .offset-10 { margin-right: 83.3333%; margin-left: 0; }
+[dir=rtl] .offset-11 { margin-right: 91.6667%; margin-left: 0; }
+
 .order-first { order: -1; }
 .order-last  { order: 13; }
 .order-0  { order: 0; }
@@ -3534,6 +3568,19 @@ textarea,
 	.offset-sm-9  { margin-left: 75%; }
 	.offset-sm-10 { margin-left: 83.3333%; }
 	.offset-sm-11 { margin-left: 91.6667%; }
+
+	[dir=rtl] .offset-sm-0  { margin-right: 0; margin-left: 0; }
+	[dir=rtl] .offset-sm-1  { margin-right: 8.3333%; margin-left: 0; }
+	[dir=rtl] .offset-sm-2  { margin-right: 16.6667%; margin-left: 0; }
+	[dir=rtl] .offset-sm-3  { margin-right: 25%; margin-left: 0; }
+	[dir=rtl] .offset-sm-4  { margin-right: 33.3333%; margin-left: 0; }
+	[dir=rtl] .offset-sm-5  { margin-right: 41.6667%; margin-left: 0; }
+	[dir=rtl] .offset-sm-6  { margin-right: 50%; margin-left: 0; }
+	[dir=rtl] .offset-sm-7  { margin-right: 58.3333%; margin-left: 0; }
+	[dir=rtl] .offset-sm-8  { margin-right: 66.6667%; margin-left: 0; }
+	[dir=rtl] .offset-sm-9  { margin-right: 75%; margin-left: 0; }
+	[dir=rtl] .offset-sm-10 { margin-right: 83.3333%; margin-left: 0; }
+	[dir=rtl] .offset-sm-11 { margin-right: 91.6667%; margin-left: 0; }
 
 	.order-sm-first { order: -1; }
 	.order-sm-last  { order: 13; }
@@ -3580,6 +3627,19 @@ textarea,
 	.offset-md-10 { margin-left: 83.3333%; }
 	.offset-md-11 { margin-left: 91.6667%; }
 
+	[dir=rtl] .offset-md-0  { margin-right: 0; margin-left: 0; }
+	[dir=rtl] .offset-md-1  { margin-right: 8.3333%; margin-left: 0; }
+	[dir=rtl] .offset-md-2  { margin-right: 16.6667%; margin-left: 0; }
+	[dir=rtl] .offset-md-3  { margin-right: 25%; margin-left: 0; }
+	[dir=rtl] .offset-md-4  { margin-right: 33.3333%; margin-left: 0; }
+	[dir=rtl] .offset-md-5  { margin-right: 41.6667%; margin-left: 0; }
+	[dir=rtl] .offset-md-6  { margin-right: 50%; margin-left: 0; }
+	[dir=rtl] .offset-md-7  { margin-right: 58.3333%; margin-left: 0; }
+	[dir=rtl] .offset-md-8  { margin-right: 66.6667%; margin-left: 0; }
+	[dir=rtl] .offset-md-9  { margin-right: 75%; margin-left: 0; }
+	[dir=rtl] .offset-md-10 { margin-right: 83.3333%; margin-left: 0; }
+	[dir=rtl] .offset-md-11 { margin-right: 91.6667%; margin-left: 0; }
+
 	.order-md-first { order: -1; }
 	.order-md-last  { order: 13; }
 	.order-md-0  { order: 0; }
@@ -3624,6 +3684,19 @@ textarea,
 	.offset-lg-9  { margin-left: 75%; }
 	.offset-lg-10 { margin-left: 83.3333%; }
 	.offset-lg-11 { margin-left: 91.6667%; }
+
+	[dir=rtl] .offset-lg-0  { margin-right: 0; margin-left: 0; }
+	[dir=rtl] .offset-lg-1  { margin-right: 8.3333%; margin-left: 0; }
+	[dir=rtl] .offset-lg-2  { margin-right: 16.6667%; margin-left: 0; }
+	[dir=rtl] .offset-lg-3  { margin-right: 25%; margin-left: 0; }
+	[dir=rtl] .offset-lg-4  { margin-right: 33.3333%; margin-left: 0; }
+	[dir=rtl] .offset-lg-5  { margin-right: 41.6667%; margin-left: 0; }
+	[dir=rtl] .offset-lg-6  { margin-right: 50%; margin-left: 0; }
+	[dir=rtl] .offset-lg-7  { margin-right: 58.3333%; margin-left: 0; }
+	[dir=rtl] .offset-lg-8  { margin-right: 66.6667%; margin-left: 0; }
+	[dir=rtl] .offset-lg-9  { margin-right: 75%; margin-left: 0; }
+	[dir=rtl] .offset-lg-10 { margin-right: 83.3333%; margin-left: 0; }
+	[dir=rtl] .offset-lg-11 { margin-right: 91.6667%; margin-left: 0; }
 
 	.order-lg-first { order: -1; }
 	.order-lg-last  { order: 13; }
@@ -3670,6 +3743,19 @@ textarea,
 	.offset-xl-10 { margin-left: 83.3333%; }
 	.offset-xl-11 { margin-left: 91.6667%; }
 
+	[dir=rtl] .offset-xl-0  { margin-right: 0; margin-left: 0; }
+	[dir=rtl] .offset-xl-1  { margin-right: 8.3333%; margin-left: 0; }
+	[dir=rtl] .offset-xl-2  { margin-right: 16.6667%; margin-left: 0; }
+	[dir=rtl] .offset-xl-3  { margin-right: 25%; margin-left: 0; }
+	[dir=rtl] .offset-xl-4  { margin-right: 33.3333%; margin-left: 0; }
+	[dir=rtl] .offset-xl-5  { margin-right: 41.6667%; margin-left: 0; }
+	[dir=rtl] .offset-xl-6  { margin-right: 50%; margin-left: 0; }
+	[dir=rtl] .offset-xl-7  { margin-right: 58.3333%; margin-left: 0; }
+	[dir=rtl] .offset-xl-8  { margin-right: 66.6667%; margin-left: 0; }
+	[dir=rtl] .offset-xl-9  { margin-right: 75%; margin-left: 0; }
+	[dir=rtl] .offset-xl-10 { margin-right: 83.3333%; margin-left: 0; }
+	[dir=rtl] .offset-xl-11 { margin-right: 91.6667%; margin-left: 0; }
+
 	.order-xl-first { order: -1; }
 	.order-xl-last  { order: 13; }
 	.order-xl-0  { order: 0; }
@@ -3714,6 +3800,19 @@ textarea,
 	.offset-xxl-9  { margin-left: 75%; }
 	.offset-xxl-10 { margin-left: 83.3333%; }
 	.offset-xxl-11 { margin-left: 91.6667%; }
+
+	[dir=rtl] .offset-xxl-0  { margin-right: 0; margin-left: 0; }
+	[dir=rtl] .offset-xxl-1  { margin-right: 8.3333%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-2  { margin-right: 16.6667%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-3  { margin-right: 25%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-4  { margin-right: 33.3333%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-5  { margin-right: 41.6667%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-6  { margin-right: 50%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-7  { margin-right: 58.3333%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-8  { margin-right: 66.6667%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-9  { margin-right: 75%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-10 { margin-right: 83.3333%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-11 { margin-right: 91.6667%; margin-left: 0; }
 
 	.order-xxl-first { order: -1; }
 	.order-xxl-last  { order: 13; }
@@ -3895,6 +3994,7 @@ a.c-spark:hover, a.c-spark:active, a.c-spark:focus, a.c-spark[aria-current]:not(
 }
 
 .alert-dismissible { padding-right: 3rem; }
+[dir=rtl] .alert-dismissible { padding-right: 1rem; padding-left: 3rem; }
 .alert-close {
 	position: absolute;
 	top: 0;
@@ -3913,6 +4013,10 @@ a.c-spark:hover, a.c-spark:active, a.c-spark:focus, a.c-spark[aria-current]:not(
 	cursor: pointer;
 	opacity: 0.6;
 	transition: opacity 0.15s ease-in-out;
+}
+[dir=rtl] .alert-close {
+	right: auto;
+	left: 0;
 }
 .alert-close:hover { opacity: 1; }
 .alert-close:focus-visible {
@@ -3986,6 +4090,10 @@ a.badge:hover, button.badge:hover { opacity: 0.85; }
 	padding: 0.15em 0.35em;
 	font-size: 0.625rem;
 	border-radius: 50rem;
+}
+[dir=rtl] .badge-attached {
+	right: auto;
+	left: -0.4em;
 }
 
 /* === mu.component.hero.css === */
@@ -4164,6 +4272,7 @@ a.badge:hover, button.badge:hover { opacity: 0.85; }
 }
 .hero.hero-start {
 	text-align: left;
+	text-align: start;
 }
 .hero.hero-start .hero-badges,
 .hero.hero-start .hero-actions {
@@ -4235,6 +4344,20 @@ nav ul:first-of-type {
 }
 nav ol:last-of-type,
 nav ul:last-of-type {
+	margin-right: calc(var(--mu-nav-element-spacing-horizontal) * -1);
+}
+[dir=rtl] nav ol:first-of-type,
+[dir=rtl] nav ul:first-of-type {
+	margin-right: calc(var(--mu-nav-element-spacing-horizontal) * -1);
+	margin-left: 0;
+}
+[dir=rtl] nav ol:last-of-type,
+[dir=rtl] nav ul:last-of-type {
+	margin-right: 0;
+	margin-left: calc(var(--mu-nav-element-spacing-horizontal) * -1);
+}
+[dir=rtl] nav ol:first-of-type:last-of-type,
+[dir=rtl] nav ul:first-of-type:last-of-type {
 	margin-right: calc(var(--mu-nav-element-spacing-horizontal) * -1);
 }
 nav li {
@@ -4339,10 +4462,6 @@ aside li a {
 }
 aside li [role=button] {
 	margin: inherit;
-}
-
-[dir=rtl] nav[aria-label=breadcrumb] ul li:not(:last-child) ::after {
-	content: "\\";
 }
 
 /**
@@ -4480,6 +4599,10 @@ nav.fixed-bottom {
 		color: var(--mu-dropdown-color);
 		white-space: nowrap;
 		list-style: none;
+	}
+	[dir=rtl] nav > .navbar-menu {
+		right: auto;
+		left: 0;
 	}
 	/* @mu-comfort: the menu is at least as wide as its items */
 	nav > .navbar-menu {
@@ -4795,6 +4918,10 @@ nav.fixed-bottom {
 @supports not (accent-color: red) {
 	.tabs-pills li:not(:last-child) {
 		margin-right: 0.25rem;
+	}
+	[dir=rtl] .tabs-pills li:not(:last-child) {
+		margin-right: 0;
+		margin-left: 0.25rem;
 	}
 }
 .tabs-pills li {

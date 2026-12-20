@@ -11,6 +11,7 @@ Full-featured themeable CSS framework with no dependency.
 - **20 color themes**: one CSS file per theme, ready to use, light and dark modes
 - **Custom themes from one color**: a generator computes every color of a theme by contrast (WCAG 2), in PHP or JavaScript
 - **3 density modes**: default (applications), compact (data screens), comfortable (content sites)
+- **Right to left**: `dir="rtl"` mirrors every component with a side
 - **12-column responsive grid**: 6 breakpoints, offsets, ordering, display utilities
 - **18 UI components**: Accordion, Alert, Badge, Breadcrumb, Button, Card, Forms, Hero, Modal, Nav, Pagination, Progress, Skeleton, Spinner, Table, Toast, Tabs, Var
 - **Utility classes**: color (text, background, border), positioning (sticky, fixed)
@@ -24,6 +25,7 @@ Full-featured themeable CSS framework with no dependency.
 - Density modes; the default mode is denser than 1.x, `data-density="comfortable"` gives the sizes of 1.x (see [Density modes](#density-modes)).
 - One button class system (`.btn-{role}`, `.btn-outline`, `.btn-cancel`, `.btn-link`); the Pico classes `.secondary`, `.contrast` and `.outline` are gone. Colored links use `.c-{role}`.
 - Solid backgrounds use `--mu-{role}-fill` (`--mu-{role}-background` is the light tint); the color variables have two levels (values `--mu-{name}-light` / `-dark`, then the variables of the current mode).
+- Right-to-left support for every component with a side: fields, nav, dropdowns, accordion, alerts, badges, grid offsets (see [Right to left](#right-to-left)).
 - The Pico `.grid` class is gone: use the µCSS grid (`.row`, `.col-*`).
 - `dist/` files come readable (`.css`) and minified (`.min.css`), plus `split/` files (structure, theme colors) and the optional palette.
 
@@ -195,6 +197,16 @@ The `data-density` attribute on `<html>` changes the sizes and spacings (all in 
 ```
 
 The weights, borders, shadows and radius stay the same. See [documentation/mu.density.md](documentation/mu.density.md).
+
+## Right to left
+
+The `dir="rtl"` attribute on `<html>` mirrors the components: field icons and `select` chevron, checkboxes and switches, groups, nav and burger menu, breadcrumb, dropdown and accordion chevrons, alert and modal close buttons, attached badges, loading indicator, blockquote border, `.hero-start`, grid offsets.
+
+```html
+<html lang="ar" dir="rtl">
+```
+
+The toast positions (`.toast-top-right`…) and the tooltip positions (`data-placement`) stay physical. See [documentation/mu.rtl.md](documentation/mu.rtl.md) and [examples/rtl.html](examples/rtl.html).
 
 ## Browser support
 

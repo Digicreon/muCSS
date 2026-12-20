@@ -173,6 +173,7 @@
 }
 .hero.hero-start {
 	text-align: left;
+	text-align: start;
 }
 .hero.hero-start .hero-badges,
 .hero.hero-start .hero-actions {

@@ -37,6 +37,20 @@ nav ol:last-of-type,
 nav ul:last-of-type {
 	margin-right: calc(var(--mu-nav-element-spacing-horizontal) * -1);
 }
+[dir=rtl] nav ol:first-of-type,
+[dir=rtl] nav ul:first-of-type {
+	margin-right: calc(var(--mu-nav-element-spacing-horizontal) * -1);
+	margin-left: 0;
+}
+[dir=rtl] nav ol:last-of-type,
+[dir=rtl] nav ul:last-of-type {
+	margin-right: 0;
+	margin-left: calc(var(--mu-nav-element-spacing-horizontal) * -1);
+}
+[dir=rtl] nav ol:first-of-type:last-of-type,
+[dir=rtl] nav ul:first-of-type:last-of-type {
+	margin-right: calc(var(--mu-nav-element-spacing-horizontal) * -1);
+}
 nav li {
 	display: inline-block;
 	margin: 0;
@@ -139,10 +153,6 @@ aside li a {
 }
 aside li [role=button] {
 	margin: inherit;
-}
-
-[dir=rtl] nav[aria-label=breadcrumb] ul li:not(:last-child) ::after {
-	content: "\\";
 }
 
 /**
@@ -280,6 +290,10 @@ nav.fixed-bottom {
 		color: var(--mu-dropdown-color);
 		white-space: nowrap;
 		list-style: none;
+	}
+	[dir=rtl] nav > .navbar-menu {
+		right: auto;
+		left: 0;
 	}
 	/* @mu-comfort: the menu is at least as wide as its items */
 	nav > .navbar-menu {

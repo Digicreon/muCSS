@@ -175,6 +175,10 @@ button[aria-current]:not([aria-current=false]):focus,
 		line-height: var(--mu-line-height);
 		cursor: pointer;
 	}
+	[dir=rtl] [type=file]::-webkit-file-upload-button {
+		margin-right: 0;
+		margin-left: calc(var(--mu-spacing) / 2);
+	}
 }
 
 
