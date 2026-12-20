@@ -175,7 +175,7 @@ li ol {
 	margin-bottom: 0;
 }
 
-ul li {
+ul > li {
 	list-style: square;
 }
 
