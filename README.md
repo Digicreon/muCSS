@@ -8,13 +8,24 @@ Full-featured themeable CSS framework with no dependency.
 
 ## Features
 
-- **20 color themes** — One CSS file per theme, ready to use
-- **12-column responsive grid** — 6 breakpoints, offsets, ordering, display utilities
-- **18 UI components** — Accordion, Alert, Badge, Breadcrumb, Button, Card, Forms, Hero, Modal, Nav, Pagination, Progress, Skeleton, Spinner, Table, Toast, Tabs, Var
-- **Utility classes** — Color (text, background, border), positioning (sticky, fixed)
-- **Dark mode** — Automatic (prefers-color-scheme) or manual (`data-theme`)
-- **Pure CSS** — No JavaScript dependency
-- **PHP tooling** — Build and theming via PHP scripts, no Node.js/SASS required
+- **20 color themes**: one CSS file per theme, ready to use, light and dark modes
+- **Custom themes from one color**: a generator computes every color of a theme by contrast (WCAG 2), in PHP or JavaScript
+- **3 density modes**: default (applications), compact (data screens), comfortable (content sites)
+- **12-column responsive grid**: 6 breakpoints, offsets, ordering, display utilities
+- **18 UI components**: Accordion, Alert, Badge, Breadcrumb, Button, Card, Forms, Hero, Modal, Nav, Pagination, Progress, Skeleton, Spinner, Table, Toast, Tabs, Var
+- **Utility classes**: color (text, background, border), positioning (sticky, fixed)
+- **Pure CSS**: no JavaScript dependency, plain CSS without preprocessor
+- **Old browsers supported**: Chrome 49+, Firefox 31+, Safari 10+, Edge 16+
+
+## What's new in 2.0
+
+- µCSS no longer depends on Pico CSS: the code derived from Pico is part of the µCSS sources.
+- New color engine: a palette of 380 colors computed in OKLCH, and themes whose colors are chosen by contrast; custom themes from one color (see [Build](#build)).
+- Density modes; the default mode is denser than 1.x, `data-density="comfortable"` gives the sizes of 1.x (see [Density modes](#density-modes)).
+- One button class system (`.btn-{role}`, `.btn-outline`, `.btn-cancel`, `.btn-link`); the Pico classes `.secondary`, `.contrast` and `.outline` are gone. Colored links use `.c-{role}`.
+- Solid backgrounds use `--mu-{role}-fill` (`--mu-{role}-background` is the light tint); the color variables have two levels (values `--mu-{name}-light` / `-dark`, then the variables of the current mode).
+- The Pico `.grid` class is gone: use the µCSS grid (`.row`, `.col-*`).
+- `dist/` files come readable (`.css`) and minified (`.min.css`), plus `split/` files (structure, theme colors) and the optional palette.
 
 ## Installation
 
@@ -53,6 +64,8 @@ Other files of `dist/`:
 
 ## Available themes
 
+See [documentation/mu.theme.md](documentation/mu.theme.md) for the colors of each theme, the palette and custom themes.
+
 | | | | |
 |---|---|---|---|
 | azure (default) | red | pink | fuchsia |
@@ -82,7 +95,7 @@ Other files of `dist/`:
 | Table | Hover, striped, bordered, compact | [table.html](examples/table.html) |
 | Toast | Fixed-position notifications, 6 positions, 11 colors | [toast.html](examples/toast.html) |
 | Tabs | Standard, pills, aligned, fullwidth | [tabs.html](examples/tabs.html) |
-| Var | Style `<var>` like `<code>`/`<kbd>`/`<samp>`, with italic | — |
+| Var | Style `<var>` like `<code>`/`<kbd>`/`<samp>`, with italic | |
 
 ## Native elements
 
@@ -126,12 +139,12 @@ See [grid example](examples/grid.html).
 
 ### Color classes
 
-33 utility classes for text, background, and border colors:
+34 utility classes for text, background, and border colors:
 
-- `.c-{role}` — text color (`.c-primary`, `.c-success`, …)
-- `.bg-{role}` — solid background of the role, with its own inverse text (black or white, chosen by contrast), also on links
-- `.border-{role}` — border color
-- `.c-inverse` — inverse text of the primary color, for text on its solid fill
+- `.c-{role}`: text color (`.c-primary`, `.c-success`, …); on a link, also the underline and the hover color
+- `.bg-{role}`: solid background of the role, with its own inverse text (black or white, chosen by contrast), also on links
+- `.border-{role}`: border color
+- `.c-inverse`: inverse text of the primary color, for text on its solid fill
 
 On `<nav>` or its parent (e.g. `<header>`), `.bg-*` classes also apply a gradient, computed by the build and checked for contrast like the solid background (the parent needs `:has()`; older browsers keep the solid background).
 
@@ -165,6 +178,23 @@ On `<nav>`, these classes automatically add `z-index` and `box-shadow`.
 <!-- Force dark -->
 <html data-theme="dark">
 ```
+
+## Density modes
+
+The `data-density` attribute on `<html>` changes the sizes and spacings (all in `rem`):
+
+```html
+<!-- Default: applications, 15px root font size -->
+<html>
+
+<!-- Screens full of data: 14px -->
+<html data-density="compact">
+
+<!-- Content sites: sizes of µCSS 1.x, 16px growing to 21px on wide screens -->
+<html data-density="comfortable">
+```
+
+The weights, borders, shadows and radius stay the same. See [documentation/mu.density.md](documentation/mu.density.md).
 
 ## Browser support
 
@@ -270,11 +300,11 @@ mucss/
 
 Each theme maps 11 semantic roles to color families:
 
-**primary** · **secondary** · **tertiary** · **contrast** · **accent** · **success** · **info** · **warning** · **error** · **pop** · **spark**
+**primary** · **secondary** · **tertiary** · **contrast** · **spark** · **accent** · **pop** · **success** · **info** · **warning** · **error**
 
-> `pop` and `spark` are derived roles — `pop` uses the same color family as `accent` with lighter shades, and `spark` uses the same color family as `contrast` with lighter shades. They do not appear in the theme JSON.
+Only `primary` is needed: `contrast` and `accent` come from a color harmony, `secondary` is the muted primary, `tertiary` comes from the neutral color, and the semantic roles keep away from the hues of the theme. `pop` and `spark` are the light variants of `accent` and `contrast`; they cannot be set in a theme. The surfaces and greys come from the `neutral` color (`violet` by default), not from a role.
 
-µCSS also provides utility classes for color and positioning — see [Utilities](#utilities).
+See [documentation/mu.colors.md](documentation/mu.colors.md) for the variables of each role, and [Utilities](#utilities) for the color classes.
 
 ## Contributors
 
