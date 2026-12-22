@@ -17,7 +17,7 @@ Two kinds of variables exist:
 | `--mu-font-family-monospace` | `ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, …, monospace` | Monospace font stack |
 | `--mu-font-family-emoji` | `"Apple Color Emoji", "Segoe UI Emoji", …` | Emoji fonts, at the end of both stacks |
 | `--mu-font-family` | `var(--mu-font-family-sans-serif)` | Active font |
-| `--mu-font-size` | `93.75%` | Root font size (15px); see the density modes |
+| `--mu-font-size` | `100%` | Root font size (16px); see the density modes |
 | `--mu-font-weight` | `400` | Normal weight |
 | `--mu-line-height` | `1.5` | Line height |
 | `--mu-text-underline-offset` | `0.1rem` | Underline offset |
@@ -56,9 +56,9 @@ The `data-density` attribute on `<html>` changes the size variables (see [µDens
 
 | Variable | Default | `compact` | `comfortable` |
 |----------|---------|-----------|---------------|
-| `--mu-font-size` | `93.75%` | `87.5%` | `100%`, growing to `131.25%` on wide screens |
+| `--mu-font-size` | `100%` | `87.5%` | `112.5%` |
 | `--mu-spacing`, `--mu-typography-spacing-vertical` | `1rem` | `0.75rem` | `1rem` |
-| `--mu-block-spacing-vertical` / `-horizontal` | `1.25rem` | `1rem` | `1rem` |
+| `--mu-block-spacing-vertical` / `-horizontal` | `1.25rem` | `1rem` | `1.25rem` |
 | `--mu-form-element-spacing-vertical` / `-horizontal` | `0.4375rem 0.75rem` | `0.375rem 0.625rem` | `0.75rem 1rem` |
 | `--mu-form-element-lg-scale` | `1.5` | `1.5` | `1` |
 | `--mu-nav-element-spacing-vertical` | `0.5rem` | `0.5rem` | `1rem` |

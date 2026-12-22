@@ -15,7 +15,7 @@
 	--mu-font-family: var(--mu-font-family-sans-serif);
 	--mu-line-height: 1.5;
 	--mu-font-weight: 400;
-	--mu-font-size: 93.75%;
+	--mu-font-size: 100%;
 	--mu-text-underline-offset: 0.1rem;
 	--mu-border-radius: 0.375rem;
 	--mu-border-width: 0.0625rem;
@@ -63,10 +63,10 @@
 	--mu-icon-loading: url("data:image/svg+xml,%3Csvg fill='none' height='24' width='24' viewBox='0 0 24 24' xmlns='http://www.w3.org/2000/svg' %3E%3Cstyle%3E g %7B animation: rotate 2s linear infinite; transform-origin: center center; %7D circle %7B stroke-dasharray: 75,100; stroke-dashoffset: -5; animation: dash 1.5s ease-in-out infinite; stroke-linecap: round; %7D @keyframes rotate %7B 0%25 %7B transform: rotate(0deg); %7D 100%25 %7B transform: rotate(360deg); %7D %7D @keyframes dash %7B 0%25 %7B stroke-dasharray: 1,100; stroke-dashoffset: 0; %7D 50%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -17.5; %7D 100%25 %7B stroke-dasharray: 44.5,100; stroke-dashoffset: -62; %7D %7D %3C/style%3E%3Cg%3E%3Ccircle cx='12' cy='12' r='10' fill='none' stroke='rgb(136, 145, 164)' stroke-width='4' /%3E%3C/g%3E%3C/svg%3E");
 }
 /*
- * Density modes (data-density on <html>, the sizes follow the root font size)
- * - default (Pro): 15px, no progressive scaling, for applications
+ * Density modes (data-density on <html>, the sizes follow the root font size, the same at every width)
+ * - default: 16px, for applications
  * - compact: 14px, tighter spacings, for screens full of data
- * - comfortable: the sizes and spacings of µCSS 1.x, root font size growing with the viewport, for content sites
+ * - comfortable: 18px, wider spacings, for content sites
  */
 [data-density=compact] {
 	--mu-font-size: 87.5%;
@@ -82,11 +82,11 @@
 	--mu-table-cell-spacing-horizontal: 0.625rem;
 }
 [data-density=comfortable] {
-	--mu-font-size: 100%;
+	--mu-font-size: 112.5%;
 	--mu-spacing: 1rem;
 	--mu-typography-spacing-vertical: 1rem;
-	--mu-block-spacing-vertical: 1rem;
-	--mu-block-spacing-horizontal: 1rem;
+	--mu-block-spacing-vertical: 1.25rem;
+	--mu-block-spacing-horizontal: 1.25rem;
 	--mu-form-element-spacing-vertical: 0.75rem;
 	--mu-form-element-spacing-horizontal: 1rem;
 	--mu-form-element-lg-scale: 1;
@@ -97,31 +97,6 @@
 	--mu-h4-font-size: 1.25rem;
 	--mu-h5-font-size: 1.125rem;
 	--mu-h6-font-size: 1rem;
-}
-@media (min-width: 576px) {
-	[data-density=comfortable] {
-		--mu-font-size: 106.25%;
-	}
-}
-@media (min-width: 768px) {
-	[data-density=comfortable] {
-		--mu-font-size: 112.5%;
-	}
-}
-@media (min-width: 1024px) {
-	[data-density=comfortable] {
-		--mu-font-size: 118.75%;
-	}
-}
-@media (min-width: 1280px) {
-	[data-density=comfortable] {
-		--mu-font-size: 125%;
-	}
-}
-@media (min-width: 1536px) {
-	[data-density=comfortable] {
-		--mu-font-size: 131.25%;
-	}
 }
 
 /* Native controls that are not fully redrawn take the primary color */

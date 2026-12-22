@@ -22,7 +22,7 @@ Full-featured themeable CSS framework with no dependency.
 
 - µCSS no longer depends on Pico CSS: the code derived from Pico is part of the µCSS sources.
 - New color engine: a palette of 380 colors computed in OKLCH, and themes whose colors are chosen by contrast; custom themes from one color (see [Build](#build)).
-- Density modes; the default mode is denser than 1.x, `data-density="comfortable"` gives the sizes of 1.x (see [Density modes](#density-modes)).
+- Density modes: default (16px), compact (14px) and comfortable (18px) (see [Density modes](#density-modes)).
 - One button class system (`.btn-{role}`, `.btn-outline`, `.btn-cancel`, `.btn-link`); the Pico classes `.secondary`, `.contrast` and `.outline` are gone. Colored links use `.c-{role}`.
 - Solid backgrounds use `--mu-{role}-fill` (`--mu-{role}-background` is the light tint); the color variables have two levels (values `--mu-{name}-light` / `-dark`, then the variables of the current mode).
 - Right-to-left support for every component with a side: fields, nav, dropdowns, accordion, alerts, badges, grid offsets (see [Right to left](#right-to-left)).
@@ -186,13 +186,13 @@ On `<nav>`, these classes automatically add `z-index` and `box-shadow`.
 The `data-density` attribute on `<html>` changes the sizes and spacings (all in `rem`):
 
 ```html
-<!-- Default: applications, 15px root font size -->
+<!-- Default: applications, 16px root font size -->
 <html>
 
 <!-- Screens full of data: 14px -->
 <html data-density="compact">
 
-<!-- Content sites: sizes of µCSS 1.x, 16px growing to 21px on wide screens -->
+<!-- Content sites: 18px -->
 <html data-density="comfortable">
 ```
 
@@ -205,6 +205,8 @@ The `dir="rtl"` attribute on `<html>` mirrors the components: field icons and `s
 ```html
 <html lang="ar" dir="rtl">
 ```
+
+To mirror only a part of a page, put `dir="rtl"` on a container (`<div>`, `<section>`, `<form>`…): the components inside it are mirrored, not the container itself.
 
 The toast positions (`.toast-top-right`…) and the tooltip positions (`data-placement`) stay physical. See [documentation/mu.rtl.md](documentation/mu.rtl.md) and [examples/rtl.html](examples/rtl.html).
 

@@ -72,11 +72,11 @@ php tests/visual/mu-visual.php compare <ref> <set>    # Pixel comparison + HTML 
 
 `data-density` on `<html>` (the sizes are in `rem`, so the mode only works fully on the root). A mode only sets variables in `mu.base.css`, never weights, borders, shadows or radius:
 
-- default (Pro, applications): root 93.75% (15 px) at every width, fields `0.4375rem 0.75rem`, nav `0.5rem`, cards `1.25rem`, `lg` sizes with 1.5 × the field vertical padding, h1-h6 1.75 / 1.375 / 1.125 / 1 / 0.9375 / 0.875rem
+- default (applications): root 100% (16 px), fields `0.4375rem 0.75rem`, nav `0.5rem`, cards `1.25rem`, `lg` sizes with 1.5 × the field vertical padding, h1-h6 1.75 / 1.375 / 1.125 / 1 / 0.9375 / 0.875rem
 - `compact` (screens full of data): root 87.5% (14 px), spacings `0.75rem`, fields `0.375rem 0.625rem`, cards `1rem`, h1 1.5rem, h2 1.25rem, table cells `0.375rem 0.625rem`
-- `comfortable` (content sites): the sizes and spacings of 1.x, root 100% growing to 131.25% at 576 / 768 / 1024 / 1280 / 1536 px (the coherence choices below apply to it too)
+- `comfortable` (content sites): root 112.5% (18 px), fields `0.75rem 1rem`, nav `1rem`, cards `1.25rem`, `lg` scale 1, h1-h6 2 / 1.75 / 1.5 / 1.25 / 1.125 / 1rem
 
-Size variables: `--mu-h1-font-size` … `--mu-h6-font-size` (heading top margin = 1.5 × size), `--mu-table-cell-spacing-vertical` / `-horizontal`, `--mu-landmark-spacing-vertical` (`body > header/main/footer` and `section`, 1rem in every mode; cards use `--mu-block-spacing-*`); `.btn-sm`/`.btn-lg` and `.input-sm`/`.input-lg` are derived from `--mu-form-element-spacing-*` (`lg`: vertical padding × `--mu-form-element-lg-scale`, 1.5, 1 in comfortable as in 1.x). A new size must be a variable of `mu.base.css` or derived from one, so that it follows the modes.
+Size variables: `--mu-h1-font-size` … `--mu-h6-font-size` (heading top margin = 1.5 × size), `--mu-table-cell-spacing-vertical` / `-horizontal`, `--mu-landmark-spacing-vertical` (`body > header/main/footer` and `section`, 1rem in every mode; cards use `--mu-block-spacing-*`); `.btn-sm`/`.btn-lg` and `.input-sm`/`.input-lg` are derived from `--mu-form-element-spacing-*` (`lg`: vertical padding × `--mu-form-element-lg-scale`, 1.5, 1 in comfortable). A new size must be a variable of `mu.base.css` or derived from one, so that it follows the modes.
 
 ## Design choices
 

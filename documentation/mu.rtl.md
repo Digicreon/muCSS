@@ -6,7 +6,7 @@
 
 ## Usage
 
-Put the `dir="rtl"` attribute on the `<html>` element:
+Put the `dir="rtl"` attribute on the `<html>` element, its usual place:
 
 ```html
 <html lang="ar" dir="rtl">
@@ -14,7 +14,17 @@ Put the `dir="rtl"` attribute on the `<html>` element:
 
 The text goes from right to left, and every component with a side is mirrored.
 
-The µCSS rules select the elements inside a `[dir=rtl]` element (`[dir=rtl] .alert-close`, for instance): put the attribute on `<html>`. On another element, only the elements inside it are mirrored, not the element itself.
+### On a part of the page
+
+To mirror only a part of a page (an Arabic article in an English site, for instance), put the attribute on a container (`<div>`, `<section>`, `<article>`, `<form>`…):
+
+```html
+<section lang="ar" dir="rtl">
+    ...
+</section>
+```
+
+The components inside the container are mirrored. The µCSS rules select the elements inside a `[dir=rtl]` element (`[dir=rtl] .alert-close`, for instance), so the attribute goes on a container, not on the component itself: on `<details dir="rtl">` or `<input dir="rtl">`, only the text changes direction, the chevron and the field icons stay on the right.
 
 ---
 
