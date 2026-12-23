@@ -438,6 +438,33 @@ export class MuTheme {
 		});
 	}
 
+	/**
+	 * Minify CSS text: remove the comments and the useless spaces. Strings and url() contents are left untouched. Same
+	 * text as the PHP version ("\s" of PCRE, without the "u" flag, is the ASCII spaces only).
+	 * @param	{string}	css	CSS text.
+	 * @return	{string}	Minified text.
+	 */
+	static minify(css) {
+		const kept = [];
+		css = css.replace(/\/\*.*?\*\/|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\burl\([ \t\n\v\f\r]*[^"' \t\n\v\f\r][^)]*\)/gs, (m) => {
+			if (m.startsWith('/*')) {
+				return '\x03';
+			}
+			kept.push(m);
+			return '\x01' + (kept.length - 1) + '\x02';
+		});
+		// a comment next to a space or a separator disappears, otherwise it separates two values
+		css = css.replace(/^\x03+|([ \t\n\v\f\r{}();:,])\x03+|\x03+(?=[ \t\n\v\f\r{}();:,\x03]|$)/g, (m, before) => before ?? '');
+		css = css.replace(/\x03+/g, '/**/');
+		css = css.replace(/[ \t\n\v\f\r]+/g, ' ');
+		// not ':', which starts a pseudo-class in selectors, where the space before it is a descendant combinator
+		css = css.replace(/[ \t\n\v\f\r]*([{};,])[ \t\n\v\f\r]*/g, '$1');
+		// ':' only inside declaration blocks (the innermost ones)
+		css = css.replace(/\{([^{}]*)\}/g, (m, block) => '{' + block.replace(/[ \t\n\v\f\r]*:[ \t\n\v\f\r]*/g, ':') + '}');
+		css = css.replaceAll(';}', '}');
+		return css.replace(/\x01(\d+)\x02/g, (m, i) => kept[Number(i)]);
+	}
+
 	/* ********** THEME ********** */
 
 	/**

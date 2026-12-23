@@ -85,33 +85,6 @@ function pad(text, width) {
 	return text + ' '.repeat(Math.max(0, width - Buffer.byteLength(text)));
 }
 
-/**
- * Minify CSS text: remove the comments and the useless spaces. Strings and url() contents are left untouched.
- * Copy of minify() in mu-build.php ("\s" of PCRE, without the "u" flag, is the ASCII spaces only).
- * @param	{string}	css	CSS text.
- * @return	{string}	Minified text.
- */
-function minify(css) {
-	const kept = [];
-	css = css.replace(/\/\*.*?\*\/|"(?:[^"\\]|\\.)*"|'(?:[^'\\]|\\.)*'|\burl\([ \t\n\v\f\r]*[^"' \t\n\v\f\r][^)]*\)/gs, (m) => {
-		if (m.startsWith('/*')) {
-			return '\x03';
-		}
-		kept.push(m);
-		return '\x01' + (kept.length - 1) + '\x02';
-	});
-	// a comment next to a space or a separator disappears, otherwise it separates two values
-	css = css.replace(/^\x03+|(?<=[ \t\n\v\f\r{}();:,])\x03+|\x03+(?=[ \t\n\v\f\r{}();:,\x03]|$)/g, '');
-	css = css.replace(/\x03+/g, '/**/');
-	css = css.replace(/[ \t\n\v\f\r]+/g, ' ');
-	// not ':', which starts a pseudo-class in selectors, where the space before it is a descendant combinator
-	css = css.replace(/[ \t\n\v\f\r]*([{};,])[ \t\n\v\f\r]*/g, '$1');
-	// ':' only inside declaration blocks (the innermost ones)
-	css = css.replace(/\{([^{}]*)\}/g, (m, block) => '{' + block.replace(/[ \t\n\v\f\r]*:[ \t\n\v\f\r]*/g, ':') + '}');
-	css = css.replaceAll(';}', '}');
-	return css.replace(/\x01(\d+)\x02/g, (m, i) => kept[Number(i)]);
-}
-
 // --- Options: "--name=value" or "--name value" ---
 const opts = {};
 const argv = process.argv.slice(2);
@@ -214,7 +187,7 @@ if (opts.bundle !== undefined || opts.page !== undefined) {
 	const color = `\n/*! µCSS v${version} theme colors: ${name} */\n` + css;
 	const bundle = opts['no-minify'] ? read(join(split, 'mu.core.css'), 'core stylesheet (build it first)') + color
 	                                 : read(join(split, 'mu.core.min.css'), 'core stylesheet (build it first)')
-	                                   + `/*! µCSS theme colors: ${name} */\n` + minify(color).trim() + '\n';
+	                                   + `/*! µCSS theme colors: ${name} */\n` + MuTheme.minify(color).trim() + '\n';
 	if (opts.bundle !== undefined) {
 		write(opts.bundle, bundle);
 		process.stderr.write(`Written: ${opts.bundle} (full stylesheet${opts['no-minify'] ? '' : ', minified'})\n`);

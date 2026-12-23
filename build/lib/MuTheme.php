@@ -415,6 +415,34 @@ final class MuTheme {
 	}
 
 	/**
+	 * Minify CSS text: remove the comments and the useless spaces. Strings and url() contents are left untouched. The
+	 * build uses it for every minified file; the JavaScript version gives the same text ("\s" of PCRE, without the
+	 * "u" flag, is the ASCII spaces only).
+	 * @param	string	$css	CSS text.
+	 * @return	string	Minified text.
+	 */
+	public static function minify(string $css): string {
+		$kept = [];
+		$css  = preg_replace_callback('~/\*.*?\*/|"(?:[^"\\\\]|\\\\.)*"|\'(?:[^\'\\\\]|\\\\.)*\'|\burl\(\s*[^"\'\s][^)]*\)~s', function (array $m) use (&$kept): string {
+			if (str_starts_with($m[0], '/*')) {
+				return "\x03";
+			}
+			$kept[] = $m[0];
+			return "\x01" . (count($kept) - 1) . "\x02";
+		}, $css);
+		// a comment next to a space or a separator disappears, otherwise it separates two values
+		$css = preg_replace('/^\x03+|([\s{}();:,])\x03+|\x03+(?=[\s{}();:,\x03]|$)/', '$1', $css);
+		$css = preg_replace('/\x03+/', '/**/', $css);
+		$css = preg_replace('/\s+/', ' ', $css);
+		// not ':', which starts a pseudo-class in selectors, where the space before it is a descendant combinator
+		$css = preg_replace('/\s*([{};,])\s*/', '$1', $css);
+		// ':' only inside declaration blocks (the innermost ones)
+		$css = preg_replace_callback('/\{([^{}]*)\}/', fn(array $m): string => '{' . preg_replace('/\s*:\s*/', ':', $m[1]) . '}', $css);
+		$css = str_replace(';}', '}', $css);
+		return preg_replace_callback('/\x01(\d+)\x02/', fn(array $m): string => $kept[(int)$m[1]], $css);
+	}
+
+	/**
 	 * Read a template of the build directory.
 	 * @param	string	$file	File name.
 	 * @return	string

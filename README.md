@@ -233,6 +233,8 @@ The build also writes the recap page of each theme (`examples/theme-*.html`, fro
 
 A theme only needs a primary color. A color is a palette family (`red`), a palette shade (`red-250`) or a hex color (`#3a5ccc`); a shade or a hex color is kept as is for the solid backgrounds (buttons, badges), and the other colors of the role are computed to reach the contrasts.
 
+The generator also runs online, in the browser: [mucss.org/generator](https://mucss.org/generator) previews the theme and gives its files.
+
 ```bash
 php build/mu-theme.php --primary=#3a5ccc                    # Theme colors (CSS variables) on the standard output
 php build/mu-theme.php --primary=red-250 --harmony=analogous --output=my-colors.css

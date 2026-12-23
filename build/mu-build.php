@@ -155,32 +155,6 @@ foreach ($manifestFiles as $entry) {
 }
 
 /**
- * Minifies CSS text: removes the comments and the useless spaces. Strings and url() contents are left untouched.
- * @param	string	$css	CSS text.
- * @return	string	Minified text.
- */
-function minify(string $css) : string {
-	$kept = [];
-	$css  = preg_replace_callback('~/\*.*?\*/|"(?:[^"\\\\]|\\\\.)*"|\'(?:[^\'\\\\]|\\\\.)*\'|\burl\(\s*[^"\'\s][^)]*\)~s', function ($m) use (&$kept) {
-		if (str_starts_with($m[0], '/*')) {
-			return "\x03";
-		}
-		$kept[] = $m[0];
-		return "\x01" . (count($kept) - 1) . "\x02";
-	}, $css);
-	// a comment next to a space or a separator disappears, otherwise it separates two values
-	$css = preg_replace('/^\x03+|(?<=[\s{}();:,])\x03+|\x03+(?=[\s{}();:,\x03]|$)/', '', $css);
-	$css = preg_replace('/\x03+/', '/**/', $css);
-	$css = preg_replace('/\s+/', ' ', $css);
-	// not ':', which starts a pseudo-class in selectors, where the space before it is a descendant combinator
-	$css = preg_replace('/\s*([{};,])\s*/', '$1', $css);
-	// ':' only inside declaration blocks (the innermost ones)
-	$css = preg_replace_callback('/\{([^{}]*)\}/', fn($m) => '{' . preg_replace('/\s*:\s*/', ':', $m[1]) . '}', $css);
-	$css = str_replace(';}', '}', $css);
-	return preg_replace_callback('/\x01(\d+)\x02/', fn($m) => $kept[(int)$m[1]], $css);
-}
-
-/**
  * Checks that a readable CSS text respects the browser baseline, and stops the build otherwise.
  * @param	string	$css	CSS text.
  * @param	string	$theme	Name of the theme.
@@ -248,7 +222,7 @@ foreach ($baseFiles as $f) {
 if (!$noCheck) {
 	checkCompatibility($core, 'core');
 }
-$coreMin = ($noBanner ? LICENSE_NOTICE : "/*! µCSS v{$version} - mucss.org - MIT License - portions based on Pico CSS, Copyright 2019-2025 Pico CSS, MIT License */\n") . trim(minify($core)) . "\n";
+$coreMin = ($noBanner ? LICENSE_NOTICE : "/*! µCSS v{$version} - mucss.org - MIT License - portions based on Pico CSS, Copyright 2019-2025 Pico CSS, MIT License */\n") . trim(MuTheme::minify($core)) . "\n";
 
 /**
  * Write a file, readable and minified.
@@ -299,7 +273,7 @@ if (!$single) {
 	writeBoth("$distDir/split/mu.core.css", $core, $coreMin);
 	$palette = MuPalette::css(MuPalette::compute($rules['palette']));
 	$palette = ($noBanner ? '' : "/*! µCSS v{$version} palette - https://mucss.org - MIT License */\n") . $palette;
-	writeBoth("$distDir/mu.palette.css", $palette, trim(minify($palette)) . "\n");
+	writeBoth("$distDir/mu.palette.css", $palette, trim(MuTheme::minify($palette)) . "\n");
 }
 
 // --- Themes: colors, then the full stylesheets (core + colors) and the recap pages ---
@@ -327,7 +301,7 @@ foreach ($themes as $i => $theme) {
 	if (!$noCheck) {
 		checkCompatibility($color, $name);
 	}
-	$colorMin = ($noBanner ? '' : "/*! µCSS theme colors: {$name} */\n") . trim(minify($color)) . "\n";
+	$colorMin = ($noBanner ? '' : "/*! µCSS theme colors: {$name} */\n") . trim(MuTheme::minify($color)) . "\n";
 
 	if ($single) {
 		$output = $minify ? $coreMin . $colorMin : $core . $color;

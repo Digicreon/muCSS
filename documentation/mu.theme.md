@@ -87,6 +87,8 @@ The palette colors are the same in light and dark modes.
 
 The theme generator computes all the colors of a theme from its primary color. It exists in PHP and in JavaScript (Node.js), with the same options and the same output; it is part of the [µCSS repository](https://github.com/Digicreon/muCSS) (it is not published as a package).
 
+The [online theme generator](https://mucss.org/generator) runs the JavaScript version in the browser: it previews the theme and gives its files, without installing anything.
+
 ```bash
 # Colors of a theme (CSS variables), to load after split/mu.core.css
 php build/mu-theme.php --primary=#3a5ccc --output=my-colors.css
