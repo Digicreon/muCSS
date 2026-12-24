@@ -30,7 +30,7 @@ The `<code>`, `<kbd>`, and `<samp>` elements are displayed as `inline-block` wit
 | `<samp>` | `--mu-code-background-color` | `--mu-code-color` |
 | `<kbd>` | `--mu-code-kbd-background-color` | `--mu-code-kbd-color` |
 
-The `<kbd>` element uses a dark background and light text to visually stand out as a keyboard shortcut.
+The `<kbd>` element uses inverted colors (the text color as background, the page background as text) and a bolder weight, to visually stand out as a keyboard shortcut.
 
 ---
 
@@ -57,7 +57,7 @@ All code elements use the theme's monospace font:
 |----------|-------|
 | Font | `--mu-font-family-monospace`, `0.875em` |
 | Size | `0.875em` (relative to parent) |
-| Weight | `--mu-font-weight` |
+| Weight | `--mu-font-weight` (`bolder` for `<kbd>`) |
 | Border-radius | `--mu-border-radius` |
 | Padding (inline) | `0.125rem 0.375rem` |
 | Padding (block) | `var(--mu-spacing)` |
@@ -66,15 +66,26 @@ All code elements use the theme's monospace font:
 
 ## Customization
 
+The background of the code elements is a theme color, written on two levels (see [µVariables](mu.variables.md)): override its light and dark values on `:root`, in a stylesheet loaded after µCSS.
+
 ```css
 :root {
-    /* Inline code background */
-    --mu-code-background-color: #f0f0f0;
+    /* Inline code background, in light and dark modes */
+    --mu-code-background-color-light: #f0f0f0;
+    --mu-code-background-color-dark: #2a2a2a;
+}
+```
 
-    /* Code text color */
+The other code colors are derived from the page colors: `--mu-code-color` is the muted color, `<kbd>` uses `--mu-color` as background and `--mu-background-color` as text. They are set by the light and dark mode rules, so an override on `:root` has no effect: set them on the elements.
+
+```css
+/* Code text color */
+code, samp, pre {
     --mu-code-color: #333;
+}
 
-    /* Keyboard keys */
+/* Keyboard keys */
+kbd {
     --mu-code-kbd-background-color: #333;
     --mu-code-kbd-color: #fff;
 }

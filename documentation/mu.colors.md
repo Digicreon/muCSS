@@ -93,7 +93,7 @@ The full list is in [µVariables](mu.variables.md).
 |-------|--------|
 | `.c-{role}` | Text color (`--mu-{role}`); on a link, also the underline and the hover color |
 | `.c-inverse` | Inverse text of the primary role (for text on a primary solid background) |
-| `.bg-{role}` | Solid background (`--mu-{role}-fill`) with its inverse text; links, headings, paragraphs, lists and tables inside take the inverse color |
+| `.bg-{role}` | Solid background (`--mu-{role}-fill`) with its inverse text; links, headings, paragraphs, lists (`ul`, `ol`, `dl`), quotes, addresses, `pre` and tables inside take the inverse color |
 | `.border-{role}` | Border color (`--mu-{role}`) |
 
 ```html

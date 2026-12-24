@@ -82,6 +82,22 @@ When used on a `<nav>`, these classes automatically add `z-index: 100` and `box-
 
 ---
 
+## Overflow
+
+| Class | Effect |
+|-------|--------|
+| `.overflow-auto` | `overflow: auto`; adds scrollbars when the content is larger than the element |
+
+Wrap a wide table in `.overflow-auto` so that it scrolls horizontally on small screens, instead of widening the page:
+
+```html
+<div class="overflow-auto">
+    <table>...</table>
+</div>
+```
+
+---
+
 ## Cursor
 
 | Class | Effect |

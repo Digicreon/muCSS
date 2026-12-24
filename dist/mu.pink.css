@@ -834,7 +834,9 @@ button[aria-current]:not([aria-current=false]):focus,
 [type=button]:focus,
 [type=button][aria-current]:not([aria-current=false]):focus,
 [role=button]:focus,
-[role=button][aria-current]:not([aria-current=false]):focus {
+[role=button][aria-current]:not([aria-current=false]):focus,
+.btn:focus,
+.btn[aria-current]:not([aria-current=false]):focus {
 	--mu-box-shadow: var(--mu-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0)), 0 0 0 var(--mu-outline-width) var(--mu-button-focus);
 }
 
@@ -929,10 +931,6 @@ button[aria-current]:not([aria-current=false]):focus,
 		margin-right: 0.25em;
 		margin-left: 0.25em;
 	}
-}
-.btn:focus-visible {
-	outline: 2px solid var(--mu-button-focus);
-	outline-offset: 2px;
 }
 
 /* Sizes, derived from the field spacings of the density mode */
@@ -1163,11 +1161,6 @@ tfoot th,
 tfoot td {
 	border-top: var(--mu-border-width) solid var(--mu-table-border-color);
 	border-bottom: 0;
-}
-
-table.striped tbody tr:nth-child(odd) th,
-table.striped tbody tr:nth-child(odd) td {
-	background-color: var(--mu-table-row-stripped-background-color);
 }
 
 /**
@@ -1854,7 +1847,7 @@ input[type=search][type] {
 }
 input[type=search][type][aria-invalid] {
 	padding-left: calc(var(--mu-form-element-spacing-horizontal) + 1.75rem) !important;
-	background-position: center left 1.125rem, center right 0.75rem;
+	background-position: center left calc(var(--mu-form-element-spacing-horizontal) + 0.125rem), center right 0.75rem;
 }
 input[type=search][type][aria-invalid=false] {
 	background-image: var(--mu-icon-search), var(--mu-icon-valid);
@@ -1866,12 +1859,12 @@ input[type=search][type][aria-invalid=true] {
 [dir=rtl] input[type=search][type] {
 	padding-right: calc(var(--mu-form-element-spacing-horizontal) + 1.75rem);
 	padding-left: var(--mu-form-element-spacing-horizontal);
-	background-position: center right 1.125rem;
+	background-position: center right calc(var(--mu-form-element-spacing-horizontal) + 0.125rem);
 }
 [dir=rtl] input[type=search][type][aria-invalid] {
 	padding-right: calc(var(--mu-form-element-spacing-horizontal) + 1.75rem) !important;
 	padding-left: calc(var(--mu-form-element-spacing-horizontal) + 1.5rem) !important;
-	background-position: center right 1.125rem, center left 0.75rem;
+	background-position: center right calc(var(--mu-form-element-spacing-horizontal) + 0.125rem), center left 0.75rem;
 }
 
 /**
@@ -2184,13 +2177,13 @@ input.input-success, textarea.input-success, select.input-success {
 	border-color: var(--mu-success);
 }
 input.input-success:focus, textarea.input-success:focus, select.input-success:focus {
-	box-shadow: 0 0 0 0.2rem var(--mu-success-focus);
+	box-shadow: 0 0 0 var(--mu-outline-width) var(--mu-success-focus);
 }
 input.input-warning, textarea.input-warning, select.input-warning {
 	border-color: var(--mu-warning);
 }
 input.input-warning:focus, textarea.input-warning:focus, select.input-warning:focus {
-	box-shadow: 0 0 0 0.2rem var(--mu-warning-focus);
+	box-shadow: 0 0 0 var(--mu-outline-width) var(--mu-warning-focus);
 }
 
 /* === mu.forms.checkbox.css === */
@@ -2836,9 +2829,6 @@ label > details.dropdown {
 /**
  * Loading ([aria-busy=true])
  */
-[aria-busy=true]:not(input):not(select):not(textarea):not(html):not(form) {
-	white-space: nowrap;
-}
 [aria-busy=true]:not(input):not(select):not(textarea):not(html):not(form)::before {
 	display: inline-block;
 	width: 1em;
@@ -2867,6 +2857,16 @@ button[aria-busy=true],
 [role=button][aria-busy=true],
 a[aria-busy=true] {
 	pointer-events: none;
+}
+
+/* the indicator stays on the line of the text in a button (a long text block wraps normally) */
+button[aria-busy=true],
+[type=submit][aria-busy=true],
+[type=button][aria-busy=true],
+[type=reset][aria-busy=true],
+[role=button][aria-busy=true],
+.btn[aria-busy=true] {
+	white-space: nowrap;
 }
 
 /* the indicator takes the text color of the button (see mu.component.button.css) */
@@ -3005,6 +3005,27 @@ dialog > article button[rel=prev]:active,
 dialog > article button[rel=prev]:focus {
 	opacity: 1;
 }
+[dir=rtl] dialog > article .close,
+[dir=rtl] dialog > article a[rel=prev],
+[dir=rtl] dialog > article button[rel=prev] {
+	margin-right: auto;
+	margin-left: 0;
+}
+[dir=rtl] dialog > article > header .close,
+[dir=rtl] dialog > article > header a[rel=prev],
+[dir=rtl] dialog > article > header button[rel=prev] {
+	margin-right: var(--mu-spacing);
+	margin-left: 0;
+	float: left;
+}
+[dir=rtl] dialog > article > footer {
+	text-align: left;
+}
+[dir=rtl] dialog > article > footer button:not(:first-of-type),
+[dir=rtl] dialog > article > footer [role=button]:not(:first-of-type) {
+	margin-right: calc(var(--mu-spacing) * 0.5);
+	margin-left: 0;
+}
 dialog:not([open]), dialog[open=false] {
 	display: none;
 }
@@ -3086,6 +3107,7 @@ dialog.modal-fullscreen > article {
 	padding: 0;
 	border: none;
 	background: transparent;
+	box-shadow: none;
 	color: var(--mu-muted-color);
 	font-size: 1.25rem;
 	line-height: 1;
@@ -3260,16 +3282,17 @@ progress[value]::-webkit-progress-value {
 progress::-moz-progress-bar {
 	background-color: var(--mu-progress-color);
 }
+/* Indeterminate: no native bar (Firefox would fill it); the animation shows the activity, an empty track with reduced motion */
+progress:indeterminate[value]::-webkit-progress-value {
+	background-color: transparent;
+}
+progress:indeterminate::-moz-progress-bar {
+	background-color: transparent;
+}
 @media (prefers-reduced-motion: no-preference) {
 	progress:indeterminate {
 		background: var(--mu-progress-background-color) linear-gradient(to right, var(--mu-progress-color) 30%, var(--mu-progress-background-color) 30%) top left/150% 150% no-repeat;
 		animation: progress-indeterminate 1s linear infinite;
-	}
-	progress:indeterminate[value]::-webkit-progress-value {
-		background-color: transparent;
-	}
-	progress:indeterminate::-moz-progress-bar {
-		background-color: transparent;
 	}
 }
 
@@ -3279,17 +3302,11 @@ progress::-moz-progress-bar {
 	}
 }
 
-/* Browsers older than prefers-reduced-motion ignore the rules above, and would show a full bar */
+/* Browsers older than prefers-reduced-motion ignore the rule above, and would show an empty bar */
 @supports not (accent-color: red) {
 	progress:indeterminate {
 		background: var(--mu-progress-background-color) linear-gradient(to right, var(--mu-progress-color) 30%, var(--mu-progress-background-color) 30%) top left/150% 150% no-repeat;
 		animation: progress-indeterminate 1s linear infinite;
-	}
-	progress:indeterminate[value]::-webkit-progress-value {
-		background-color: transparent;
-	}
-	progress:indeterminate::-moz-progress-bar {
-		background-color: transparent;
 	}
 	[dir=rtl] progress:indeterminate {
 		animation-direction: reverse;
@@ -3373,11 +3390,14 @@ textarea,
 	a:not([role=button]):focus,
 	[role=link]:focus,
 	details summary:not([role]):focus,
-	.btn:focus,
 	.alert-close:focus,
 	.modal-close:focus {
 		outline: 2px solid var(--mu-primary-focus);
 		outline-offset: 2px;
+	}
+	/* the .btn links have the focus ring of the buttons */
+	a.btn:focus {
+		outline: none;
 	}
 }
 
@@ -3864,18 +3884,18 @@ a.c-spark:hover, a.c-spark:active, a.c-spark:focus, a.c-spark[aria-current]:not(
 .bg-spark     { background-color: var(--mu-spark-fill);     color: var(--mu-spark-inverse); }
 
 /* Links, headings and text containers inside filled backgrounds inherit inverse color.
-   The typography rules set color directly on p, pre, table, ul, which would otherwise short-circuit inheritance. */
-.bg-primary a, .bg-primary p, .bg-primary pre, .bg-primary table, .bg-primary ul, .bg-primary h1, .bg-primary h2, .bg-primary h3, .bg-primary h4, .bg-primary h5, .bg-primary h6,
-.bg-secondary a, .bg-secondary p, .bg-secondary pre, .bg-secondary table, .bg-secondary ul, .bg-secondary h1, .bg-secondary h2, .bg-secondary h3, .bg-secondary h4, .bg-secondary h5, .bg-secondary h6,
-.bg-tertiary a, .bg-tertiary p, .bg-tertiary pre, .bg-tertiary table, .bg-tertiary ul, .bg-tertiary h1, .bg-tertiary h2, .bg-tertiary h3, .bg-tertiary h4, .bg-tertiary h5, .bg-tertiary h6,
-.bg-contrast a, .bg-contrast p, .bg-contrast pre, .bg-contrast table, .bg-contrast ul, .bg-contrast h1, .bg-contrast h2, .bg-contrast h3, .bg-contrast h4, .bg-contrast h5, .bg-contrast h6,
-.bg-accent a, .bg-accent p, .bg-accent pre, .bg-accent table, .bg-accent ul, .bg-accent h1, .bg-accent h2, .bg-accent h3, .bg-accent h4, .bg-accent h5, .bg-accent h6,
-.bg-success a, .bg-success p, .bg-success pre, .bg-success table, .bg-success ul, .bg-success h1, .bg-success h2, .bg-success h3, .bg-success h4, .bg-success h5, .bg-success h6,
-.bg-info a, .bg-info p, .bg-info pre, .bg-info table, .bg-info ul, .bg-info h1, .bg-info h2, .bg-info h3, .bg-info h4, .bg-info h5, .bg-info h6,
-.bg-warning a, .bg-warning p, .bg-warning pre, .bg-warning table, .bg-warning ul, .bg-warning h1, .bg-warning h2, .bg-warning h3, .bg-warning h4, .bg-warning h5, .bg-warning h6,
-.bg-error a, .bg-error p, .bg-error pre, .bg-error table, .bg-error ul, .bg-error h1, .bg-error h2, .bg-error h3, .bg-error h4, .bg-error h5, .bg-error h6,
-.bg-pop a, .bg-pop p, .bg-pop pre, .bg-pop table, .bg-pop ul, .bg-pop h1, .bg-pop h2, .bg-pop h3, .bg-pop h4, .bg-pop h5, .bg-pop h6,
-.bg-spark a, .bg-spark p, .bg-spark pre, .bg-spark table, .bg-spark ul, .bg-spark h1, .bg-spark h2, .bg-spark h3, .bg-spark h4, .bg-spark h5, .bg-spark h6 {
+   The typography rules set color directly on these elements, which would otherwise short-circuit inheritance. */
+.bg-primary a, .bg-primary p, .bg-primary pre, .bg-primary table, .bg-primary ul, .bg-primary ol, .bg-primary dl, .bg-primary blockquote, .bg-primary address, .bg-primary h1, .bg-primary h2, .bg-primary h3, .bg-primary h4, .bg-primary h5, .bg-primary h6,
+.bg-secondary a, .bg-secondary p, .bg-secondary pre, .bg-secondary table, .bg-secondary ul, .bg-secondary ol, .bg-secondary dl, .bg-secondary blockquote, .bg-secondary address, .bg-secondary h1, .bg-secondary h2, .bg-secondary h3, .bg-secondary h4, .bg-secondary h5, .bg-secondary h6,
+.bg-tertiary a, .bg-tertiary p, .bg-tertiary pre, .bg-tertiary table, .bg-tertiary ul, .bg-tertiary ol, .bg-tertiary dl, .bg-tertiary blockquote, .bg-tertiary address, .bg-tertiary h1, .bg-tertiary h2, .bg-tertiary h3, .bg-tertiary h4, .bg-tertiary h5, .bg-tertiary h6,
+.bg-contrast a, .bg-contrast p, .bg-contrast pre, .bg-contrast table, .bg-contrast ul, .bg-contrast ol, .bg-contrast dl, .bg-contrast blockquote, .bg-contrast address, .bg-contrast h1, .bg-contrast h2, .bg-contrast h3, .bg-contrast h4, .bg-contrast h5, .bg-contrast h6,
+.bg-spark a, .bg-spark p, .bg-spark pre, .bg-spark table, .bg-spark ul, .bg-spark ol, .bg-spark dl, .bg-spark blockquote, .bg-spark address, .bg-spark h1, .bg-spark h2, .bg-spark h3, .bg-spark h4, .bg-spark h5, .bg-spark h6,
+.bg-accent a, .bg-accent p, .bg-accent pre, .bg-accent table, .bg-accent ul, .bg-accent ol, .bg-accent dl, .bg-accent blockquote, .bg-accent address, .bg-accent h1, .bg-accent h2, .bg-accent h3, .bg-accent h4, .bg-accent h5, .bg-accent h6,
+.bg-pop a, .bg-pop p, .bg-pop pre, .bg-pop table, .bg-pop ul, .bg-pop ol, .bg-pop dl, .bg-pop blockquote, .bg-pop address, .bg-pop h1, .bg-pop h2, .bg-pop h3, .bg-pop h4, .bg-pop h5, .bg-pop h6,
+.bg-success a, .bg-success p, .bg-success pre, .bg-success table, .bg-success ul, .bg-success ol, .bg-success dl, .bg-success blockquote, .bg-success address, .bg-success h1, .bg-success h2, .bg-success h3, .bg-success h4, .bg-success h5, .bg-success h6,
+.bg-info a, .bg-info p, .bg-info pre, .bg-info table, .bg-info ul, .bg-info ol, .bg-info dl, .bg-info blockquote, .bg-info address, .bg-info h1, .bg-info h2, .bg-info h3, .bg-info h4, .bg-info h5, .bg-info h6,
+.bg-warning a, .bg-warning p, .bg-warning pre, .bg-warning table, .bg-warning ul, .bg-warning ol, .bg-warning dl, .bg-warning blockquote, .bg-warning address, .bg-warning h1, .bg-warning h2, .bg-warning h3, .bg-warning h4, .bg-warning h5, .bg-warning h6,
+.bg-error a, .bg-error p, .bg-error pre, .bg-error table, .bg-error ul, .bg-error ol, .bg-error dl, .bg-error blockquote, .bg-error address, .bg-error h1, .bg-error h2, .bg-error h3, .bg-error h4, .bg-error h5, .bg-error h6 {
 	color: inherit;
 }
 
@@ -3982,6 +4002,7 @@ a.c-spark:hover, a.c-spark:active, a.c-spark:focus, a.c-spark[aria-current]:not(
 	padding: 0;
 	border: none;
 	background: transparent;
+	box-shadow: none;
 	color: inherit;
 	font-size: 1.25rem;
 	line-height: 1;
@@ -4015,7 +4036,7 @@ a.c-spark:hover, a.c-spark:active, a.c-spark:focus, a.c-spark[aria-current]:not(
 	line-height: 1;
 	white-space: nowrap;
 	vertical-align: baseline;
-	border: 1px solid transparent;
+	border: 1px solid var(--mu-contrast-fill);
 	border-radius: var(--mu-border-radius);
 	color: var(--mu-contrast-inverse);
 	background-color: var(--mu-contrast-fill);
@@ -4043,7 +4064,8 @@ a.badge:hover, button.badge:hover { opacity: 0.85; }
 .badge-pop       { color: var(--mu-pop-inverse);       background-color: var(--mu-pop-fill); border-color: var(--mu-pop-fill); }
 .badge-spark     { color: var(--mu-spark-inverse);     background-color: var(--mu-spark-fill); border-color: var(--mu-spark-fill); }
 
-.badge-outline { background-color: transparent; }
+/* Without a color class, an outlined badge takes the contrast color, like a plain badge */
+.badge-outline { background-color: transparent; color: var(--mu-contrast); }
 .badge-outline.badge-primary   { color: var(--mu-primary); }
 .badge-outline.badge-secondary { color: var(--mu-secondary); }
 .badge-outline.badge-tertiary  { color: var(--mu-tertiary); }
@@ -4629,6 +4651,19 @@ nav.fixed-bottom {
 	font-size: 0.875rem;
 	line-height: 1.5;
 }
+/* In a nav: the list fills the nav, without the negative margins of the nav lists */
+nav ul.breadcrumb,
+nav ol.breadcrumb {
+	flex-grow: 1;
+	margin-right: 0;
+	margin-left: 0;
+}
+[dir=rtl] nav ul.breadcrumb,
+[dir=rtl] nav ol.breadcrumb {
+	margin-right: 0;
+	margin-left: 0;
+}
+
 .breadcrumb li {
 	display: inline-flex;
 	align-items: center;
@@ -4683,6 +4718,19 @@ nav.fixed-bottom {
 	padding: 0;
 	margin: 0 0 1rem 0;
 	list-style: none;
+}
+
+/* In a nav: the list fills the nav (and the alignment classes work), without the negative margins of the nav lists */
+nav ul.pagination,
+nav ol.pagination {
+	flex-grow: 1;
+	margin-right: 0;
+	margin-left: 0;
+}
+[dir=rtl] nav ul.pagination,
+[dir=rtl] nav ol.pagination {
+	margin-right: 0;
+	margin-left: 0;
 }
 /* Space between the items: gap, or margins on older browsers */
 @supports (accent-color: red) {
@@ -4773,14 +4821,21 @@ nav.fixed-bottom {
 	display: block;
 	background-color: var(--mu-surface-color);
 	color: transparent;
-	border-radius: 0.25rem;
-	background-image: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 100%);
+	border-radius: var(--mu-border-radius);
+	/* the highlight is the page background: lighter than the placeholder in light mode, darker in dark mode */
+	background-image: linear-gradient(90deg, transparent 0%, var(--mu-background-color) 50%, transparent 100%);
 	background-size: 200% 100%;
 	animation: mu-shimmer 1.5s ease-in-out infinite;
 	-webkit-user-select: none;
 	-moz-user-select: none;
 	user-select: none;
 	pointer-events: none;
+}
+/* Without animation, the highlight would stay still on the placeholder */
+@media (prefers-reduced-motion: reduce) {
+	.skeleton {
+		background-image: none;
+	}
 }
 @keyframes mu-shimmer {
 	0% { background-position: 200% 0; }
@@ -4811,7 +4866,7 @@ nav.fixed-bottom {
 /* Image placeholder */
 .skeleton-image {
 	height: 12rem;
-	border-radius: var(--mu-border-radius);
+	margin-bottom: var(--mu-spacing);
 }
 
 /* === mu.component.spinner.css === */

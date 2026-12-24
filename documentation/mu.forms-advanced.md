@@ -18,7 +18,7 @@ The `<input type="color">` renders a native color picker widget.
 
 ## Date & time inputs
 
-µCSS styles all native date and time input types consistently.
+µCSS styles all native date and time input types consistently: a calendar icon (a clock for `time`) is shown at the end of the field. Firefox keeps its own native icon.
 
 ```html
 <label>Date
@@ -38,19 +38,19 @@ The `<input type="color">` renders a native color picker widget.
 </label>
 ```
 
-| Input type         | Description                          |
-|--------------------|--------------------------------------|
-| `date`             | Date picker (year-month-day)         |
-| `time`             | Time picker (hours-minutes)          |
-| `datetime-local`   | Combined date and time picker        |
-| `month`            | Month and year picker                |
-| `week`             | Week and year picker                 |
+| Input type | Description |
+|---|---|
+| `date` | Date picker (year-month-day) |
+| `time` | Time picker (hours-minutes) |
+| `datetime-local` | Combined date and time picker |
+| `month` | Month and year picker |
+| `week` | Week and year picker |
 
 ---
 
 ## File upload
 
-The `<input type="file">` renders a styled file selection button. Add `multiple` to allow selecting more than one file.
+The `<input type="file">` renders a styled file selection button, in the colors of the secondary role, followed by the file name in a muted color. Add `multiple` to allow selecting more than one file.
 
 ```html
 <label>Choose a file
@@ -65,7 +65,7 @@ The `<input type="file">` renders a styled file selection button. Add `multiple`
 
 ## Search
 
-The `<input type="search">` renders a text field with a search-specific style (including a clear button in some browsers).
+The `<input type="search">` renders a text field with a search-specific style: fully rounded ends (pill shape) and a magnifier icon at the start of the field (some browsers also add a clear button).
 
 ```html
 <label>Search
@@ -75,7 +75,7 @@ The `<input type="search">` renders a text field with a search-specific style (i
 
 ### Search with group
 
-Wrap a search input and button inside a `<div role="search">` for a grouped search bar layout.
+Wrap a search input and button inside a `<div role="search">` for a grouped search bar layout, with rounded ends (see [µGroup](mu.group.md#search-group)).
 
 ```html
 <div role="search">
@@ -109,7 +109,7 @@ Wrap a search input and button inside a `<div role="search">` for a grouped sear
 
 ## Disabled & readonly
 
-Use `disabled` to prevent all interaction, or `readonly` to allow selection and copying but prevent editing.
+Use `disabled` to prevent all interaction, or `readonly` to allow selection and copying but prevent editing. A disabled field is shown at 65% opacity (`--mu-form-element-disabled-opacity`, shared with the buttons), as are the fields of a `<fieldset disabled>`. A readonly field keeps its normal border and background when focused, without focus ring.
 
 ```html
 <label>Disabled input
@@ -120,16 +120,16 @@ Use `disabled` to prevent all interaction, or `readonly` to allow selection and 
 </label>
 ```
 
-| Attribute   | User can select text | User can edit | Submitted with form |
-|-------------|---------------------|---------------|---------------------|
-| `disabled`  | No                  | No            | No                  |
-| `readonly`  | Yes                 | No            | Yes                 |
+| Attribute | User can select text | User can edit | Submitted with form |
+|---|---|---|---|
+| `disabled` | No | No | No |
+| `readonly` | Yes | No | Yes |
 
 ---
 
 ## Validation states & helper text
 
-Use `aria-invalid` to indicate validation state visually. Add a `<small>` element after the input inside the `<label>` for helper or error messages.
+Use `aria-invalid` to indicate validation state visually. Add a `<small>` element right after the field (inside the `<label>` or not) for helper or error messages. A helper text is shown in a muted color; it also works after a `<select>`, a `<textarea>`, a `<fieldset>` or a group (`role="group"`, `role="search"`).
 
 ```html
 <label>Email
@@ -142,10 +142,12 @@ Use `aria-invalid` to indicate validation state visually. Add a `<small>` elemen
 </label>
 ```
 
-| `aria-invalid` value | Visual feedback                          |
-|----------------------|------------------------------------------|
-| `"true"`             | Red/error border and helper text color   |
-| `"false"`            | Green/success border and helper text color |
+| `aria-invalid` value | Visual feedback |
+|---|---|
+| `"true"` | Error border, focus ring and icon; helper text in `--mu-del-color` |
+| `"false"` | Success border, focus ring and icon; helper text in `--mu-ins-color` |
+
+The icon is shown in text fields and textareas (not in selects, nor in date and time fields, which keep their own icon). After a group, the helper text takes the validation color of the fields it contains (in recent browsers).
 
 ---
 

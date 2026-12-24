@@ -210,7 +210,7 @@ A role class only sets the palette variables of the button; the style classes (`
 
 ## Accessibility
 
-- A focused button shows a ring (`--mu-outline-width`) in the `-focus` color of its role; `.btn` adds a 2px outline on `:focus-visible`.
+- A focused button shows a ring (`--mu-outline-width`) in the `-focus` color of its role, links with `.btn` included.
 - Use `<button>` for actions and `<a>` for navigation.
 - A link with `aria-disabled="true"` should also lose its `href`, or have it ignored by the application.
 

@@ -25,13 +25,13 @@ The default spinner uses the primary color and a standard size of 1.5rem.
 <span class="spinner spinner-secondary"></span>
 <span class="spinner spinner-tertiary"></span>
 <span class="spinner spinner-contrast"></span>
+<span class="spinner spinner-spark"></span>
 <span class="spinner spinner-accent"></span>
+<span class="spinner spinner-pop"></span>
 <span class="spinner spinner-success"></span>
 <span class="spinner spinner-info"></span>
 <span class="spinner spinner-warning"></span>
 <span class="spinner spinner-error"></span>
-<span class="spinner spinner-pop"></span>
-<span class="spinner spinner-spark"></span>
 ```
 
 ### Color class reference
@@ -42,13 +42,13 @@ The default spinner uses the primary color and a standard size of 1.5rem.
 | `.spinner-secondary`| `--mu-secondary`      |
 | `.spinner-tertiary` | `--mu-tertiary`       |
 | `.spinner-contrast` | `--mu-contrast`       |
+| `.spinner-spark`    | `--mu-spark`          |
 | `.spinner-accent`   | `--mu-accent`         |
+| `.spinner-pop`      | `--mu-pop`            |
 | `.spinner-success`  | `--mu-success`        |
 | `.spinner-info`     | `--mu-info`           |
 | `.spinner-warning`  | `--mu-warning`        |
 | `.spinner-error`    | `--mu-error`          |
-| `.spinner-pop`      | `--mu-pop`            |
-| `.spinner-spark`    | `--mu-spark`          |
 
 ---
 
@@ -91,7 +91,7 @@ A common pattern is placing a small spinner inside a disabled button to indicate
 
 ## How it works
 
-The spinner is a bordered `inline-block` element with a colored top border and a light track (`--mu-muted-border-color`). It rotates continuously via the `mu-spin` keyframe animation (0.6s linear infinite).
+The spinner is a bordered `inline-block` element with a colored top border and a light track (`--mu-muted-border-color`). It rotates continuously via the `mu-spin` keyframe animation (0.6s linear infinite). When the user asks for reduced motion (`prefers-reduced-motion: reduce`), the rotation stops: the spinner stays still, as a ring with a colored part (the reduced motion rules of `mu.accessibility.css` apply to every animation, except inside an element with `aria-busy="true"`).
 
 ---
 

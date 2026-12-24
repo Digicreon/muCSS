@@ -56,7 +56,7 @@ Toasts reuse the alert color variants. All 11 color roles are available:
 </div>
 ```
 
-Available variants: `alert-primary`, `alert-secondary`, `alert-tertiary`, `alert-contrast`, `alert-accent`, `alert-success`, `alert-info`, `alert-warning`, `alert-error`, `alert-pop`, `alert-spark`.
+Available variants: `alert-primary`, `alert-secondary`, `alert-tertiary`, `alert-contrast`, `alert-spark`, `alert-accent`, `alert-pop`, `alert-success`, `alert-info`, `alert-warning`, `alert-error`.
 
 ---
 

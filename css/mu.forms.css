@@ -543,7 +543,7 @@ input[type=search][type] {
 }
 input[type=search][type][aria-invalid] {
 	padding-left: calc(var(--mu-form-element-spacing-horizontal) + 1.75rem) !important;
-	background-position: center left 1.125rem, center right 0.75rem;
+	background-position: center left calc(var(--mu-form-element-spacing-horizontal) + 0.125rem), center right 0.75rem;
 }
 input[type=search][type][aria-invalid=false] {
 	background-image: var(--mu-icon-search), var(--mu-icon-valid);
@@ -555,12 +555,12 @@ input[type=search][type][aria-invalid=true] {
 [dir=rtl] input[type=search][type] {
 	padding-right: calc(var(--mu-form-element-spacing-horizontal) + 1.75rem);
 	padding-left: var(--mu-form-element-spacing-horizontal);
-	background-position: center right 1.125rem;
+	background-position: center right calc(var(--mu-form-element-spacing-horizontal) + 0.125rem);
 }
 [dir=rtl] input[type=search][type][aria-invalid] {
 	padding-right: calc(var(--mu-form-element-spacing-horizontal) + 1.75rem) !important;
 	padding-left: calc(var(--mu-form-element-spacing-horizontal) + 1.5rem) !important;
-	background-position: center right 1.125rem, center left 0.75rem;
+	background-position: center right calc(var(--mu-form-element-spacing-horizontal) + 0.125rem), center left 0.75rem;
 }
 
 /**
@@ -873,11 +873,11 @@ input.input-success, textarea.input-success, select.input-success {
 	border-color: var(--mu-success);
 }
 input.input-success:focus, textarea.input-success:focus, select.input-success:focus {
-	box-shadow: 0 0 0 0.2rem var(--mu-success-focus);
+	box-shadow: 0 0 0 var(--mu-outline-width) var(--mu-success-focus);
 }
 input.input-warning, textarea.input-warning, select.input-warning {
 	border-color: var(--mu-warning);
 }
 input.input-warning:focus, textarea.input-warning:focus, select.input-warning:focus {
-	box-shadow: 0 0 0 0.2rem var(--mu-warning-focus);
+	box-shadow: 0 0 0 var(--mu-outline-width) var(--mu-warning-focus);
 }

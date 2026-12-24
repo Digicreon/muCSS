@@ -67,9 +67,9 @@ Three alternative separator styles are available by adding a modifier class to t
 | Class | Separator character |
 |-------|-------------------|
 | *(default)* | `/` |
-| `.breadcrumb-arrow` | `>` (single right-pointing angle) |
-| `.breadcrumb-dot` | `*` (middle dot) |
-| `.breadcrumb-chevron` | `>>` (double right-pointing angle) |
+| `.breadcrumb-arrow` | `›` (single right-pointing angle quotation mark) |
+| `.breadcrumb-dot` | `·` (middle dot) |
+| `.breadcrumb-chevron` | `»` (double right-pointing angle quotation mark) |
 
 ---
 

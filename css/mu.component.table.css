@@ -47,11 +47,6 @@ tfoot td {
 	border-bottom: 0;
 }
 
-table.striped tbody tr:nth-child(odd) th,
-table.striped tbody tr:nth-child(odd) td {
-	background-color: var(--mu-table-row-stripped-background-color);
-}
-
 /**
  * Table classes (.table-*)
  */

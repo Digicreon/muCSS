@@ -79,7 +79,7 @@ Combine shapes to build skeleton layouts that mirror real content:
 | `.skeleton-text` | Text line: `height: 1em`, last child at 75% width |
 | `.skeleton-title` | Title block: `height: 1.5rem`, `width: 50%` |
 | `.skeleton-avatar` | Circle: `3rem × 3rem`, `border-radius: 50%` |
-| `.skeleton-image` | Image rectangle: `height: 12rem`, `border-radius: var(--mu-border-radius)` |
+| `.skeleton-image` | Image rectangle: `height: 12rem`, bottom margin `var(--mu-spacing)` |
 
 ---
 
@@ -89,7 +89,8 @@ Combine shapes to build skeleton layouts that mirror real content:
 |----------|-------|
 | Background | `var(--mu-surface-color)` |
 | Animation | `mu-shimmer`, 1.5s ease-in-out infinite |
-| Border radius (base) | `0.25rem` |
+| Border radius | `var(--mu-border-radius)` (circle for the avatar) |
+| Shimmer | A band of the page background (`--mu-background-color`): lighter than the placeholder in light mode, darker in dark mode |
 | Text line height | `1em` |
 | Text line spacing | `0.5rem` |
 | Title height | `1.5rem` |

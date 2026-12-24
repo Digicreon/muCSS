@@ -49,11 +49,14 @@ textarea,
 	a:not([role=button]):focus,
 	[role=link]:focus,
 	details summary:not([role]):focus,
-	.btn:focus,
 	.alert-close:focus,
 	.modal-close:focus {
 		outline: 2px solid var(--mu-primary-focus);
 		outline-offset: 2px;
+	}
+	/* the .btn links have the focus ring of the buttons */
+	a.btn:focus {
+		outline: none;
 	}
 }
 

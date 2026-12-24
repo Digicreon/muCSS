@@ -88,7 +88,7 @@ The underline is managed via `text-decoration-color` for a subtle rendering:
 - **Hover**: solid underline, in the hover color (`--mu-primary-hover`)
 - **Offset**: `text-underline-offset: 0.125em`
 
-To disable the underline globally:
+To remove the underline at rest (the hover, focus and `aria-current` states keep it):
 
 ```css
 a {

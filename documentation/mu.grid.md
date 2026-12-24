@@ -2,7 +2,7 @@
 
 **µGrid** is a lightweight flexbox-based 12-column responsive grid system, part of the [µCSS](.) framework. Its class names follow the Bootstrap conventions.
 
-**Weight:** ~4 KB uncompressed, ~1 KB gzipped.
+**Weight:** ~11 KB minified, ~1.5 KB gzipped (included in every µCSS stylesheet).
 
 ---
 

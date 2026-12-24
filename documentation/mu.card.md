@@ -50,13 +50,13 @@ Without a color class, `<article>` renders with the standard card styling:
 | `.card-secondary` | Secondary  | `--mu-secondary-background` |
 | `.card-tertiary`  | Tertiary   | `--mu-tertiary-background`  |
 | `.card-contrast`  | Contrast   | `--mu-contrast-background`  |
+| `.card-spark`     | Spark      | `--mu-spark-background`     |
 | `.card-accent`    | Accent     | `--mu-accent-background`    |
+| `.card-pop`       | Pop        | `--mu-pop-background`       |
 | `.card-success`   | Success    | `--mu-success-background`   |
 | `.card-info`      | Info       | `--mu-info-background`      |
 | `.card-warning`   | Warning    | `--mu-warning-background`   |
 | `.card-error`     | Error      | `--mu-error-background`     |
-| `.card-pop`       | Pop        | `--mu-pop-background`       |
-| `.card-spark`     | Spark      | `--mu-spark-background`     |
 
 ### Several variants
 

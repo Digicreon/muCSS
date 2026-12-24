@@ -25,13 +25,13 @@ All 11 color roles are available:
 <span class="badge badge-secondary">Secondary</span>
 <span class="badge badge-tertiary">Tertiary</span>
 <span class="badge badge-contrast">Contrast</span>
+<span class="badge badge-spark">Spark</span>
+<span class="badge badge-accent">Accent</span>
+<span class="badge badge-pop">Pop</span>
 <span class="badge badge-success">Success</span>
 <span class="badge badge-info">Info</span>
 <span class="badge badge-warning">Warning</span>
 <span class="badge badge-error">Error</span>
-<span class="badge badge-accent">Accent</span>
-<span class="badge badge-pop">Pop</span>
-<span class="badge badge-spark">Spark</span>
 ```
 
 | Class | Background | Text color | Border |
@@ -40,32 +40,32 @@ All 11 color roles are available:
 | `.badge-secondary` | `--mu-secondary-fill` | `--mu-secondary-inverse` | `--mu-secondary-fill` |
 | `.badge-tertiary` | `--mu-tertiary-fill` | `--mu-tertiary-inverse` | `--mu-tertiary-fill` |
 | `.badge-contrast` | `--mu-contrast-fill` | `--mu-contrast-inverse` | `--mu-contrast-fill` |
+| `.badge-spark` | `--mu-spark-fill` | `--mu-spark-inverse` | `--mu-spark-fill` |
+| `.badge-accent` | `--mu-accent-fill` | `--mu-accent-inverse` | `--mu-accent-fill` |
+| `.badge-pop` | `--mu-pop-fill` | `--mu-pop-inverse` | `--mu-pop-fill` |
 | `.badge-success` | `--mu-success-fill` | `--mu-success-inverse` | `--mu-success-fill` |
 | `.badge-info` | `--mu-info-fill` | `--mu-info-inverse` | `--mu-info-fill` |
 | `.badge-warning` | `--mu-warning-fill` | `--mu-warning-inverse` | `--mu-warning-fill` |
 | `.badge-error` | `--mu-error-fill` | `--mu-error-inverse` | `--mu-error-fill` |
-| `.badge-accent` | `--mu-accent-fill` | `--mu-accent-inverse` | `--mu-accent-fill` |
-| `.badge-pop` | `--mu-pop-fill` | `--mu-pop-inverse` | `--mu-pop-fill` |
-| `.badge-spark` | `--mu-spark-fill` | `--mu-spark-inverse` | `--mu-spark-fill` |
 
 ---
 
 ## Outline variant
 
-Add `.badge-outline` to remove the background and keep only the border and colored text:
+Add `.badge-outline` to remove the background and keep only the border and colored text (in the contrast color without a color class):
 
 ```html
 <span class="badge badge-outline badge-primary">Primary</span>
 <span class="badge badge-outline badge-secondary">Secondary</span>
 <span class="badge badge-outline badge-tertiary">Tertiary</span>
 <span class="badge badge-outline badge-contrast">Contrast</span>
+<span class="badge badge-outline badge-spark">Spark</span>
+<span class="badge badge-outline badge-accent">Accent</span>
+<span class="badge badge-outline badge-pop">Pop</span>
 <span class="badge badge-outline badge-success">Success</span>
 <span class="badge badge-outline badge-info">Info</span>
 <span class="badge badge-outline badge-warning">Warning</span>
 <span class="badge badge-outline badge-error">Error</span>
-<span class="badge badge-outline badge-accent">Accent</span>
-<span class="badge badge-outline badge-pop">Pop</span>
-<span class="badge badge-outline badge-spark">Spark</span>
 ```
 
 The `.badge-outline` class sets `background-color: transparent` and gives the text the color of the role (`--mu-{role}`); the border keeps the solid color of the role.
@@ -74,13 +74,13 @@ The `.badge-outline` class sets `background-color: transparent` and gives the te
 
 ## Pill shape
 
-Add `.badge-pill` for fully rounded corners (useful for counters and short labels):
+Add `.badge-pill` for fully rounded corners (useful for counters and short labels); it also widens the padding a little (`0.25em 0.6em`):
 
 ```html
 <span class="badge badge-primary badge-pill">12</span>
 <span class="badge badge-success badge-pill">99+</span>
-<span class="badge badge-error badge-pill">New</span>
 <span class="badge badge-outline badge-info badge-pill">Beta</span>
+<span class="badge badge-error badge-pill">New</span>
 ```
 
 ---
@@ -119,7 +119,7 @@ Use `.badge-attached` to position a badge as a notification counter on the corne
 </span>
 ```
 
-The `.badge-attached` class uses absolute positioning (`top: -0.4em; right: -0.4em`) and a pill border-radius. It has a smaller font size (`0.625rem`) and minimum dimensions of `1.2em`.
+The `.badge-attached` class uses absolute positioning (`top: -0.4em; right: -0.4em`) and a pill border-radius. It has a smaller font size (`0.625rem`) and minimum dimensions of `1.2em`. In right to left (`dir="rtl"`), it goes in the top left corner (`left: -0.4em`).
 
 ---
 
@@ -141,7 +141,7 @@ Link and button badges remove text-decoration, use a pointer cursor, and reduce 
 | Class | Description |
 |-------|-------------|
 | `.badge` | Base badge (inline-flex, padding, font-size, border-radius) |
-| `.badge-{color}` | Color variant (`primary`, `secondary`, `tertiary`, `contrast`, `success`, `info`, `warning`, `error`, `accent`, `pop`, `spark`) |
+| `.badge-{color}` | Color variant (`primary`, `secondary`, `tertiary`, `contrast`, `spark`, `accent`, `pop`, `success`, `info`, `warning`, `error`) |
 | `.badge-outline` | Transparent background, colored text and border |
 | `.badge-pill` | Fully rounded corners (`border-radius: 50rem`) |
 | `.badge-sm` | Small size |

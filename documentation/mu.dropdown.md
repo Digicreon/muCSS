@@ -1,6 +1,6 @@
 # µDropdown
 
-**µDropdown** provides pure CSS dropdown menus via the `<details class="dropdown">` element, styled by [µCSS](.). No JavaScript is required: opening and closing are handled natively by the browser.
+**µDropdown** provides pure CSS dropdown menus via the `<details class="dropdown">` element, styled by [µCSS](.). No JavaScript is required: the browser opens and closes the menu, and a click outside closes it (see below).
 
 ---
 
@@ -129,7 +129,8 @@ A dropdown can serve as a styled alternative to a native `<select>` by placing i
 
 - The component relies on the native `<details>`/`<summary>` element, which is keyboard accessible by default (opens via `Enter` or `Space`).
 - The `role="button"` attribute on `<summary>` informs assistive technologies that the element acts as a button.
-- The menu closes automatically when the user clicks outside (native `<details>` behavior).
+- A click outside the menu closes it. This is not a native behavior of `<details>`: when a dropdown is open, µCSS stretches an invisible layer over the whole page (`details.dropdown[open] > summary::before`), so a click anywhere else lands on the `<summary>` and closes the menu. A nested dropdown has no such layer (it would cover the outer menu): a click outside closes the outer one.
+- The `Escape` key does not close a `<details>` element: add it in your JavaScript if needed.
 
 > See also: [µNav](mu.nav.md) · [µButton](mu.button.md)
 

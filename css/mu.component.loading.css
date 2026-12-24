@@ -8,9 +8,6 @@
 /**
  * Loading ([aria-busy=true])
  */
-[aria-busy=true]:not(input):not(select):not(textarea):not(html):not(form) {
-	white-space: nowrap;
-}
 [aria-busy=true]:not(input):not(select):not(textarea):not(html):not(form)::before {
 	display: inline-block;
 	width: 1em;
@@ -39,6 +36,16 @@ button[aria-busy=true],
 [role=button][aria-busy=true],
 a[aria-busy=true] {
 	pointer-events: none;
+}
+
+/* the indicator stays on the line of the text in a button (a long text block wraps normally) */
+button[aria-busy=true],
+[type=submit][aria-busy=true],
+[type=button][aria-busy=true],
+[type=reset][aria-busy=true],
+[role=button][aria-busy=true],
+.btn[aria-busy=true] {
+	white-space: nowrap;
 }
 
 /* the indicator takes the text color of the button (see mu.component.button.css) */

@@ -8,6 +8,19 @@
 
 A `<table>` takes the full width of its container, with a 1px separator under each row (`--mu-table-border-color`) and tabular figures (digits of the same width, aligned in columns). The column headers (`<thead>`) are smaller (`0.8125rem`), in the muted color, weight 600, on a light background (`--mu-table-head-background-color`).
 
+```html
+<table>
+    <thead>
+        <tr><th>Product</th><th>Quantity</th><th>Price</th></tr>
+    </thead>
+    <tbody>
+        <tr><td>Keyboard</td><td>12</td><td>49.90</td></tr>
+        <tr><td>Mouse</td><td>148</td><td>19.00</td></tr>
+        <tr><td>Screen</td><td>7</td><td>311.50</td></tr>
+    </tbody>
+</table>
+```
+
 The cell padding is `--mu-table-cell-spacing-vertical` / `-horizontal` (`0.5rem 1rem` by default, `0.375rem 0.625rem` in the compact [density mode](mu.density.md)).
 
 ---
@@ -45,7 +58,7 @@ Highlights a row when the user hovers over it.
 
 ### Striped
 
-Applies an alternating background on odd rows for better readability. In recent browsers, hidden rows (`hidden` attribute) are skipped, so the alternation stays correct.
+Applies an alternating background on odd rows for better readability. In recent browsers, hidden rows (`hidden` attribute) are skipped, so the alternation stays correct. The Pico `table.striped` class is gone in µCSS 2.0.
 
 ```html
 <table class="table-striped">
@@ -79,8 +92,9 @@ Reduces cell padding to `0.25rem 0.5rem` for denser data display, whatever the d
 
 All modifier classes can be combined freely. Common combinations:
 
+### Hover + bordered
+
 ```html
-<!-- Hover + bordered -->
 <table class="table-hover table-bordered">
     <thead>
         <tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th></tr>
@@ -90,8 +104,11 @@ All modifier classes can be combined freely. Common combinations:
         <tr><td>2</td><td>Bob</td><td>bob@example.com</td><td>Designer</td></tr>
     </tbody>
 </table>
+```
 
-<!-- Compact + bordered -->
+### Compact + bordered
+
+```html
 <table class="table-compact table-bordered">
     <thead>
         <tr><th>Key</th><th>Value</th><th>Type</th></tr>
@@ -101,8 +118,11 @@ All modifier classes can be combined freely. Common combinations:
         <tr><td>port</td><td>8080</td><td>integer</td></tr>
     </tbody>
 </table>
+```
 
-<!-- Striped + hover + bordered -->
+### Striped + hover + bordered
+
+```html
 <table class="table-striped table-hover table-bordered">
     ...
 </table>
@@ -112,12 +132,12 @@ All modifier classes can be combined freely. Common combinations:
 
 ## Class reference
 
-| Class              | Effect                                                                 |
-|--------------------|------------------------------------------------------------------------|
-| `.table-hover`     | Background highlight on row hover (`--mu-table-row-hover-background-color`) |
-| `.table-striped`   | Alternating background on odd rows (`--mu-table-row-stripped-background-color`) |
-| `.table-bordered`  | 1px solid border on table, `<th>`, and `<td>` (`--mu-table-bordered-border-color`) |
-| `.table-compact`   | Reduced padding: `0.25rem 0.5rem`                                      |
+| Class | Effect |
+|---|---|
+| `.table-hover` | Background highlight on row hover (`--mu-table-row-hover-background-color`) |
+| `.table-striped` | Alternating background on odd rows (`--mu-table-row-stripped-background-color`) |
+| `.table-bordered` | 1px solid border on table, `<th>`, and `<td>` (`--mu-table-bordered-border-color`) |
+| `.table-compact` | Reduced padding: `0.25rem 0.5rem` |
 
 ---
 

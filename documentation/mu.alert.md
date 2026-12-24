@@ -25,13 +25,13 @@ All 11 color roles are available:
 <div class="alert alert-secondary"><p>This is a <strong>secondary</strong> alert.</p></div>
 <div class="alert alert-tertiary"><p>This is a <strong>tertiary</strong> alert.</p></div>
 <div class="alert alert-contrast"><p>This is a <strong>contrast</strong> alert.</p></div>
+<div class="alert alert-spark"><p>This is a <strong>spark</strong> alert.</p></div>
+<div class="alert alert-accent"><p>This is an <strong>accent</strong> alert.</p></div>
+<div class="alert alert-pop"><p>This is a <strong>pop</strong> alert.</p></div>
 <div class="alert alert-success"><p>This is a <strong>success</strong> alert.</p></div>
 <div class="alert alert-info"><p>This is an <strong>info</strong> alert.</p></div>
 <div class="alert alert-warning"><p>This is a <strong>warning</strong> alert.</p></div>
 <div class="alert alert-error"><p>This is an <strong>error</strong> alert.</p></div>
-<div class="alert alert-accent"><p>This is an <strong>accent</strong> alert.</p></div>
-<div class="alert alert-pop"><p>This is a <strong>pop</strong> alert.</p></div>
-<div class="alert alert-spark"><p>This is a <strong>spark</strong> alert.</p></div>
 ```
 
 | Class | Text color | Background |
@@ -40,13 +40,13 @@ All 11 color roles are available:
 | `.alert-secondary` | `--mu-secondary` | `--mu-secondary-background` |
 | `.alert-tertiary` | `--mu-tertiary` | `--mu-tertiary-background` |
 | `.alert-contrast` | `--mu-contrast` | `--mu-contrast-background` |
+| `.alert-spark` | `--mu-spark` | `--mu-spark-background` |
+| `.alert-accent` | `--mu-accent` | `--mu-accent-background` |
+| `.alert-pop` | `--mu-pop` | `--mu-pop-background` |
 | `.alert-success` | `--mu-success` | `--mu-success-background` |
 | `.alert-info` | `--mu-info` | `--mu-info-background` |
 | `.alert-warning` | `--mu-warning` | `--mu-warning-background` |
 | `.alert-error` | `--mu-error` | `--mu-error-background` |
-| `.alert-accent` | `--mu-accent` | `--mu-accent-background` |
-| `.alert-pop` | `--mu-pop` | `--mu-pop-background` |
-| `.alert-spark` | `--mu-spark` | `--mu-spark-background` |
 
 ---
 
@@ -66,7 +66,7 @@ Add a `<span class="alert-title">` inside the alert for a bold heading:
 </div>
 ```
 
-The `.alert-title` is displayed as a block element with `font-weight: 700` and a small bottom margin.
+The `.alert-title` is displayed as a block element in `1rem`, with `font-weight: 700` and a small bottom margin. Two consecutive paragraphs inside an alert are separated by `0.5rem`; the last one has no bottom margin.
 
 ---
 
@@ -89,6 +89,7 @@ Add `.alert-dismissible` to the alert and include a `.alert-close` button:
 
 - `.alert-dismissible` adds right padding (`3rem`) to make room for the close button.
 - `.alert-close` is absolutely positioned on the right side of the alert, centered vertically.
+- In right to left (`dir="rtl"`), the padding and the close button are on the left.
 - The close button inherits the alert's text color and transitions opacity on hover (0.6 to 1).
 
 ---
@@ -110,7 +111,7 @@ Links inside alerts are styled with `font-weight: 600`, inherit the alert color,
 | Class | Description |
 |-------|-------------|
 | `.alert` | Base alert container (padding, border-radius, margin-bottom) |
-| `.alert-{color}` | Color variant (`primary`, `secondary`, `tertiary`, `contrast`, `success`, `info`, `warning`, `error`, `accent`, `pop`, `spark`) |
+| `.alert-{color}` | Color variant (`primary`, `secondary`, `tertiary`, `contrast`, `spark`, `accent`, `pop`, `success`, `info`, `warning`, `error`) |
 | `.alert-title` | Bold title block inside the alert |
 | `.alert-dismissible` | Adds right padding for the close button |
 | `.alert-close` | Close button, positioned absolutely at the right |
@@ -122,6 +123,7 @@ Links inside alerts are styled with `font-weight: 600`, inherit the alert color,
 | Property | Value |
 |----------|-------|
 | Padding | `0.75rem 1rem` |
+| Border | `1px solid transparent` (keeps the size of an alert when a border color is set) |
 | Border radius | `--mu-border-radius` (`0.375rem`) |
 | Font size | `0.9375rem` |
 | Margin bottom | `1rem` |

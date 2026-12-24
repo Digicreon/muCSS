@@ -104,6 +104,27 @@ dialog > article button[rel=prev]:active,
 dialog > article button[rel=prev]:focus {
 	opacity: 1;
 }
+[dir=rtl] dialog > article .close,
+[dir=rtl] dialog > article a[rel=prev],
+[dir=rtl] dialog > article button[rel=prev] {
+	margin-right: auto;
+	margin-left: 0;
+}
+[dir=rtl] dialog > article > header .close,
+[dir=rtl] dialog > article > header a[rel=prev],
+[dir=rtl] dialog > article > header button[rel=prev] {
+	margin-right: var(--mu-spacing);
+	margin-left: 0;
+	float: left;
+}
+[dir=rtl] dialog > article > footer {
+	text-align: left;
+}
+[dir=rtl] dialog > article > footer button:not(:first-of-type),
+[dir=rtl] dialog > article > footer [role=button]:not(:first-of-type) {
+	margin-right: calc(var(--mu-spacing) * 0.5);
+	margin-left: 0;
+}
 dialog:not([open]), dialog[open=false] {
 	display: none;
 }
@@ -185,6 +206,7 @@ dialog.modal-fullscreen > article {
 	padding: 0;
 	border: none;
 	background: transparent;
+	box-shadow: none;
 	color: var(--mu-muted-color);
 	font-size: 1.25rem;
 	line-height: 1;

@@ -12,6 +12,8 @@ Images are responsive by default:
 <img src="photo.jpg" alt="Photo description">
 ```
 
+All embedded elements (`<img>`, `<video>`, `<audio>`, `<svg>`, `<canvas>`, `<iframe>`) are vertically aligned to the middle of the text line, and `<iframe>` has no border.
+
 ---
 
 ## Images
@@ -23,7 +25,7 @@ Images receive `max-width: 100%` and `height: auto`, making them responsive with
 ```
 
 | Property | Value |
-|----------|-------|
+|---|---|
 | `max-width` | `100%` |
 | `height` | `auto` |
 | `border-style` | `none` |
@@ -52,7 +54,7 @@ An `<audio>` element without the `controls` attribute is hidden (`display: none`
 
 ## SVG
 
-SVGs inherit the text color via `fill: currentColor`, making them automatically theme-aware:
+SVGs without a `fill` attribute inherit the text color via `fill: currentColor`, making them automatically theme-aware. In recent browsers, the rule has no specificity, so any class can set another fill:
 
 ```html
 <svg width="24" height="24" viewBox="0 0 24 24">

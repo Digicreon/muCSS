@@ -20,9 +20,11 @@ To force a theme, add `data-theme` on `<html>`:
 
 | Mode | Trigger | CSS Selector |
 |------|---------|--------------|
-| Light (default) | System preference or `data-theme="light"` | `:root:not([data-theme="dark"])` |
-| Auto dark | `prefers-color-scheme: dark` without `data-theme` | `@media (prefers-color-scheme: dark) { :root:not([data-theme]) }` |
-| Forced dark | `data-theme="dark"` | `[data-theme="dark"]` |
+| Light (default) | System preference or `data-theme="light"` | `[data-theme=light]`, `:root:not([data-theme=dark])` |
+| Auto dark | `prefers-color-scheme: dark` without `data-theme` | `@media only screen and (prefers-color-scheme: dark) { :root:not([data-theme]) }` |
+| Forced dark | `data-theme="dark"` | `[data-theme=dark]` |
+
+The `[data-theme=light]` and `[data-theme=dark]` selectors are not limited to `<html>`: on another element, they switch the color variables for that element and its content, so the components inside take the colors of that mode.
 
 ---
 
@@ -50,6 +52,7 @@ btn.addEventListener('click', () => {
 Every color of the theme has two values, written once on `:root`: `--mu-{name}-light` and `--mu-{name}-dark`. The light and dark blocks only point to them:
 
 ```css
+[data-theme=light],
 :root:not([data-theme=dark])  { --mu-primary: var(--mu-primary-light); }
 [data-theme=dark]             { --mu-primary: var(--mu-primary-dark); }
 ```

@@ -12,6 +12,19 @@
 	font-size: 0.875rem;
 	line-height: 1.5;
 }
+/* In a nav: the list fills the nav, without the negative margins of the nav lists */
+nav ul.breadcrumb,
+nav ol.breadcrumb {
+	flex-grow: 1;
+	margin-right: 0;
+	margin-left: 0;
+}
+[dir=rtl] nav ul.breadcrumb,
+[dir=rtl] nav ol.breadcrumb {
+	margin-right: 0;
+	margin-left: 0;
+}
+
 .breadcrumb li {
 	display: inline-flex;
 	align-items: center;

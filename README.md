@@ -26,7 +26,7 @@ Full-featured themeable CSS framework with no dependency.
 - One button class system (`.btn-{role}`, `.btn-outline`, `.btn-cancel`, `.btn-link`); the Pico classes `.secondary`, `.contrast` and `.outline` are gone. Colored links use `.c-{role}`.
 - Solid backgrounds use `--mu-{role}-fill` (`--mu-{role}-background` is the light tint); the color variables have two levels (values `--mu-{name}-light` / `-dark`, then the variables of the current mode).
 - Right-to-left support for every component with a side: fields, nav, dropdowns, accordion, alerts, badges, grid offsets (see [Right to left](#right-to-left)).
-- The Pico `.grid` class is gone: use the µCSS grid (`.row`, `.col-*`).
+- The Pico `.grid` class is gone: use the µCSS grid (`.row`, `.col-*`). The Pico `table.striped` class is gone too: use `.table-striped`.
 - `dist/` files come readable (`.css`) and minified (`.min.css`), plus `split/` files (structure, theme colors) and the optional palette.
 
 ## Installation

@@ -118,7 +118,9 @@ button[aria-current]:not([aria-current=false]):focus,
 [type=button]:focus,
 [type=button][aria-current]:not([aria-current=false]):focus,
 [role=button]:focus,
-[role=button][aria-current]:not([aria-current=false]):focus {
+[role=button][aria-current]:not([aria-current=false]):focus,
+.btn:focus,
+.btn[aria-current]:not([aria-current=false]):focus {
 	--mu-box-shadow: var(--mu-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0)), 0 0 0 var(--mu-outline-width) var(--mu-button-focus);
 }
 
@@ -213,10 +215,6 @@ button[aria-current]:not([aria-current=false]):focus,
 		margin-right: 0.25em;
 		margin-left: 0.25em;
 	}
-}
-.btn:focus-visible {
-	outline: 2px solid var(--mu-button-focus);
-	outline-offset: 2px;
 }
 
 /* Sizes, derived from the field spacings of the density mode */

@@ -33,7 +33,7 @@ Combine an input field and a button in the same group to create a compact inline
 
 ## Search group
 
-Use `role="search"` for a group semantically identified as a search area. The visual rendering is identical to `role="group"`.
+Use `role="search"` for a group semantically identified as a search area. It works like `role="group"`, with fully rounded ends (pill shape).
 
 ```html
 <div role="search">

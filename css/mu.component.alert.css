@@ -87,6 +87,7 @@
 	padding: 0;
 	border: none;
 	background: transparent;
+	box-shadow: none;
 	color: inherit;
 	font-size: 1.25rem;
 	line-height: 1;

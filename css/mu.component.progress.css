@@ -35,16 +35,17 @@ progress[value]::-webkit-progress-value {
 progress::-moz-progress-bar {
 	background-color: var(--mu-progress-color);
 }
+/* Indeterminate: no native bar (Firefox would fill it); the animation shows the activity, an empty track with reduced motion */
+progress:indeterminate[value]::-webkit-progress-value {
+	background-color: transparent;
+}
+progress:indeterminate::-moz-progress-bar {
+	background-color: transparent;
+}
 @media (prefers-reduced-motion: no-preference) {
 	progress:indeterminate {
 		background: var(--mu-progress-background-color) linear-gradient(to right, var(--mu-progress-color) 30%, var(--mu-progress-background-color) 30%) top left/150% 150% no-repeat;
 		animation: progress-indeterminate 1s linear infinite;
-	}
-	progress:indeterminate[value]::-webkit-progress-value {
-		background-color: transparent;
-	}
-	progress:indeterminate::-moz-progress-bar {
-		background-color: transparent;
 	}
 }
 
@@ -54,17 +55,11 @@ progress::-moz-progress-bar {
 	}
 }
 
-/* Browsers older than prefers-reduced-motion ignore the rules above, and would show a full bar */
+/* Browsers older than prefers-reduced-motion ignore the rule above, and would show an empty bar */
 @supports not (accent-color: red) {
 	progress:indeterminate {
 		background: var(--mu-progress-background-color) linear-gradient(to right, var(--mu-progress-color) 30%, var(--mu-progress-background-color) 30%) top left/150% 150% no-repeat;
 		animation: progress-indeterminate 1s linear infinite;
-	}
-	progress:indeterminate[value]::-webkit-progress-value {
-		background-color: transparent;
-	}
-	progress:indeterminate::-moz-progress-bar {
-		background-color: transparent;
 	}
 	[dir=rtl] progress:indeterminate {
 		animation-direction: reverse;

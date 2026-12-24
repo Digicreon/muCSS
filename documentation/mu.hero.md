@@ -23,26 +23,26 @@ The hero must be placed **outside** `<main class="container">` for full-width re
 
 ## Color variants (11 colors)
 
-All 11 color roles are available:
+All [11 color roles](mu.theme.md) are available:
 
 ```html
 <section class="hero hero-primary">...</section>
 <section class="hero hero-secondary">...</section>
 <section class="hero hero-tertiary">...</section>
 <section class="hero hero-contrast">...</section>
+<section class="hero hero-spark">...</section>
+<section class="hero hero-accent">...</section>
+<section class="hero hero-pop">...</section>
 <section class="hero hero-success">...</section>
 <section class="hero hero-info">...</section>
 <section class="hero hero-warning">...</section>
 <section class="hero hero-error">...</section>
-<section class="hero hero-accent">...</section>
-<section class="hero hero-pop">...</section>
-<section class="hero hero-spark">...</section>
 ```
 
 Each variant sets `--hero-color` (solid background), `--hero-gradient` and `--hero-text` from the variables of its role:
 
 | Class | Background | Gradient | Text color |
-|-------|-----------|----------|------------|
+|---|---|---|---|
 | `.hero-{role}` | `--mu-{role}-fill` | `--mu-{role}-gradient` | `--mu-{role}-inverse` |
 
 The gradient is computed by the theme from the fill color of the role, so that the inverse text stays readable on the whole hero.
@@ -143,9 +143,9 @@ Use `.hero-start` for left-aligned content:
 ## CSS classes reference
 
 | Class | Description |
-|-------|-------------|
+|---|---|
 | `.hero` | Base hero section (centered, padded, gradient background) |
-| `.hero-{color}` | Color variant (`primary`, `secondary`, `tertiary`, `contrast`, `success`, `info`, `warning`, `error`, `accent`, `pop`, `spark`) |
+| `.hero-{role}` | Color variant (`primary`, `secondary`, `tertiary`, `contrast`, `spark`, `accent`, `pop`, `success`, `info`, `warning`, `error`) |
 | `.hero-tagline` | Tagline text (1.35rem, opacity 0.9) |
 | `.hero-subtitle` | Subtitle text (1.05rem, opacity 0.75) |
 | `.hero-badges` | Flex container for badges |
@@ -158,7 +158,7 @@ Use `.hero-start` for left-aligned content:
 ## Styling details
 
 | Property | Value |
-|----------|-------|
+|---|---|
 | Padding | `4rem 0 3rem` (default), `3rem 0 2rem` (mobile), `5rem 0 4rem` (desktop) |
 | Gradient | `--mu-{role}-gradient` (computed by the theme, 135°) |
 | Title size | `3.5rem` (default), `2.5rem` (mobile), `4rem` (desktop) |
@@ -170,20 +170,20 @@ Use `.hero-start` for left-aligned content:
 
 The hero adapts across three breakpoints:
 
-| Breakpoint | Title | Tagline | Padding |
-|------------|-------|---------|---------|
-| < 640px | 2.5rem | 1.15rem | 3rem / 2rem |
-| 640-960px | 3.5rem | 1.35rem | 4rem / 3rem |
-| > 960px | 4rem | 1.5rem | 5rem / 4rem |
+| Screen width | Title | Tagline | Subtitle | Padding |
+|---|---|---|---|---|
+| Up to 640px | 2.5rem | 1.15rem | 0.95rem | 3rem / 2rem |
+| 641-959px | 3.5rem | 1.35rem | 1.05rem | 4rem / 3rem |
+| 960px and more | 4rem | 1.5rem | 1.05rem | 5rem / 4rem |
 
 ---
 
 ## Accessibility
 
-- Use semantic `<section>` elements for heroes
-- Use `<h1>` for the main title
-- Action links use `.btn` classes which include `:focus-visible` outlines
-- Color contrast is ensured via `--mu-{role}-inverse` text colors
+- Use semantic `<section>` elements for heroes.
+- Use `<h1>` for the main title.
+- Action links use `.btn` classes which include `:focus-visible` outlines.
+- Color contrast is ensured via `--mu-{role}-inverse` text colors.
 
 ---
 

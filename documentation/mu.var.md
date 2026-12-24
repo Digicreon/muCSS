@@ -6,20 +6,21 @@
 
 ## Usage
 
-Use `<var>` to represent a variable name in code or a mathematical expression:
+Use `<var>` for a variable name in code or in a mathematical expression:
 
 ```html
 <p>Set <var>x</var> to the return value of <code>getData()</code>.</p>
+<p>The area of a rectangle is <var>width</var> × <var>height</var>.</p>
 ```
 
-No class is needed: the styling applies directly to the `<var>` element.
+No class is needed: the style applies directly to the `<var>` element.
 
 ---
 
-## Styling details
+## Style
 
 | Property | Value |
-|----------|-------|
+|---|---|
 | Font family | `--mu-font-family-monospace` |
 | Font size | `0.875em` |
 | Font style | `italic` |
@@ -28,14 +29,12 @@ No class is needed: the styling applies directly to the `<var>` element.
 | Background | `--mu-code-background-color` |
 | Color | `--mu-code-color` |
 
-The italic style distinguishes `<var>` from `<code>`, `<kbd>`, and `<samp>`.
-
 ---
 
 ## Comparison
 
-| Element | Semantic meaning | Italic |
-|---------|-----------------|--------|
+| Element | Meaning | Italic |
+|---|---|---|
 | `<code>` | Code fragment | No |
 | `<kbd>` | Keyboard input | No |
 | `<samp>` | Program output | No |
@@ -45,9 +44,10 @@ The italic style distinguishes `<var>` from `<code>`, `<kbd>`, and `<samp>`.
 
 ## Accessibility
 
-- Use `<var>` only for variable names or placeholders, not for general emphasis (use `<em>` instead).
-- Screen readers may announce `<var>` differently depending on the browser, helping distinguish it from surrounding code.
+- Use `<var>` only for variable names or placeholders, not for emphasis (use `<em>`).
 
 ---
 
-> See also: [Typography](../examples/typography.html)
+> See also: [µCode](mu.code.md) · [µTypography](mu.typography.md)
+
+→ [See example](../examples/typography.html)

@@ -1,6 +1,6 @@
 # µAccordion
 
-**µAccordion** is a collapsible sections component, part of the [µCSS](.) framework. It is built entirely on native HTML `<details>` and `<summary>` elements -- no JavaScript required for basic open/close functionality.
+**µAccordion** is a collapsible sections component, part of the [µCSS](.) framework. It is built entirely on native HTML `<details>` and `<summary>` elements: no JavaScript required for basic open/close functionality.
 
 ---
 
@@ -26,6 +26,7 @@ Wrap one or more `<details>` elements inside a container with the `.accordion` c
 ```
 
 The component automatically:
+
 - Draws a border around the group with rounded corners
 - Separates each item with a bottom border
 - Displays a chevron indicator on the right side of each `<summary>`
@@ -50,7 +51,7 @@ Add the `open` attribute to any `<details>` element to have it expanded on page 
 </div>
 ```
 
-Multiple sections can be open simultaneously -- the browser handles each `<details>` independently.
+Multiple sections can be open simultaneously: the browser handles each `<details>` independently.
 
 ---
 
@@ -89,7 +90,7 @@ Lists (`<ul>`, `<ol>`) inside accordion sections receive adjusted left padding (
 ## CSS classes reference
 
 | Class | Element | Description |
-|-------|---------|-------------|
+|---|---|---|
 | `.accordion` | Container `<div>` | Wraps the group of `<details>` elements, applies border, rounded corners, and overflow hidden |
 
 No additional CSS classes are needed on child elements. All styling targets the structure `.accordion > details > summary` and `.accordion > details > :not(summary)` directly.
@@ -99,7 +100,7 @@ No additional CSS classes are needed on child elements. All styling targets the 
 ## Styling details
 
 | Property | Value |
-|----------|-------|
+|---|---|
 | Border | `1px solid var(--mu-muted-border-color)` |
 | Border radius | `var(--mu-border-radius)` (`0.375rem`) |
 | Summary padding | `0.75rem 1rem` |

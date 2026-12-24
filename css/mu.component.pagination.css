@@ -10,6 +10,19 @@
 	margin: 0 0 1rem 0;
 	list-style: none;
 }
+
+/* In a nav: the list fills the nav (and the alignment classes work), without the negative margins of the nav lists */
+nav ul.pagination,
+nav ol.pagination {
+	flex-grow: 1;
+	margin-right: 0;
+	margin-left: 0;
+}
+[dir=rtl] nav ul.pagination,
+[dir=rtl] nav ol.pagination {
+	margin-right: 0;
+	margin-left: 0;
+}
 /* Space between the items: gap, or margins on older browsers */
 @supports (accent-color: red) {
 	.pagination {

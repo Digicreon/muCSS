@@ -7,14 +7,21 @@
 	display: block;
 	background-color: var(--mu-surface-color);
 	color: transparent;
-	border-radius: 0.25rem;
-	background-image: linear-gradient(90deg, transparent 0%, rgba(255, 255, 255, 0.08) 50%, transparent 100%);
+	border-radius: var(--mu-border-radius);
+	/* the highlight is the page background: lighter than the placeholder in light mode, darker in dark mode */
+	background-image: linear-gradient(90deg, transparent 0%, var(--mu-background-color) 50%, transparent 100%);
 	background-size: 200% 100%;
 	animation: mu-shimmer 1.5s ease-in-out infinite;
 	-webkit-user-select: none;
 	-moz-user-select: none;
 	user-select: none;
 	pointer-events: none;
+}
+/* Without animation, the highlight would stay still on the placeholder */
+@media (prefers-reduced-motion: reduce) {
+	.skeleton {
+		background-image: none;
+	}
 }
 @keyframes mu-shimmer {
 	0% { background-position: 200% 0; }
@@ -45,5 +52,5 @@
 /* Image placeholder */
 .skeleton-image {
 	height: 12rem;
-	border-radius: var(--mu-border-radius);
+	margin-bottom: var(--mu-spacing);
 }
