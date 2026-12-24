@@ -1,8 +1,48 @@
 /*
- * µGrid — Lightweight flexbox 12-column responsive grid
- * Part of the µCSS framework
+ * µCSS Grid: page containers and lightweight flexbox 12-column responsive grid
  * Breakpoints: sm (576px), md (768px), lg (1024px), xl (1280px), xxl (1536px)
+ *
+ * Containers derived from Pico CSS v2.1.1 (https://picocss.com)
+ * Copyright 2019-2025 Pico CSS - Licensed under MIT
  */
+
+/* Container: centered, with side padding; .container steps its max width at each breakpoint */
+.container,
+.container-fluid {
+	width: 100%;
+	margin-right: auto;
+	margin-left: auto;
+	padding-right: var(--mu-spacing);
+	padding-left: var(--mu-spacing);
+}
+
+@media (min-width: 576px) {
+	.container {
+		max-width: 510px;
+		padding-right: 0;
+		padding-left: 0;
+	}
+}
+@media (min-width: 768px) {
+	.container {
+		max-width: 700px;
+	}
+}
+@media (min-width: 1024px) {
+	.container {
+		max-width: 950px;
+	}
+}
+@media (min-width: 1280px) {
+	.container {
+		max-width: 1200px;
+	}
+}
+@media (min-width: 1536px) {
+	.container {
+		max-width: 1450px;
+	}
+}
 
 /* Row */
 .row {
@@ -46,6 +86,19 @@
 .offset-10 { margin-left: 83.3333%; }
 .offset-11 { margin-left: 91.6667%; }
 
+[dir=rtl] .offset-0  { margin-right: 0; margin-left: 0; }
+[dir=rtl] .offset-1  { margin-right: 8.3333%; margin-left: 0; }
+[dir=rtl] .offset-2  { margin-right: 16.6667%; margin-left: 0; }
+[dir=rtl] .offset-3  { margin-right: 25%; margin-left: 0; }
+[dir=rtl] .offset-4  { margin-right: 33.3333%; margin-left: 0; }
+[dir=rtl] .offset-5  { margin-right: 41.6667%; margin-left: 0; }
+[dir=rtl] .offset-6  { margin-right: 50%; margin-left: 0; }
+[dir=rtl] .offset-7  { margin-right: 58.3333%; margin-left: 0; }
+[dir=rtl] .offset-8  { margin-right: 66.6667%; margin-left: 0; }
+[dir=rtl] .offset-9  { margin-right: 75%; margin-left: 0; }
+[dir=rtl] .offset-10 { margin-right: 83.3333%; margin-left: 0; }
+[dir=rtl] .offset-11 { margin-right: 91.6667%; margin-left: 0; }
+
 .order-first { order: -1; }
 .order-last  { order: 13; }
 .order-0  { order: 0; }
@@ -61,10 +114,6 @@
 .order-10 { order: 10; }
 .order-11 { order: 11; }
 .order-12 { order: 12; }
-
-.d-none  { display: none; }
-.d-block { display: block; }
-.d-flex  { display: flex; }
 
 /* sm — >= 576px */
 @media (min-width: 576px) {
@@ -94,6 +143,19 @@
 	.offset-sm-10 { margin-left: 83.3333%; }
 	.offset-sm-11 { margin-left: 91.6667%; }
 
+	[dir=rtl] .offset-sm-0  { margin-right: 0; margin-left: 0; }
+	[dir=rtl] .offset-sm-1  { margin-right: 8.3333%; margin-left: 0; }
+	[dir=rtl] .offset-sm-2  { margin-right: 16.6667%; margin-left: 0; }
+	[dir=rtl] .offset-sm-3  { margin-right: 25%; margin-left: 0; }
+	[dir=rtl] .offset-sm-4  { margin-right: 33.3333%; margin-left: 0; }
+	[dir=rtl] .offset-sm-5  { margin-right: 41.6667%; margin-left: 0; }
+	[dir=rtl] .offset-sm-6  { margin-right: 50%; margin-left: 0; }
+	[dir=rtl] .offset-sm-7  { margin-right: 58.3333%; margin-left: 0; }
+	[dir=rtl] .offset-sm-8  { margin-right: 66.6667%; margin-left: 0; }
+	[dir=rtl] .offset-sm-9  { margin-right: 75%; margin-left: 0; }
+	[dir=rtl] .offset-sm-10 { margin-right: 83.3333%; margin-left: 0; }
+	[dir=rtl] .offset-sm-11 { margin-right: 91.6667%; margin-left: 0; }
+
 	.order-sm-first { order: -1; }
 	.order-sm-last  { order: 13; }
 	.order-sm-0  { order: 0; }
@@ -109,10 +171,6 @@
 	.order-sm-10 { order: 10; }
 	.order-sm-11 { order: 11; }
 	.order-sm-12 { order: 12; }
-
-	.d-sm-none  { display: none; }
-	.d-sm-block { display: block; }
-	.d-sm-flex  { display: flex; }
 }
 
 /* md — >= 768px */
@@ -143,6 +201,19 @@
 	.offset-md-10 { margin-left: 83.3333%; }
 	.offset-md-11 { margin-left: 91.6667%; }
 
+	[dir=rtl] .offset-md-0  { margin-right: 0; margin-left: 0; }
+	[dir=rtl] .offset-md-1  { margin-right: 8.3333%; margin-left: 0; }
+	[dir=rtl] .offset-md-2  { margin-right: 16.6667%; margin-left: 0; }
+	[dir=rtl] .offset-md-3  { margin-right: 25%; margin-left: 0; }
+	[dir=rtl] .offset-md-4  { margin-right: 33.3333%; margin-left: 0; }
+	[dir=rtl] .offset-md-5  { margin-right: 41.6667%; margin-left: 0; }
+	[dir=rtl] .offset-md-6  { margin-right: 50%; margin-left: 0; }
+	[dir=rtl] .offset-md-7  { margin-right: 58.3333%; margin-left: 0; }
+	[dir=rtl] .offset-md-8  { margin-right: 66.6667%; margin-left: 0; }
+	[dir=rtl] .offset-md-9  { margin-right: 75%; margin-left: 0; }
+	[dir=rtl] .offset-md-10 { margin-right: 83.3333%; margin-left: 0; }
+	[dir=rtl] .offset-md-11 { margin-right: 91.6667%; margin-left: 0; }
+
 	.order-md-first { order: -1; }
 	.order-md-last  { order: 13; }
 	.order-md-0  { order: 0; }
@@ -158,10 +229,6 @@
 	.order-md-10 { order: 10; }
 	.order-md-11 { order: 11; }
 	.order-md-12 { order: 12; }
-
-	.d-md-none  { display: none; }
-	.d-md-block { display: block; }
-	.d-md-flex  { display: flex; }
 }
 
 /* lg — >= 1024px */
@@ -192,6 +259,19 @@
 	.offset-lg-10 { margin-left: 83.3333%; }
 	.offset-lg-11 { margin-left: 91.6667%; }
 
+	[dir=rtl] .offset-lg-0  { margin-right: 0; margin-left: 0; }
+	[dir=rtl] .offset-lg-1  { margin-right: 8.3333%; margin-left: 0; }
+	[dir=rtl] .offset-lg-2  { margin-right: 16.6667%; margin-left: 0; }
+	[dir=rtl] .offset-lg-3  { margin-right: 25%; margin-left: 0; }
+	[dir=rtl] .offset-lg-4  { margin-right: 33.3333%; margin-left: 0; }
+	[dir=rtl] .offset-lg-5  { margin-right: 41.6667%; margin-left: 0; }
+	[dir=rtl] .offset-lg-6  { margin-right: 50%; margin-left: 0; }
+	[dir=rtl] .offset-lg-7  { margin-right: 58.3333%; margin-left: 0; }
+	[dir=rtl] .offset-lg-8  { margin-right: 66.6667%; margin-left: 0; }
+	[dir=rtl] .offset-lg-9  { margin-right: 75%; margin-left: 0; }
+	[dir=rtl] .offset-lg-10 { margin-right: 83.3333%; margin-left: 0; }
+	[dir=rtl] .offset-lg-11 { margin-right: 91.6667%; margin-left: 0; }
+
 	.order-lg-first { order: -1; }
 	.order-lg-last  { order: 13; }
 	.order-lg-0  { order: 0; }
@@ -207,10 +287,6 @@
 	.order-lg-10 { order: 10; }
 	.order-lg-11 { order: 11; }
 	.order-lg-12 { order: 12; }
-
-	.d-lg-none  { display: none; }
-	.d-lg-block { display: block; }
-	.d-lg-flex  { display: flex; }
 }
 
 /* xl — >= 1280px */
@@ -241,6 +317,19 @@
 	.offset-xl-10 { margin-left: 83.3333%; }
 	.offset-xl-11 { margin-left: 91.6667%; }
 
+	[dir=rtl] .offset-xl-0  { margin-right: 0; margin-left: 0; }
+	[dir=rtl] .offset-xl-1  { margin-right: 8.3333%; margin-left: 0; }
+	[dir=rtl] .offset-xl-2  { margin-right: 16.6667%; margin-left: 0; }
+	[dir=rtl] .offset-xl-3  { margin-right: 25%; margin-left: 0; }
+	[dir=rtl] .offset-xl-4  { margin-right: 33.3333%; margin-left: 0; }
+	[dir=rtl] .offset-xl-5  { margin-right: 41.6667%; margin-left: 0; }
+	[dir=rtl] .offset-xl-6  { margin-right: 50%; margin-left: 0; }
+	[dir=rtl] .offset-xl-7  { margin-right: 58.3333%; margin-left: 0; }
+	[dir=rtl] .offset-xl-8  { margin-right: 66.6667%; margin-left: 0; }
+	[dir=rtl] .offset-xl-9  { margin-right: 75%; margin-left: 0; }
+	[dir=rtl] .offset-xl-10 { margin-right: 83.3333%; margin-left: 0; }
+	[dir=rtl] .offset-xl-11 { margin-right: 91.6667%; margin-left: 0; }
+
 	.order-xl-first { order: -1; }
 	.order-xl-last  { order: 13; }
 	.order-xl-0  { order: 0; }
@@ -256,10 +345,6 @@
 	.order-xl-10 { order: 10; }
 	.order-xl-11 { order: 11; }
 	.order-xl-12 { order: 12; }
-
-	.d-xl-none  { display: none; }
-	.d-xl-block { display: block; }
-	.d-xl-flex  { display: flex; }
 }
 
 /* xxl — >= 1536px */
@@ -290,6 +375,19 @@
 	.offset-xxl-10 { margin-left: 83.3333%; }
 	.offset-xxl-11 { margin-left: 91.6667%; }
 
+	[dir=rtl] .offset-xxl-0  { margin-right: 0; margin-left: 0; }
+	[dir=rtl] .offset-xxl-1  { margin-right: 8.3333%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-2  { margin-right: 16.6667%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-3  { margin-right: 25%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-4  { margin-right: 33.3333%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-5  { margin-right: 41.6667%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-6  { margin-right: 50%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-7  { margin-right: 58.3333%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-8  { margin-right: 66.6667%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-9  { margin-right: 75%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-10 { margin-right: 83.3333%; margin-left: 0; }
+	[dir=rtl] .offset-xxl-11 { margin-right: 91.6667%; margin-left: 0; }
+
 	.order-xxl-first { order: -1; }
 	.order-xxl-last  { order: 13; }
 	.order-xxl-0  { order: 0; }
@@ -305,8 +403,4 @@
 	.order-xxl-10 { order: 10; }
 	.order-xxl-11 { order: 11; }
 	.order-xxl-12 { order: 12; }
-
-	.d-xxl-none  { display: none; }
-	.d-xxl-block { display: block; }
-	.d-xxl-flex  { display: flex; }
 }

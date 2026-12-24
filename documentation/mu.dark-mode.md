@@ -20,9 +20,11 @@ To force a theme, add `data-theme` on `<html>`:
 
 | Mode | Trigger | CSS Selector |
 |------|---------|--------------|
-| Light (default) | System preference or `data-theme="light"` | `:root:not([data-theme="dark"])` |
-| Auto dark | `prefers-color-scheme: dark` without `data-theme` | `@media (prefers-color-scheme: dark) { :root:not([data-theme]) }` |
-| Forced dark | `data-theme="dark"` | `[data-theme="dark"]` |
+| Light (default) | System preference or `data-theme="light"` | `[data-theme=light]`, `:root:not([data-theme=dark])` |
+| Auto dark | `prefers-color-scheme: dark` without `data-theme` | `@media only screen and (prefers-color-scheme: dark) { :root:not([data-theme]) }` |
+| Forced dark | `data-theme="dark"` | `[data-theme=dark]` |
+
+The `[data-theme=light]` and `[data-theme=dark]` selectors are not limited to `<html>`: on another element, they switch the color variables for that element and its content, so the components inside take the colors of that mode.
 
 ---
 
@@ -31,7 +33,7 @@ To force a theme, add `data-theme` on `<html>`:
 A JavaScript button allows the user to toggle between themes:
 
 ```html
-<button id="theme-toggle">Basculer le theme</button>
+<button id="theme-toggle">Toggle theme</button>
 
 <script>
 const btn = document.getElementById('theme-toggle');
@@ -45,19 +47,17 @@ btn.addEventListener('click', () => {
 
 ---
 
-## Affected color variables
+## How the colors switch
 
-All µCSS color variables adapt to the theme. The main ones:
+Every color of the theme has two values, written once on `:root`: `--mu-{name}-light` and `--mu-{name}-dark`. The light and dark blocks only point to them:
 
-| Variable | Light theme | Dark theme |
-|----------|-------------|------------|
-| `--mu-background-color` | `#fff` | `rgb(19, 22.5, 30.5)` |
-| `--mu-color` | `#373c44` | `#c2c7d0` |
-| `--mu-primary` | `#0172ad` | `#01aaff` |
-| `--mu-muted-color` | `#646b79` | `#8891a4` |
-| `--mu-card-background-color` | `#fff` | `rgb(24, 28.5, 38)` |
+```css
+[data-theme=light],
+:root:not([data-theme=dark])  { --mu-primary: var(--mu-primary-light); }
+[data-theme=dark]             { --mu-primary: var(--mu-primary-dark); }
+```
 
-The full list is available in [mu.variables.md](mu.variables.md).
+The values of a theme are listed on its recap page (`examples/theme-{name}.html`); the variables are described in [µColors](mu.colors.md) and [µVariables](mu.variables.md#colors).
 
 ---
 
@@ -69,17 +69,14 @@ The full list is available in [mu.variables.md](mu.variables.md).
 
 ## Color customization
 
-To override the colors of a theme, target the corresponding selector:
+To change a color in one mode, override its value for that mode on `:root`; the mode blocks do not need to be changed:
 
 ```css
-/* Surcharge du fond en mode sombre */
-[data-theme="dark"] {
-    --mu-background-color: #1a1a2e;
-}
-
-/* Surcharge en mode clair */
-:root:not([data-theme="dark"]) {
-    --mu-primary: #e63946;
+:root {
+    /* background of the dark mode */
+    --mu-background-color-dark: #1a1a2e;
+    /* primary color of the light mode */
+    --mu-primary-light: #c2185b;
 }
 ```
 
@@ -88,9 +85,9 @@ To override the colors of a theme, target the corresponding selector:
 ## Accessibility
 
 - Theme toggling must not modify the content or structure of the page.
-- Color contrasts comply with WCAG AA recommendations in both themes.
+- The colors are chosen by contrast (WCAG 2), with the same rules in both modes.
 - Using `prefers-color-scheme` as the default mode respects user preferences.
 
 ---
 
-> See also : [µVariables](mu.variables.md)
+> See also: [µColors](mu.colors.md) · [µVariables](mu.variables.md)

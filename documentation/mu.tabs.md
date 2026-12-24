@@ -16,7 +16,7 @@ Create a `<ul>` with the `.tabs` class. Each tab is an `<a>` inside a `<li>`. Ma
 </ul>
 ```
 
-The active tab displays a colored bottom border and bold text. Inactive tabs show a subtle secondary color that changes on hover.
+The active tab displays a colored bottom border and bold text. Inactive tabs are in the muted color, and take the primary color on hover.
 
 ---
 
@@ -116,9 +116,9 @@ Modifiers can be combined freely. Common combinations:
     <li><a href="#" role="tab" data-tab="std-2">Profile</a></li>
     <li><a href="#" role="tab" data-tab="std-3">Settings</a></li>
 </ul>
-<div data-tab-panel="std-1">Dashboard content — overview of your account activity.</div>
-<div data-tab-panel="std-2" hidden>Profile content — manage your personal information.</div>
-<div data-tab-panel="std-3" hidden>Settings content — configure your preferences.</div>
+<div data-tab-panel="std-1">Dashboard content: overview of your account activity.</div>
+<div data-tab-panel="std-2" hidden>Profile content: manage your personal information.</div>
+<div data-tab-panel="std-3" hidden>Settings content: configure your preferences.</div>
 ```
 
 ---
@@ -161,6 +161,6 @@ The base styles apply `list-style: square` to `ul li` elements. µTabs explicitl
 
 ---
 
-> See also : [µNav](mu.nav.md) · [µAccordion](mu.accordion.md)
+> See also: [µNav](mu.nav.md) · [µAccordion](mu.accordion.md)
 
 → [See example](../examples/tabs.html)

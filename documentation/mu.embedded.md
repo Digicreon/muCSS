@@ -9,8 +9,10 @@
 Images are responsive by default:
 
 ```html
-<img src="photo.jpg" alt="Description de la photo">
+<img src="photo.jpg" alt="Photo description">
 ```
+
+All embedded elements (`<img>`, `<video>`, `<audio>`, `<svg>`, `<canvas>`, `<iframe>`) are vertically aligned to the middle of the text line, and `<iframe>` has no border.
 
 ---
 
@@ -19,11 +21,11 @@ Images are responsive by default:
 Images receive `max-width: 100%` and `height: auto`, making them responsive without any additional class:
 
 ```html
-<img src="large-photo.jpg" alt="Photo responsive">
+<img src="large-photo.jpg" alt="Responsive photo">
 ```
 
 | Property | Value |
-|----------|-------|
+|---|---|
 | `max-width` | `100%` |
 | `height` | `auto` |
 | `border-style` | `none` |
@@ -52,7 +54,7 @@ An `<audio>` element without the `controls` attribute is hidden (`display: none`
 
 ## SVG
 
-SVGs inherit the text color via `fill: currentColor`, making them automatically theme-aware:
+SVGs without a `fill` attribute inherit the text color via `fill: currentColor`, making them automatically theme-aware. In recent browsers, the rule has no specificity, so any class can set another fill:
 
 ```html
 <svg width="24" height="24" viewBox="0 0 24 24">
@@ -80,8 +82,8 @@ Combine embedded content with `<figure>` to add a caption:
 
 ```html
 <figure>
-    <img src="photo.jpg" alt="Paysage">
-    <figcaption>Un paysage de montagne</figcaption>
+    <img src="photo.jpg" alt="Landscape">
+    <figcaption>A mountain landscape</figcaption>
 </figure>
 ```
 
@@ -98,4 +100,4 @@ See [µFigure](mu.figure.md) for more details.
 
 ---
 
-> See also : [µFigure](mu.figure.md) · [µTypography](mu.typography.md)
+> See also: [µFigure](mu.figure.md) · [µTypography](mu.typography.md)

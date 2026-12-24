@@ -4,15 +4,23 @@
 
 ---
 
+## Display
+
+The `.d-none`, `.d-block` and `.d-flex` classes and their responsive variants (`.d-md-none`, `.d-lg-flex`...) are defined in `css/mu.utilities.css` too. They are described in [µGrid](mu.grid.md#display--visibility).
+
+The utility classes come last in the cascade: `.d-none` also hides a `.btn`, a `.badge`...
+
+---
+
 ## Positioning
 
 Three classes for sticky and fixed positioning, defined in `css/mu.utilities.css`:
 
 | Class | Effect |
 |-------|--------|
-| `.sticky-top` | `position: sticky; top: 0` — stays in flow, sticks to the top on scroll |
-| `.fixed-top` | `position: fixed; top: 0; right: 0; left: 0` — always fixed to the viewport top |
-| `.fixed-bottom` | `position: fixed; bottom: 0; right: 0; left: 0` — fixed to the viewport bottom |
+| `.sticky-top` | `position: sticky; top: 0`; stays in flow, sticks to the top on scroll |
+| `.fixed-top` | `position: fixed; top: 0; right: 0; left: 0`; always fixed to the viewport top |
+| `.fixed-bottom` | `position: fixed; bottom: 0; right: 0; left: 0`; fixed to the viewport bottom |
 
 ### Usage examples
 
@@ -68,9 +76,25 @@ When used on a `<nav>`, these classes automatically add `z-index: 100` and `box-
 
 ### Notes
 
-- `.sticky-top` requires a scrollable ancestor — the element stays in the document flow and sticks when scrolled past.
-- `.fixed-top` and `.fixed-bottom` remove the element from the flow — add `padding-top` or `padding-bottom` on `<body>` to prevent content from being hidden behind.
+- `.sticky-top` requires a scrollable ancestor: the element stays in the document flow and sticks when scrolled past.
+- `.fixed-top` and `.fixed-bottom` remove the element from the flow: add `padding-top` or `padding-bottom` on `<body>` to prevent content from being hidden behind.
 - Override the default `top: 0` on `.sticky-top` via inline style if you need an offset (e.g., `style="top: 1rem"`).
+
+---
+
+## Overflow
+
+| Class | Effect |
+|-------|--------|
+| `.overflow-auto` | `overflow: auto`; adds scrollbars when the content is larger than the element |
+
+Wrap a wide table in `.overflow-auto` so that it scrolls horizontally on small screens, instead of widening the page:
+
+```html
+<div class="overflow-auto">
+    <table>...</table>
+</div>
+```
 
 ---
 
@@ -78,7 +102,7 @@ When used on a `<nav>`, these classes automatically add `z-index: 100` and `box-
 
 | Class | Effect |
 |-------|--------|
-| `.clickable` | `cursor: pointer` — shows a pointer cursor on hover |
+| `.clickable` | `cursor: pointer`; shows a pointer cursor on hover |
 
 Use `.clickable` on elements that are interactive via JavaScript but are not `<a>` or `<button>` (which already show a pointer cursor natively).
 
@@ -96,4 +120,4 @@ Text, background, and border color classes are documented in [µColors](mu.color
 
 ---
 
-> See also : [µColors](mu.colors.md) · [µNav](mu.nav.md) · [µTable](mu.table.md)
+> See also: [µColors](mu.colors.md) · [µNav](mu.nav.md) · [µTable](mu.table.md)

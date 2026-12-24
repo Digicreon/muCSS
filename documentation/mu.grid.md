@@ -1,8 +1,8 @@
 # µGrid
 
-**µGrid** is a lightweight flexbox-based 12-column responsive grid system, part of the [µCSS](.) framework. It provides a Bootstrap-compatible grid fallback for CSS frameworks that lack a built-in responsive grid (such as PicoCSS v2).
+**µGrid** is a lightweight flexbox-based 12-column responsive grid system, part of the [µCSS](.) framework. Its class names follow the Bootstrap conventions.
 
-**Weight:** ~4 KB uncompressed, ~1 KB gzipped.
+**Weight:** ~11 KB minified, ~1.5 KB gzipped (included in every µCSS stylesheet).
 
 ---
 
@@ -12,7 +12,7 @@
 
 | Name | Prefix | Min-width | Typical use          |
 |------|--------|-----------|----------------------|
-| —    | *(none)* | 0       | Mobile (default)     |
+| xs   | *(none)* | 0       | Mobile (default)     |
 | sm   | `-sm-` | 576px     | Mobile landscape     |
 | md   | `-md-` | 768px     | Tablet               |
 | lg   | `-lg-` | 1024px    | Desktop              |
@@ -35,7 +35,7 @@ Containers center and constrain content horizontally.
 <div class="container-fluid">...</div>
 ```
 
-Both classes are provided by PicoCSS. `.container` is fluid below 576px, then constrained to a maximum width at each breakpoint. See [µContainer](mu.container.md) for details.
+`.container` is fluid below 576px, then constrained to a maximum width at each breakpoint. See [µContainer](mu.container.md) for details.
 
 ---
 
@@ -123,6 +123,8 @@ Offsets push a column to the right by a given number of columns using `margin-le
 
 Use `.offset-{bp}-0` to reset an offset at a given breakpoint.
 
+In right to left (`dir="rtl"`), the columns go from right to left and the offsets are on the right (see [µRTL](mu.rtl.md)).
+
 ---
 
 ## Ordering
@@ -176,6 +178,6 @@ When showing a `.row` that was previously hidden, use `d-{bp}-flex` instead of `
 
 ---
 
-> See also : [µContainer](mu.container.md)
+> See also: [µContainer](mu.container.md)
 
-> [See example](../examples/grid.html)
+→ [See example](../examples/grid.html)

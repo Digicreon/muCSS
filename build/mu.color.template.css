@@ -1,0 +1,27 @@
+/*
+ * Theme colors, computed from build/mu.rules.json:
+ * {{families}}.
+ */
+
+/* Values: override them in a :root rule of your own style sheet. */
+:root {
+	{{values}}
+}
+
+/* Light mode (default) */
+[data-theme=light],
+:root:not([data-theme=dark]) {
+	{{light}}
+}
+
+/* Dark mode (automatic) */
+@media only screen and (prefers-color-scheme: dark) {
+	:root:not([data-theme]) {
+		{{dark}}
+	}
+}
+
+/* Dark mode (forced) */
+[data-theme=dark] {
+	{{dark}}
+}

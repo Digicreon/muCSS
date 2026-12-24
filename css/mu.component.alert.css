@@ -7,7 +7,7 @@
 	padding: 0.75rem 1rem;
 	margin-bottom: 1rem;
 	border: 1px solid transparent;
-	border-radius: 0.375rem;
+	border-radius: var(--mu-border-radius);
 	font-size: 0.9375rem;
 	line-height: 1.5;
 }
@@ -74,6 +74,7 @@
 }
 
 .alert-dismissible { padding-right: 3rem; }
+[dir=rtl] .alert-dismissible { padding-right: 1rem; padding-left: 3rem; }
 .alert-close {
 	position: absolute;
 	top: 0;
@@ -86,12 +87,17 @@
 	padding: 0;
 	border: none;
 	background: transparent;
+	box-shadow: none;
 	color: inherit;
 	font-size: 1.25rem;
 	line-height: 1;
 	cursor: pointer;
 	opacity: 0.6;
 	transition: opacity 0.15s ease-in-out;
+}
+[dir=rtl] .alert-close {
+	right: auto;
+	left: 0;
 }
 .alert-close:hover { opacity: 1; }
 .alert-close:focus-visible {

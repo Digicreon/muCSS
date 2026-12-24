@@ -33,7 +33,7 @@ Combine an input field and a button in the same group to create a compact inline
 
 ## Search group
 
-Use `role="search"` for a group semantically identified as a search area. The visual rendering is identical to `role="group"`.
+Use `role="search"` for a group semantically identified as a search area. It works like `role="group"`, with fully rounded ends (pill shape).
 
 ```html
 <div role="search">
@@ -64,13 +64,13 @@ A group can contain more than two elements, for example a `<select>`, an `<input
 
 ## Outline buttons
 
-`.outline` buttons also work within a group, providing a toggle bar style.
+Outline buttons (`.btn-outline`) also work within a group, without double borders, providing a toggle bar style. Solid buttons are separated by a subtle line.
 
 ```html
 <div role="group">
-    <button class="outline">Day</button>
-    <button class="outline">Week</button>
-    <button class="outline">Month</button>
+    <button class="btn-outline">Day</button>
+    <button class="btn-outline">Week</button>
+    <button class="btn-outline">Month</button>
 </div>
 ```
 
@@ -99,6 +99,6 @@ A group can contain more than two elements, for example a `<select>`, an `<input
 - `role="search"` semantically identifies the area as a search feature, which helps screen reader navigation.
 - Elements within the group remain individually accessible via keyboard (`Tab` navigation).
 
-> See also : [µForms](mu.forms.md) · [µButton](mu.button.md)
+> See also: [µForms](mu.forms.md) · [µButton](mu.button.md)
 
-> [See example](../examples/group.html)
+→ [See example](../examples/group.html)

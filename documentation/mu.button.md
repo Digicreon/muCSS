@@ -1,18 +1,24 @@
 # µButton
 
-**µButton** is a button component, part of the [µCSS](.) framework. It provides 11 color roles in filled and outline variants, a link style, three sizes, and works on both `<button>` and `<a>` elements.
+**µButton** is the button component of [µCSS](.). Buttons come in 11 color roles, with solid, outline, cancel and link styles, three sizes, and work on `<button>`, `<input type="submit|button|reset">` and `<a>` elements.
 
 ---
 
 ## Basic usage
 
-Apply `.btn` along with a color variant class:
+A `<button>` is a solid primary button, without any class:
 
 ```html
-<button class="btn btn-primary">Primary</button>
+<button>Save</button>
 ```
 
-The `.btn` class can also be applied to `<a>` elements to render links as buttons:
+A `.btn-{role}` class picks another color role:
+
+```html
+<button class="btn-secondary">Back</button>
+```
+
+The `.btn` class gives the look of a button to another element, such as a link. It is not needed on `<button>`:
 
 ```html
 <a class="btn btn-primary" href="#">Link as button</a>
@@ -20,97 +26,91 @@ The `.btn` class can also be applied to `<a>` elements to render links as button
 
 ---
 
-## Filled variants (11 colors)
-
-All 11 color roles are available as filled buttons:
+## Solid buttons (11 roles)
 
 ```html
-<button class="btn btn-primary">Primary</button>
-<button class="btn btn-secondary">Secondary</button>
-<button class="btn btn-tertiary">Tertiary</button>
-<button class="btn btn-contrast">Contrast</button>
-<button class="btn btn-success">Success</button>
-<button class="btn btn-info">Info</button>
-<button class="btn btn-warning">Warning</button>
-<button class="btn btn-error">Error</button>
-<button class="btn btn-accent">Accent</button>
-<button class="btn btn-pop">Pop</button>
-<button class="btn btn-spark">Spark</button>
+<button class="btn-primary">Primary</button>
+<button class="btn-secondary">Secondary</button>
+<button class="btn-tertiary">Tertiary</button>
+<button class="btn-contrast">Contrast</button>
+<button class="btn-spark">Spark</button>
+<button class="btn-accent">Accent</button>
+<button class="btn-pop">Pop</button>
+<button class="btn-success">Success</button>
+<button class="btn-info">Info</button>
+<button class="btn-warning">Warning</button>
+<button class="btn-error">Error</button>
 ```
 
-Each filled button has a solid background, matching border, and an inverse text color. On hover, the background and border shift to the `-hover` variant of the color.
+A solid button has the solid background of its role, with a border of the same color and the text color computed for it. On hover, the background takes the darker `-fill-hover` color.
 
-| Class | Background | Text color | Hover background |
-|-------|-----------|------------|-----------------|
-| `.btn-primary` | `--mu-primary` | `--mu-primary-inverse` | `--mu-primary-hover` |
-| `.btn-secondary` | `--mu-secondary` | `--mu-secondary-inverse` | `--mu-secondary-hover` |
-| `.btn-tertiary` | `--mu-tertiary` | `--mu-tertiary-inverse` | `--mu-tertiary-hover` |
-| `.btn-contrast` | `--mu-contrast` | `--mu-contrast-inverse` | `--mu-contrast-hover` |
-| `.btn-success` | `--mu-success` | `--mu-success-inverse` | `--mu-success-hover` |
-| `.btn-info` | `--mu-info` | `--mu-info-inverse` | `--mu-info-hover` |
-| `.btn-warning` | `--mu-warning` | `--mu-warning-inverse` | `--mu-warning-hover` |
-| `.btn-error` | `--mu-error` | `--mu-error-inverse` | `--mu-error-hover` |
-| `.btn-accent` | `--mu-accent` | `--mu-accent-inverse` | `--mu-accent-hover` |
-| `.btn-pop` | `--mu-pop` | `--mu-pop-inverse` | `--mu-pop-hover` |
-| `.btn-spark` | `--mu-spark` | `--mu-spark-inverse` | `--mu-spark-hover` |
+| Class | Background | Text | Hover background |
+|-------|-----------|------|------------------|
+| `.btn-{role}` | `--mu-{role}-fill` | `--mu-{role}-inverse` | `--mu-{role}-fill-hover` |
+
+`.btn-tertiary` (light neutral background) also gets a light border (`--mu-table-bordered-border-color`), so that it stands out from the page.
 
 ---
 
-## Outline variant
+## Outline buttons
 
-Add `.btn-outline` alongside a color class for a transparent background with visible border and colored text:
+Add `.btn-outline` to a role class for a transparent button, with the border and the text in the color of the role:
 
 ```html
-<button class="btn btn-outline btn-primary">Primary</button>
-<button class="btn btn-outline btn-secondary">Secondary</button>
-<button class="btn btn-outline btn-tertiary">Tertiary</button>
-<button class="btn btn-outline btn-contrast">Contrast</button>
-<button class="btn btn-outline btn-success">Success</button>
-<button class="btn btn-outline btn-info">Info</button>
-<button class="btn btn-outline btn-warning">Warning</button>
-<button class="btn btn-outline btn-error">Error</button>
-<button class="btn btn-outline btn-accent">Accent</button>
-<button class="btn btn-outline btn-pop">Pop</button>
-<button class="btn btn-outline btn-spark">Spark</button>
+<button class="btn-outline btn-primary">Primary</button>
+<button class="btn-outline btn-success">Success</button>
+<button class="btn-outline btn-error">Error</button>
 ```
 
-Outline buttons have `background-color: transparent`, text color matching the role, and a matching border. On hover, the background fills with the role color and the text switches to its inverse.
+On hover, the button fills with the solid background of its role.
+
+---
+
+## Cancel buttons
+
+`.btn-cancel` is a secondary outline button, for the action that dismisses a form or a dialog. `<input type="reset">` and `<button type="reset">` have the same style without class:
+
+```html
+<button class="btn-cancel">Cancel</button>
+<button>Save</button>
+```
 
 ---
 
 ## Link style
 
-Use `.btn-link` for a button that looks like a text link (no background, no border, underlined):
+`.btn-link` gives a button the look of a text link (no background, no border, underlined), in the color of its role:
 
 ```html
-<button class="btn btn-link">Link button</button>
+<button class="btn-link">Primary link</button>
+<button class="btn-link btn-error">Error link</button>
 ```
-
-The link style uses `--mu-primary` as its text color and `--mu-primary-hover` on hover.
 
 ---
 
 ## Sizes
 
-Three sizes are available:
-
 ```html
-<button class="btn btn-primary btn-sm">Small</button>
-<button class="btn btn-primary">Default</button>
-<button class="btn btn-primary btn-lg">Large</button>
+<button class="btn-sm">Small</button>
+<button>Default</button>
+<button class="btn-lg">Large</button>
 ```
 
-| Class | Font size | Padding |
-|-------|-----------|---------|
-| `.btn-sm` | `0.8125rem` | `0.375rem 0.625rem` |
-| *(default)* | `1rem` | `0.5rem 1rem` |
-| `.btn-lg` | `1.125rem` | `0.75rem 1.25rem` |
+The padding of the buttons follows the padding of the fields (`--mu-form-element-spacing-vertical` / `-horizontal`), so a button is as high as a field next to it. Both depend on the [density mode](mu.density.md):
+
+| Class | Font size | Padding | Default density |
+|-------|-----------|---------|-----------------|
+| `.btn-sm` | `0.8125rem` | field padding × 0.5 (vertical), × 0.625 (horizontal) | `0.21875rem 0.46875rem` |
+| *(default)* | `1rem` | field padding | `0.4375rem 0.75rem` |
+| `.btn-lg` | `1.125rem` | field padding × `--mu-form-element-lg-scale` (vertical), × 1.25 (horizontal) | `0.65625rem 0.9375rem` |
+
+`--mu-form-element-lg-scale` is 1.5, and 1 in the `comfortable` mode.
 
 ---
 
-## As links
+## Links as buttons
 
-Any `<a>` element can use `.btn` classes to look like a button:
+Any `<a>` element can look like a button with `.btn`:
 
 ```html
 <a class="btn btn-primary" href="#">Link as button</a>
@@ -118,38 +118,43 @@ Any `<a>` element can use `.btn` classes to look like a button:
 <a class="btn btn-error btn-lg" href="#">Large link</a>
 ```
 
+`role="button"` also gives the look of a button, without `.btn`.
+
 ---
 
 ## Disabled state
 
-Use `aria-disabled="true"` to disable a `.btn` button. The button is dimmed (50% opacity) and non-interactive:
+A disabled button has 65% opacity (`--mu-form-element-disabled-opacity`, shared with the fields), a "not allowed" cursor and no hover effect:
 
 ```html
-<button class="btn btn-primary" aria-disabled="true">Disabled</button>
-<button class="btn btn-outline btn-error" aria-disabled="true">Disabled outline</button>
+<button disabled>Disabled</button>
+<button class="btn-outline btn-error" disabled>Disabled outline</button>
+<a class="btn btn-primary" href="#" aria-disabled="true">Disabled link</a>
 ```
 
-This approach uses ARIA rather than the native `disabled` attribute, so it works on both `<button>` and `<a>` elements.
+Use the `disabled` attribute on buttons; the buttons of a `<fieldset disabled>` are disabled too. A link cannot be disabled: `aria-disabled="true"` dims it and removes its pointer events.
 
 ---
 
 ## Button groups
 
-Buttons can be grouped using `role="group"`. Filled buttons get a subtle separator, and outline buttons have no double border:
+Buttons can be grouped with `role="group"`. Solid buttons get a subtle separator, and outline buttons have no double border:
 
 ```html
 <div role="group">
-    <button class="btn btn-primary">Left</button>
-    <button class="btn btn-primary">Center</button>
-    <button class="btn btn-primary">Right</button>
+    <button>Left</button>
+    <button>Center</button>
+    <button>Right</button>
 </div>
 
 <div role="group">
-    <button class="btn btn-outline btn-primary">Left</button>
-    <button class="btn btn-outline btn-primary">Center</button>
-    <button class="btn btn-outline btn-primary">Right</button>
+    <button class="btn-outline">Left</button>
+    <button class="btn-outline">Center</button>
+    <button class="btn-outline">Right</button>
 </div>
 ```
+
+See [µGroup](mu.group.md).
 
 ---
 
@@ -157,13 +162,13 @@ Buttons can be grouped using `role="group"`. Filled buttons get a subtle separat
 
 | Class | Description |
 |-------|-------------|
-| `.btn` | Base button (inline-flex, padding, font-weight 600, border-radius, transitions) |
-| `.btn-{color}` | Filled color variant (`primary`, `secondary`, `tertiary`, `contrast`, `success`, `info`, `warning`, `error`, `accent`, `pop`, `spark`) |
-| `.btn-outline` | Transparent background, colored border and text |
-| `.btn-link` | Looks like a text link (transparent, underlined, primary color) |
+| `.btn` | Look of a button on another element (`inline-flex`, icons spaced by `0.5em`); not needed on `<button>` |
+| `.btn-{role}` | Color role: `primary` (default), `secondary`, `tertiary`, `contrast`, `spark`, `accent`, `pop`, `success`, `info`, `warning`, `error` |
+| `.btn-outline` | Transparent background, border and text in the color of the role; filled on hover |
+| `.btn-cancel` | Secondary outline (also `[type=reset]`) |
+| `.btn-link` | Look of a text link, in the color of the role |
 | `.btn-sm` | Small size |
 | `.btn-lg` | Large size |
-| `aria-disabled="true"` | Disabled state (50% opacity, non-interactive) |
 
 ---
 
@@ -171,22 +176,46 @@ Buttons can be grouped using `role="group"`. Filled buttons get a subtle separat
 
 | Property | Value |
 |----------|-------|
-| Border radius | `0.375rem` |
-| Font weight | `600` |
-| Line height | `1.5` |
-| Gap (for icons) | `0.5em` |
-| Transition | `background-color, border-color, color` at `0.15s ease-in-out` |
+| Border radius | `--mu-border-radius` (`0.375rem`, the radius of every box) |
+| Font weight | `--mu-button-font-weight` (`500`) |
+| Line height | `--mu-line-height` (`1.5`) |
+| Transition | `background-color`, `border-color`, `color`, `box-shadow` over `--mu-transition` (`0.2s ease-in-out`) |
+
+---
+
+## Customization
+
+A role class only sets the palette variables of the button; the style classes (`.btn-outline`, `.btn-cancel`, `.btn-link`) then decide what each state shows. A class of your own can give a button any palette:
+
+```css
+.btn-brand {
+    --mu-button-fill: #6b21a8;
+    --mu-button-fill-hover: #581c87;
+    --mu-button-inverse: #fff;
+    --mu-button-text: #6b21a8;
+    --mu-button-text-hover: #581c87;
+    --mu-button-focus: rgba(107, 33, 168, 0.375);
+}
+```
+
+| Variable | Use |
+|----------|-----|
+| `--mu-button-fill` / `--mu-button-fill-hover` | Solid background, at rest and on hover |
+| `--mu-button-inverse` | Text on the solid background |
+| `--mu-button-inverse-filter` | CSS filter that gives the inverse color to the grey icons (chevron, loading) |
+| `--mu-button-text` / `--mu-button-text-hover` | Text and border of the outline and link styles |
+| `--mu-button-focus` | Focus ring |
 
 ---
 
 ## Accessibility
 
-- Each color variant has a dedicated `:focus-visible` outline using the `--mu-{color}-focus` variable with a `2px` outline offset.
-- The `.btn-link` variant follows link color conventions for consistency with standard anchor styling.
-- Use `<button>` for actions and `<a>` for navigation to maintain proper semantics.
+- A focused button shows a ring (`--mu-outline-width`) in the `-focus` color of its role, links with `.btn` included.
+- Use `<button>` for actions and `<a>` for navigation.
+- A link with `aria-disabled="true"` should also lose its `href`, or have it ignored by the application.
 
 ---
 
-> See also : [µLink](mu.link.md) · [µForms](mu.forms.md)
+> See also: [µLink](mu.link.md) · [µGroup](mu.group.md) · [µForms](mu.forms.md)
 
 → [See example](../examples/button.html)

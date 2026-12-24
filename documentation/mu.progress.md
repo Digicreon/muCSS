@@ -1,38 +1,36 @@
 # µProgress
 
-**µProgress** adds 11 color variants to the native `<progress>` element, part of the [µCSS](.) framework. It uses `accent-color` and vendor-specific pseudo-elements for cross-browser compatibility.
+**µProgress** styles the native `<progress>` element and adds 11 color variants, part of the [µCSS](.) framework.
 
 ---
 
 ## Usage
 
-Apply a color class directly on a `<progress>` element to change the bar color. Without a color class, the default progress styling applies.
-
 ```html
-<progress class="progress-primary" value="75" max="100">75%</progress>
+<progress value="75" max="100">75%</progress>
 ```
 
-The text content inside `<progress>` serves as a fallback for browsers that do not support the element.
+The bar is `0.5rem` high, full width, with the radius of the boxes (`--mu-border-radius`). The track uses `--mu-progress-background-color` and the filled part `--mu-progress-color` (the primary fill by default). The text content inside `<progress>` is a fallback for browsers that do not support the element.
 
 ---
 
 ## Color variants
 
-11 color classes are available, matching the µCSS color roles:
+A color class on the `<progress>` element sets `--mu-progress-color` (and `accent-color`) to the text color of a role, whose contrast with the page background is guaranteed by the theme (the solid colors of some roles, such as tertiary, are too close to the track):
 
-| Class                | Color variable       |
-|----------------------|----------------------|
-| `.progress-primary`  | `--mu-primary`     |
-| `.progress-secondary`| `--mu-secondary`   |
-| `.progress-tertiary` | `--mu-tertiary`    |
-| `.progress-contrast` | `--mu-contrast`    |
-| `.progress-accent`   | `--mu-accent`      |
-| `.progress-success`  | `--mu-success`     |
-| `.progress-info`     | `--mu-info`        |
-| `.progress-warning`  | `--mu-warning`     |
-| `.progress-error`    | `--mu-error`       |
-| `.progress-pop`      | `--mu-pop`         |
-| `.progress-spark`    | `--mu-spark`       |
+| Class                | Bar color |
+|----------------------|-----------|
+| `.progress-primary`  | `--mu-primary` |
+| `.progress-secondary`| `--mu-secondary` |
+| `.progress-tertiary` | `--mu-tertiary` |
+| `.progress-contrast` | `--mu-contrast` |
+| `.progress-spark`    | `--mu-spark` |
+| `.progress-accent`   | `--mu-accent` |
+| `.progress-pop`      | `--mu-pop` |
+| `.progress-success`  | `--mu-success` |
+| `.progress-info`     | `--mu-info` |
+| `.progress-warning`  | `--mu-warning` |
+| `.progress-error`    | `--mu-error` |
 
 ### All 11 variants
 
@@ -49,6 +47,15 @@ The text content inside `<progress>` serves as a fallback for browsers that do n
 <label>Contrast (90%)
 	<progress class="progress-contrast" value="90" max="100">90%</progress>
 </label>
+<label>Spark (40%)
+	<progress class="progress-spark" value="40" max="100">40%</progress>
+</label>
+<label>Accent (70%)
+	<progress class="progress-accent" value="70" max="100">70%</progress>
+</label>
+<label>Pop (55%)
+	<progress class="progress-pop" value="55" max="100">55%</progress>
+</label>
 <label>Success (80%)
 	<progress class="progress-success" value="80" max="100">80%</progress>
 </label>
@@ -61,15 +68,6 @@ The text content inside `<progress>` serves as a fallback for browsers that do n
 <label>Error (20%)
 	<progress class="progress-error" value="20" max="100">20%</progress>
 </label>
-<label>Accent (70%)
-	<progress class="progress-accent" value="70" max="100">70%</progress>
-</label>
-<label>Pop (55%)
-	<progress class="progress-pop" value="55" max="100">55%</progress>
-</label>
-<label>Spark (40%)
-	<progress class="progress-spark" value="40" max="100">40%</progress>
-</label>
 ```
 
 ---
@@ -79,10 +77,10 @@ The text content inside `<progress>` serves as a fallback for browsers that do n
 The `value` attribute controls the fill level. Set `max` to define the scale (typically 100).
 
 ```html
-<progress class="progress-primary" value="0" max="100">0%</progress>
+<progress value="0" max="100">0%</progress>
 <progress class="progress-success" value="25" max="100">25%</progress>
 <progress class="progress-info" value="50" max="100">50%</progress>
-<progress class="progress-primary" value="100" max="100">100%</progress>
+<progress value="100" max="100">100%</progress>
 ```
 
 ---
@@ -95,17 +93,25 @@ Omit the `value` attribute to create an indeterminate progress bar (animated loa
 <progress class="progress-primary">Loading...</progress>
 ```
 
+- When the user asks for reduced motion (`prefers-reduced-motion: reduce`), the animation is not shown: the bar stays empty.
+- In right to left (`dir="rtl"`), a bar fills from the right and the indeterminate animation goes the other way.
+
 ---
 
-## Cross-browser implementation
+## Variables
 
-Each color variant sets three properties for full browser support:
+| Variable | Use |
+|----------|-----|
+| `--mu-progress-background-color` | Track (computed by the theme from the neutral color) |
+| `--mu-progress-color` | Filled part; `--mu-primary-fill` by default, set by the color classes |
 
-| Property                        | Target           |
-|---------------------------------|------------------|
-| `accent-color`                  | Modern browsers  |
-| `::-webkit-progress-value`      | Chrome, Safari   |
-| `::-moz-progress-bar`           | Firefox          |
+The color classes set the variable rather than the bar: a rule on the bar itself would hide the indeterminate animation. To give a bar a color of your own, set the variable:
+
+```css
+progress.brand {
+    --mu-progress-color: #3a5ccc;
+}
+```
 
 ---
 
@@ -113,17 +119,17 @@ Each color variant sets three properties for full browser support:
 
 | Class                | Description                          |
 |----------------------|--------------------------------------|
-| `.progress-primary`  | Primary color progress bar           |
-| `.progress-secondary`| Secondary color progress bar         |
-| `.progress-tertiary` | Tertiary color progress bar          |
-| `.progress-contrast` | Contrast color progress bar          |
-| `.progress-accent`   | Accent color progress bar            |
-| `.progress-success`  | Success (green) progress bar         |
-| `.progress-info`     | Info (blue) progress bar             |
-| `.progress-warning`  | Warning (orange/yellow) progress bar |
-| `.progress-error`    | Error (red) progress bar             |
-| `.progress-pop`      | Pop (lighter accent) progress bar    |
-| `.progress-spark`    | Spark (lighter contrast) progress bar|
+| `.progress-primary`  | Primary color progress bar |
+| `.progress-secondary`| Secondary color progress bar |
+| `.progress-tertiary` | Tertiary (neutral) progress bar |
+| `.progress-contrast` | Contrast color progress bar |
+| `.progress-spark`    | Spark (light contrast) progress bar |
+| `.progress-accent`   | Accent color progress bar |
+| `.progress-pop`      | Pop (light accent) progress bar |
+| `.progress-success`  | Success progress bar |
+| `.progress-info`     | Info progress bar |
+| `.progress-warning`  | Warning progress bar |
+| `.progress-error`    | Error progress bar |
 
 ---
 
@@ -135,6 +141,6 @@ Each color variant sets three properties for full browser support:
 
 ---
 
-> See also : [µLoading](mu.loading.md) · [µSpinner](mu.spinner.md)
+> See also: [µLoading](mu.loading.md) · [µSpinner](mu.spinner.md) · [µRTL](mu.rtl.md)
 
 → [See example](../examples/progress.html)

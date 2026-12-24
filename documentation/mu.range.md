@@ -8,6 +8,8 @@
 
 Wrap an `<input type="range">` inside a `<label>` for proper styling and accessibility. Use `min`, `max`, and `value` attributes to configure the range.
 
+The track is a thin bar (`--mu-range-border-color`) and the thumb a circle (`--mu-range-thumb-color`). On focus and while dragged, the thumb takes the solid primary color (`--mu-range-thumb-active-color`) and the track a more contrasted shade (`--mu-range-active-border-color`); the thumb grows while it is dragged.
+
 ```html
 <label>Volume
     <input type="range" min="0" max="100" value="50">
@@ -44,7 +46,7 @@ Use the `step` attribute to constrain the slider to discrete values.
 
 ## Disabled state
 
-Add the `disabled` attribute to prevent interaction. The slider renders in a muted style.
+Add the `disabled` attribute to prevent interaction. The slider is shown at 65% opacity (`--mu-form-element-disabled-opacity`).
 
 ```html
 <label>Locked value
@@ -80,13 +82,13 @@ Range sliders work well inside cards (`<article>`) for settings panels.
 
 ## Attributes reference
 
-| Attribute  | Description                                      | Default |
-|------------|--------------------------------------------------|---------|
-| `min`      | Minimum value of the range                       | `0`     |
-| `max`      | Maximum value of the range                       | `100`   |
-| `value`    | Initial value of the slider                      | midpoint|
-| `step`     | Increment between allowed values                 | `1`     |
-| `disabled` | Prevents interaction, muted visual style         | -       |
+| Attribute | Description | Default |
+|---|---|---|
+| `min` | Minimum value of the range | `0` |
+| `max` | Maximum value of the range | `100` |
+| `value` | Initial value of the slider | midpoint |
+| `step` | Increment between allowed values | `1` |
+| `disabled` | Prevents interaction, 65% opacity | - |
 
 ---
 
@@ -100,6 +102,6 @@ Range sliders work well inside cards (`<article>`) for settings panels.
 
 ---
 
-> See also : [µForms](mu.forms.md)
+> See also: [µForms](mu.forms.md)
 
 → [See example](../examples/range.html)

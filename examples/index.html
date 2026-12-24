@@ -15,32 +15,35 @@
 
 		<p>
 			<button class="btn btn-sm btn-secondary" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">Toggle dark mode</button>
+			<button class="btn btn-sm btn-secondary" onclick="var h = document.documentElement, m = ['', 'compact', 'comfortable'], d = m[(m.indexOf(h.getAttribute('data-density') || '') + 1) % 3]; if (d) h.setAttribute('data-density', d); else h.removeAttribute('data-density'); this.textContent = 'Density: ' + (d || 'default')">Density: default</button>
 		</p>
 
 		<section>
 			<h2>Themes</h2>
 			<p>Each theme page shows all components with a specific color palette.</p>
 			<div style="display: flex; flex-wrap: wrap; gap: 0.5rem;">
-				<a class="btn btn-sm" style="background:#0172ad;border-color:#0172ad;color:#fff" href="theme-azure.html">Azure</a>
-				<a class="btn btn-sm" style="background:#c52f21;border-color:#c52f21;color:#fff" href="theme-red.html">Red</a>
-				<a class="btn btn-sm" style="background:#c72259;border-color:#c72259;color:#fff" href="theme-pink.html">Pink</a>
-				<a class="btn btn-sm" style="background:#c1208b;border-color:#c1208b;color:#fff" href="theme-fuchsia.html">Fuchsia</a>
-				<a class="btn btn-sm" style="background:#aa40bf;border-color:#aa40bf;color:#fff" href="theme-purple.html">Purple</a>
-				<a class="btn btn-sm" style="background:#8352c5;border-color:#8352c5;color:#fff" href="theme-violet.html">Violet</a>
-				<a class="btn btn-sm" style="background:#655cd6;border-color:#655cd6;color:#fff" href="theme-indigo.html">Indigo</a>
-				<a class="btn btn-sm" style="background:#2060df;border-color:#2060df;color:#fff" href="theme-blue.html">Blue</a>
-				<a class="btn btn-sm" style="background:#047878;border-color:#047878;color:#fff" href="theme-cyan.html">Cyan</a>
-				<a class="btn btn-sm" style="background:#007a50;border-color:#007a50;color:#fff" href="theme-jade.html">Jade</a>
-				<a class="btn btn-sm" style="background:#33790f;border-color:#33790f;color:#fff" href="theme-green.html">Green</a>
-				<a class="btn btn-sm" style="background:#577400;border-color:#577400;color:#fff" href="theme-lime.html">Lime</a>
-				<a class="btn btn-sm" style="background:#756b00;border-color:#756b00;color:#fff" href="theme-yellow.html">Yellow</a>
-				<a class="btn btn-sm" style="background:#876400;border-color:#876400;color:#fff" href="theme-amber.html">Amber</a>
-				<a class="btn btn-sm" style="background:#9c5900;border-color:#9c5900;color:#fff" href="theme-pumpkin.html">Pumpkin</a>
-				<a class="btn btn-sm" style="background:#bd3c13;border-color:#bd3c13;color:#fff" href="theme-orange.html">Orange</a>
-				<a class="btn btn-sm" style="background:#6e6a60;border-color:#6e6a60;color:#fff" href="theme-sand.html">Sand</a>
-				<a class="btn btn-sm" style="background:#6a6a6a;border-color:#6a6a6a;color:#fff" href="theme-grey.html">Grey</a>
-				<a class="btn btn-sm" style="background:#646b79;border-color:#646b79;color:#fff" href="theme-zinc.html">Zinc</a>
-				<a class="btn btn-sm" style="background:#5d6b89;border-color:#5d6b89;color:#fff" href="theme-slate.html">Slate</a>
+				<!-- @mu-themes -->
+				<a class="btn btn-sm" style="background:#007cbc;border-color:#007cbc;color:#fff" href="theme-azure.html">Azure</a>
+				<a class="btn btn-sm" style="background:#dd3727;border-color:#dd3727;color:#fff" href="theme-red.html">Red</a>
+				<a class="btn btn-sm" style="background:#e02865;border-color:#e02865;color:#fff" href="theme-pink.html">Pink</a>
+				<a class="btn btn-sm" style="background:#d8259c;border-color:#d8259c;color:#fff" href="theme-fuchsia.html">Fuchsia</a>
+				<a class="btn btn-sm" style="background:#b445ca;border-color:#b445ca;color:#fff" href="theme-purple.html">Purple</a>
+				<a class="btn btn-sm" style="background:#8650cc;border-color:#8650cc;color:#fff" href="theme-violet.html">Violet</a>
+				<a class="btn btn-sm" style="background:#5742d3;border-color:#5742d3;color:#fff" href="theme-indigo.html">Indigo</a>
+				<a class="btn btn-sm" style="background:#125ff5;border-color:#125ff5;color:#fff" href="theme-blue.html">Blue</a>
+				<a class="btn btn-sm" style="background:#18d8d8;border-color:#18d8d8;color:#000" href="theme-cyan.html">Cyan</a>
+				<a class="btn btn-sm" style="background:#0ee097;border-color:#0ee097;color:#000" href="theme-jade.html">Jade</a>
+				<a class="btn btn-sm" style="background:#65de2a;border-color:#65de2a;color:#000" href="theme-green.html">Green</a>
+				<a class="btn btn-sm" style="background:#a0d20b;border-color:#a0d20b;color:#000" href="theme-lime.html">Lime</a>
+				<a class="btn btn-sm" style="background:#ebd930;border-color:#ebd930;color:#000" href="theme-yellow.html">Yellow</a>
+				<a class="btn btn-sm" style="background:#eeb30b;border-color:#eeb30b;color:#000" href="theme-amber.html">Amber</a>
+				<a class="btn btn-sm" style="background:#ff9500;border-color:#ff9500;color:#000" href="theme-pumpkin.html">Pumpkin</a>
+				<a class="btn btn-sm" style="background:#d2471b;border-color:#d2471b;color:#fff" href="theme-orange.html">Orange</a>
+				<a class="btn btn-sm" style="background:#58554d;border-color:#58554d;color:#fff" href="theme-sand.html">Sand</a>
+				<a class="btn btn-sm" style="background:#555555;border-color:#555555;color:#fff" href="theme-grey.html">Grey</a>
+				<a class="btn btn-sm" style="background:#4c5569;border-color:#4c5569;color:#fff" href="theme-zinc.html">Zinc</a>
+				<a class="btn btn-sm" style="background:#43557e;border-color:#43557e;color:#fff" href="theme-slate.html">Slate</a>
+				<!-- /@mu-themes -->
 			</div>
 		</section>
 
@@ -53,6 +56,7 @@
 					<tr><td><a href="colors.html">Colors</a></td><td>11 color roles, swatches, variables, utility classes (<code>.c-*</code>, <code>.bg-*</code>, <code>.border-*</code>)</td></tr>
 					<tr><td><a href="typography.html">Typography</a></td><td>Headings, blockquote, lists, code, kbd, mark, inline text</td></tr>
 					<tr><td><a href="grid.html">Grid</a></td><td>12-column responsive grid system</td></tr>
+					<tr><td><a href="rtl.html">Right to left</a></td><td>Components mirrored by <code>dir="rtl"</code>, with a direction toggle</td></tr>
 				</tbody>
 			</table>
 			<p>Positioning utilities: <code>.sticky-top</code>, <code>.fixed-top</code>, <code>.fixed-bottom</code> — work on any element, with automatic <code>z-index</code> and <code>box-shadow</code> on navbars.</p>

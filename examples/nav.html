@@ -14,12 +14,15 @@
 		</hgroup>
 
 		<p><a href="index.html">&larr; Back to examples</a></p>
-		<p><button class="btn btn-sm btn-secondary" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">Toggle dark mode</button></p>
+		<p>
+			<button class="btn btn-sm btn-secondary" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">Toggle dark mode</button>
+			<button class="btn btn-sm btn-secondary" onclick="var h = document.documentElement, m = ['', 'compact', 'comfortable'], d = m[(m.indexOf(h.getAttribute('data-density') || '') + 1) % 3]; if (d) h.setAttribute('data-density', d); else h.removeAttribute('data-density'); this.textContent = 'Density: ' + (d || 'default')">Density: default</button>
+		</p>
 
 		<section>
 			<h2>Basic</h2>
 			<p>Brand on the left, links on the right. <code>.active</code> bolds the current page. Resize the window to see the burger.</p>
-			<nav style="background-color: var(--mu-secondary-background); border-radius: var(--mu-border-radius); padding: 0.5rem 1rem;">
+			<nav style="background-color: var(--mu-surface-color); border-radius: var(--mu-border-radius); padding: 0.5rem 1rem;">
 				<ul>
 					<li><strong>Brand</strong></li>
 				</ul>
@@ -35,35 +38,35 @@
 
 		<section>
 			<h2>Contrast links</h2>
-			<p>Using <code>.contrast</code> on links for stronger visibility.</p>
-			<nav style="background-color: var(--mu-secondary-background); border-radius: var(--mu-border-radius); padding: 0.5rem 1rem;">
+			<p>Using <code>.c-contrast</code> on links for stronger visibility.</p>
+			<nav style="background-color: var(--mu-surface-color); border-radius: var(--mu-border-radius); padding: 0.5rem 1rem;">
 				<ul>
 					<li><strong>Brand</strong></li>
 				</ul>
 				<input type="checkbox" id="nav-contrast" class="navbar-toggle" hidden>
 				<label for="nav-contrast" class="navbar-burger">☰</label>
 				<ul class="navbar-menu">
-					<li><a href="#" class="contrast">Home</a></li>
-					<li><a href="#" class="contrast">About</a></li>
-					<li><a href="#" class="contrast">Contact</a></li>
+					<li><a href="#" class="c-contrast">Home</a></li>
+					<li><a href="#" class="c-contrast">About</a></li>
+					<li><a href="#" class="c-contrast">Contact</a></li>
 				</ul>
 			</nav>
 		</section>
 
 		<section>
 			<h2>Secondary links</h2>
-			<p>Using <code>.secondary</code> on links for lighter styling.</p>
-			<nav style="background-color: var(--mu-secondary-background); border-radius: var(--mu-border-radius); padding: 0.5rem 1rem;">
+			<p>Using <code>.c-secondary</code> on links for lighter styling.</p>
+			<nav style="background-color: var(--mu-surface-color); border-radius: var(--mu-border-radius); padding: 0.5rem 1rem;">
 				<ul>
 					<li><strong>Brand</strong></li>
 				</ul>
 				<input type="checkbox" id="nav-secondary" class="navbar-toggle" hidden>
 				<label for="nav-secondary" class="navbar-burger">☰</label>
 				<ul class="navbar-menu">
-					<li><a href="#" class="secondary">Home</a></li>
-					<li><a href="#" class="secondary">About</a></li>
-					<li><a href="#" class="secondary">Services</a></li>
-					<li><a href="#" class="secondary">Contact</a></li>
+					<li><a href="#" class="c-secondary">Home</a></li>
+					<li><a href="#" class="c-secondary">About</a></li>
+					<li><a href="#" class="c-secondary">Services</a></li>
+					<li><a href="#" class="c-secondary">Contact</a></li>
 				</ul>
 			</nav>
 		</section>
@@ -71,7 +74,7 @@
 		<section>
 			<h2>With buttons</h2>
 			<p>Mixing links and buttons in the navigation.</p>
-			<nav style="background-color: var(--mu-secondary-background); border-radius: var(--mu-border-radius); padding: 0.5rem 1rem;">
+			<nav style="background-color: var(--mu-surface-color); border-radius: var(--mu-border-radius); padding: 0.5rem 1rem;">
 				<ul>
 					<li><strong>Brand</strong></li>
 				</ul>
@@ -87,7 +90,7 @@
 		<section>
 			<h2>With dropdown</h2>
 			<p>Integrating a <code>&lt;details class="dropdown"&gt;</code> inside the nav.</p>
-			<nav style="background-color: var(--mu-secondary-background); border-radius: var(--mu-border-radius); padding: 0.5rem 1rem;">
+			<nav style="background-color: var(--mu-surface-color); border-radius: var(--mu-border-radius); padding: 0.5rem 1rem;">
 				<ul>
 					<li><strong>Brand</strong></li>
 				</ul>
@@ -112,13 +115,13 @@
 		<section>
 			<h2>Vertical (aside)</h2>
 			<p>Stacked navigation inside an <code>&lt;aside&gt;</code>.</p>
-			<aside style="background-color: var(--mu-secondary-background); border-radius: var(--mu-border-radius); padding: 0.5rem 1rem;">
+			<aside style="background-color: var(--mu-surface-color); border-radius: var(--mu-border-radius); padding: 0.5rem 1rem;">
 				<nav>
 					<ul>
 						<li><a href="#">Dashboard</a></li>
 						<li><a href="#">Users</a></li>
-						<li><a href="#" class="secondary">Settings</a></li>
-						<li><a href="#" class="secondary">Help</a></li>
+						<li><a href="#" class="c-secondary">Settings</a></li>
+						<li><a href="#" class="c-secondary">Help</a></li>
 					</ul>
 				</nav>
 			</aside>
@@ -192,7 +195,7 @@
 		<section>
 			<h2>Active link</h2>
 			<p>Add <code>.active</code> to bold the current page link.</p>
-			<nav style="background-color: var(--mu-secondary-background); border-radius: var(--mu-border-radius); padding: 0.5rem 1rem;">
+			<nav style="background-color: var(--mu-surface-color); border-radius: var(--mu-border-radius); padding: 0.5rem 1rem;">
 				<ul>
 					<li><strong>Brand</strong></li>
 				</ul>
@@ -209,7 +212,7 @@
 		<section>
 			<h2>Sticky top</h2>
 			<p>Add <code>.sticky-top</code> to make the nav stick when scrolling. On a nav, a <code>z-index</code> and <code>box-shadow</code> are added automatically.</p>
-			<nav class="sticky-top" style="background-color: var(--mu-secondary-background); border-radius: var(--mu-border-radius); padding: 0.5rem 1rem;">
+			<nav class="sticky-top" style="background-color: var(--mu-surface-color); border-radius: var(--mu-border-radius); padding: 0.5rem 1rem;">
 				<ul>
 					<li><strong>Sticky</strong></li>
 				</ul>

@@ -76,10 +76,10 @@ Combine shapes to build skeleton layouts that mirror real content:
 | Class | Description |
 |-------|-------------|
 | `.skeleton` | Base class (background, shimmer animation, transparent text) |
-| `.skeleton-text` | Text line — `height: 1em`, last child at 75% width |
-| `.skeleton-title` | Title block — `height: 1.5rem`, `width: 50%` |
-| `.skeleton-avatar` | Circle — `3rem × 3rem`, `border-radius: 50%` |
-| `.skeleton-image` | Image rectangle — `height: 12rem`, `border-radius: 0.5rem` |
+| `.skeleton-text` | Text line: `height: 1em`, last child at 75% width |
+| `.skeleton-title` | Title block: `height: 1.5rem`, `width: 50%` |
+| `.skeleton-avatar` | Circle: `3rem × 3rem`, `border-radius: 50%` |
+| `.skeleton-image` | Image rectangle: `height: 12rem`, bottom margin `var(--mu-spacing)` |
 
 ---
 
@@ -87,9 +87,10 @@ Combine shapes to build skeleton layouts that mirror real content:
 
 | Property | Value |
 |----------|-------|
-| Background | `var(--mu-secondary-background)` |
-| Animation | `mu-shimmer` — 1.5s ease-in-out infinite |
-| Border radius (base) | `0.25rem` |
+| Background | `var(--mu-surface-color)` |
+| Animation | `mu-shimmer`, 1.5s ease-in-out infinite |
+| Border radius | `var(--mu-border-radius)` (circle for the avatar) |
+| Shimmer | A band of the page background (`--mu-background-color`): lighter than the placeholder in light mode, darker in dark mode |
 | Text line height | `1em` |
 | Text line spacing | `0.5rem` |
 | Title height | `1.5rem` |
@@ -101,11 +102,11 @@ Combine shapes to build skeleton layouts that mirror real content:
 ## Accessibility
 
 - Skeleton elements use `pointer-events: none` and `user-select: none` to prevent interaction.
-- Text content inside `.skeleton` is hidden via `color: transparent` — screen readers will still read it if present, which can serve as a loading message.
-- The transition from skeleton to real content is the application's JS responsibility — µCSS provides only the CSS styling and animation.
+- Text content inside `.skeleton` is hidden via `color: transparent`; screen readers will still read it if present, which can serve as a loading message.
+- The transition from skeleton to real content is the application's JS responsibility; µCSS provides only the CSS styling and animation.
 
 ---
 
-> See also : [µLoading](mu.loading.md) · [µSpinner](mu.spinner.md)
+> See also: [µLoading](mu.loading.md) · [µSpinner](mu.spinner.md)
 
 → [See example](../examples/skeleton.html)

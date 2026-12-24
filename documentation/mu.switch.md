@@ -19,7 +19,7 @@ A switch is a standard `<input type="checkbox">` with the `role="switch"` attrib
 
 ## Basic switch
 
-Use `checked` to set the initial state.
+Use `checked` to set the initial state. The track is `--mu-switch-background-color` when off and `--mu-switch-checked-background-color` (the solid primary color) when on; the thumb is `--mu-switch-color`.
 
 ```html
 <label>
@@ -36,7 +36,7 @@ Use `checked` to set the initial state.
 
 ## Disabled state
 
-Add the `disabled` attribute to prevent interaction. The switch renders in a muted style.
+Add the `disabled` attribute to prevent interaction. The switch is shown at 65% opacity (`--mu-form-element-disabled-opacity`).
 
 ```html
 <label>
@@ -66,10 +66,10 @@ Use `aria-invalid` to indicate valid or invalid states visually.
 </label>
 ```
 
-| `aria-invalid` value | Visual feedback                |
-|----------------------|--------------------------------|
-| `"false"`            | Green/success indicator        |
-| `"true"`             | Red/error indicator            |
+| `aria-invalid` value | Visual feedback |
+|---|---|
+| `"false"` | Success color on the border, and on the track when on |
+| `"true"` | Error color on the border, and on the track when on |
 
 ---
 
@@ -107,6 +107,6 @@ Switches work well inside cards (`<article>`) for settings or preference panels.
 
 ---
 
-> See also : [µCheckbox & Radio](mu.checkbox-radio.md) · [µForms](mu.forms.md)
+> See also: [µCheckbox & Radio](mu.checkbox-radio.md) · [µForms](mu.forms.md)
 
 → [See example](../examples/switch.html)

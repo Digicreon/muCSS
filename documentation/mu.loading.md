@@ -18,12 +18,12 @@ Remove the loading state by setting `aria-busy="false"` or removing the attribut
 
 ## Button loading
 
-Apply `aria-busy="true"` on `<button>` elements to show a spinner alongside the button text. This works with all button variants.
+Apply `aria-busy="true"` on `<button>` elements to show a spinner alongside the button text. This works with all button classes; on a solid button, the spinner takes the inverse color of the role.
 
 ```html
 <button aria-busy="true">Please wait...</button>
-<button aria-busy="true" class="secondary">Loading</button>
-<button aria-busy="true" class="contrast">Processing</button>
+<button aria-busy="true" class="btn-secondary">Loading</button>
+<button aria-busy="true" class="btn-outline btn-contrast">Processing</button>
 ```
 
 ---
@@ -80,11 +80,15 @@ Use JavaScript to toggle the `aria-busy` attribute on any element to control the
 | Element       | Behavior                                      |
 |---------------|-----------------------------------------------|
 | `<button>`    | Spinner displayed inline before the text      |
-| `<div>`       | Centered block-level spinner                  |
-| `<article>`   | Spinner overlays the card content             |
+| `<div>`       | Centered spinner when the element is empty    |
+| `<article>`   | Spinner displayed above the card content      |
 | `<p>`         | Spinner displayed inline with text            |
 
-Any element that accepts `aria-busy` can display the loading indicator.
+Any element that accepts `aria-busy` can display the loading indicator, except `<input>`, `<select>`, `<textarea>`, `<form>` and `<html>`.
+
+- A busy button or link (`<button>`, `.btn`, `[role=button]`, `<a>`) ignores clicks (`pointer-events: none`), and its indicator takes the text color of the button.
+- On an element that has a [tooltip](mu.tooltip.md), the indicator takes the place of the tooltip (both use `::before`).
+- In right to left (`dir="rtl"`), the indicator is on the right of the text.
 
 ---
 
@@ -96,6 +100,6 @@ Any element that accepts `aria-busy` can display the loading indicator.
 
 ---
 
-> See also : [µSpinner](mu.spinner.md) · [µSkeleton](mu.skeleton.md)
+> See also: [µSpinner](mu.spinner.md) · [µSkeleton](mu.skeleton.md)
 
 → [See example](../examples/loading.html)

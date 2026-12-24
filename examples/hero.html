@@ -14,14 +14,17 @@
 		</hgroup>
 
 		<p><a href="index.html">&larr; Back to examples</a></p>
-		<p><button class="btn btn-sm btn-secondary" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">Toggle dark mode</button></p>
+		<p>
+			<button class="btn btn-sm btn-secondary" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">Toggle dark mode</button>
+			<button class="btn btn-sm btn-secondary" onclick="var h = document.documentElement, m = ['', 'compact', 'comfortable'], d = m[(m.indexOf(h.getAttribute('data-density') || '') + 1) % 3]; if (d) h.setAttribute('data-density', d); else h.removeAttribute('data-density'); this.textContent = 'Density: ' + (d || 'default')">Density: default</button>
+		</p>
 	</main>
 
 	<!-- Full hero (primary) -->
 	<section class="hero hero-primary">
 		<div class="container">
 			<h1>µCSS Framework</h1>
-			<p class="hero-tagline">Lightweight CSS framework built on PicoCSS</p>
+			<p class="hero-tagline">Lightweight CSS framework, no dependency</p>
 			<p class="hero-subtitle">20 themes, 14 components, dark mode, zero JavaScript</p>
 			<div class="hero-badges">
 				<span class="badge badge-pill">~15 KB gzipped</span>

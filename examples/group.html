@@ -14,7 +14,10 @@
 		</hgroup>
 
 		<p><a href="index.html">&larr; Back to examples</a></p>
-		<p><button class="btn btn-sm btn-secondary" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">Toggle dark mode</button></p>
+		<p>
+			<button class="btn btn-sm btn-secondary" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">Toggle dark mode</button>
+			<button class="btn btn-sm btn-secondary" onclick="var h = document.documentElement, m = ['', 'compact', 'comfortable'], d = m[(m.indexOf(h.getAttribute('data-density') || '') + 1) % 3]; if (d) h.setAttribute('data-density', d); else h.removeAttribute('data-density'); this.textContent = 'Density: ' + (d || 'default')">Density: default</button>
+		</p>
 
 		<section>
 			<h2>Button group</h2>
@@ -57,9 +60,9 @@
 		<section>
 			<h2>Outline button group</h2>
 			<div role="group">
-				<button class="outline">Day</button>
-				<button class="outline">Week</button>
-				<button class="outline">Month</button>
+				<button class="btn-outline">Day</button>
+				<button class="btn-outline">Week</button>
+				<button class="btn-outline">Month</button>
 			</div>
 		</section>
 	</main>

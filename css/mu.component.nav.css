@@ -1,21 +1,163 @@
 /*
- * µCSS Component: Nav (burger menu)
+ * µCSS: Navigation (nav, aside, burger menu)
  *
- * Checkbox hack for CSS-only responsive nav toggle.
- * Mobile (< 640px): ☰ label toggles a dropdown menu.
- * Desktop (≥ 640px): burger hidden, links displayed inline via PicoCSS nav flex.
- *
- * HTML pattern:
- *   <nav>
- *     <ul><li><strong>Brand</strong></li></ul>
- *     <input type="checkbox" id="ID" class="navbar-toggle" hidden>
- *     <label for="ID" class="navbar-burger">☰</label>
- *     <ul class="navbar-menu">
- *       <li><a href="#">Link</a></li>
- *     </ul>
- *   </nav>
+ * Portions derived from Pico CSS v2.1.1 (https://picocss.com)
+ * Copyright 2019-2025 Pico CSS - Licensed under MIT
  */
 
+/**
+ * Nav
+ */
+/* Space before each item: keeps the list semantics for VoiceOver */
+nav li::before {
+	content: " ";
+}
+
+nav,
+nav ul {
+	display: flex;
+}
+
+nav {
+	justify-content: space-between;
+	overflow: visible;
+}
+nav ol,
+nav ul {
+	align-items: center;
+	margin-bottom: 0;
+	padding: 0;
+	list-style: none;
+}
+nav ol:first-of-type,
+nav ul:first-of-type {
+	margin-left: calc(var(--mu-nav-element-spacing-horizontal) * -1);
+}
+nav ol:last-of-type,
+nav ul:last-of-type {
+	margin-right: calc(var(--mu-nav-element-spacing-horizontal) * -1);
+}
+[dir=rtl] nav ol:first-of-type,
+[dir=rtl] nav ul:first-of-type {
+	margin-right: calc(var(--mu-nav-element-spacing-horizontal) * -1);
+	margin-left: 0;
+}
+[dir=rtl] nav ol:last-of-type,
+[dir=rtl] nav ul:last-of-type {
+	margin-right: 0;
+	margin-left: calc(var(--mu-nav-element-spacing-horizontal) * -1);
+}
+[dir=rtl] nav ol:first-of-type:last-of-type,
+[dir=rtl] nav ul:first-of-type:last-of-type {
+	margin-right: calc(var(--mu-nav-element-spacing-horizontal) * -1);
+}
+nav li {
+	display: inline-block;
+	margin: 0;
+	padding: var(--mu-nav-element-spacing-vertical) var(--mu-nav-element-spacing-horizontal);
+}
+/* @mu-comfort: :where() keeps the specificity low, for the components placed in a nav; see the fallback */
+nav li :where(a, [role=link]) {
+	display: inline-block;
+	margin: calc(var(--mu-nav-link-spacing-vertical) * -1) calc(var(--mu-nav-link-spacing-horizontal) * -1);
+	padding: var(--mu-nav-link-spacing-vertical) var(--mu-nav-link-spacing-horizontal);
+	border-radius: var(--mu-border-radius);
+}
+@supports not (accent-color: red) {
+	nav li a,
+	nav li [role=link] {
+		display: inline-block;
+		margin: calc(var(--mu-nav-link-spacing-vertical) * -1) calc(var(--mu-nav-link-spacing-horizontal) * -1);
+		padding: var(--mu-nav-link-spacing-vertical) var(--mu-nav-link-spacing-horizontal);
+		border-radius: var(--mu-border-radius);
+	}
+}
+nav li a:not(:hover),
+nav li [role=link]:not(:hover) {
+	text-decoration: none;
+}
+nav li button,
+nav li [role=button],
+nav li [type=button],
+nav li input,
+nav li input[type=submit],
+nav li input[type=reset],
+nav li select {
+	height: auto;
+	margin-right: inherit;
+	margin-bottom: 0;
+	margin-left: inherit;
+	padding: calc(var(--mu-nav-link-spacing-vertical) - var(--mu-border-width) * 2) var(--mu-nav-link-spacing-horizontal);
+}
+/* These fields keep their own layout */
+nav li [type=checkbox],
+nav li [type=radio] {
+	margin-left: 0;
+}
+nav li [type=range] {
+	margin: 0 0 var(--mu-spacing);
+}
+nav li [type=file] {
+	margin-right: 0;
+	margin-bottom: var(--mu-spacing);
+	height: calc(1rem * var(--mu-line-height) + var(--mu-form-element-spacing-vertical) * 2 + var(--mu-border-width) * 2);
+}
+nav[aria-label=breadcrumb] {
+	align-items: center;
+	justify-content: start;
+}
+nav[aria-label=breadcrumb] ul li:not(:first-child) {
+	margin-left: var(--mu-nav-link-spacing-horizontal);
+}
+[dir=rtl] nav[aria-label=breadcrumb] ul li:not(:first-child) {
+	margin-right: var(--mu-nav-link-spacing-horizontal);
+	margin-left: 0;
+}
+nav[aria-label=breadcrumb] ul li a {
+	margin: calc(var(--mu-nav-link-spacing-vertical) * -1) 0;
+	margin-left: calc(var(--mu-nav-link-spacing-horizontal) * -1);
+}
+[dir=rtl] nav[aria-label=breadcrumb] ul li a {
+	margin-right: calc(var(--mu-nav-link-spacing-horizontal) * -1);
+	margin-left: 0;
+}
+nav[aria-label=breadcrumb] ul li:not(:last-child)::after {
+	display: inline-block;
+	position: absolute;
+	width: calc(var(--mu-nav-link-spacing-horizontal) * 4);
+	margin: 0 calc(var(--mu-nav-link-spacing-horizontal) * -1);
+	content: var(--mu-nav-breadcrumb-divider);
+	color: var(--mu-muted-color);
+	text-align: center;
+	text-decoration: none;
+	white-space: nowrap;
+}
+nav[aria-label=breadcrumb] a[aria-current]:not([aria-current=false]) {
+	background-color: transparent;
+	color: inherit;
+	text-decoration: none;
+	pointer-events: none;
+}
+
+aside nav,
+aside ol,
+aside ul,
+aside li {
+	display: block;
+}
+aside li {
+	padding: calc(var(--mu-nav-element-spacing-vertical) * 0.5) var(--mu-nav-element-spacing-horizontal);
+}
+aside li a {
+	display: block;
+}
+aside li [role=button] {
+	margin: inherit;
+}
+
+/**
+ * Navigation bar: burger menu, colored bars, active link
+ */
 /* Always hide the checkbox */
 nav > .navbar-toggle {
 	display: none;
@@ -31,64 +173,78 @@ nav > .navbar-burger {
 	padding: 0.25rem 0.5rem;
 }
 
-/* Remove underline on all nav links (overrides PicoCSS hover underline) */
+/* Remove underline on all nav links (including on hover) */
 nav a {
 	text-decoration: none;
 }
 
-/* Gradient background on colored navbars (same as hero) — works on nav or its parent (e.g. header) */
-:is(nav, :has(> nav)):is(.bg-primary, .bg-secondary, .bg-tertiary, .bg-contrast,
-.bg-accent, .bg-success, .bg-info, .bg-warning,
-.bg-error, .bg-pop, .bg-spark) {
-	background: linear-gradient(135deg, color-mix(in oklch, var(--nav-bg) 80%, #000) 0%, color-mix(in oklch, var(--nav-bg) 50%, #000) 100%);
+/* Gradient on colored navbars (same as hero), over the solid background of .bg-* */
+nav.bg-primary   { background-image: var(--mu-primary-gradient); }
+nav.bg-secondary { background-image: var(--mu-secondary-gradient); }
+nav.bg-tertiary  { background-image: var(--mu-tertiary-gradient); }
+nav.bg-contrast  { background-image: var(--mu-contrast-gradient); }
+nav.bg-accent    { background-image: var(--mu-accent-gradient); }
+nav.bg-success   { background-image: var(--mu-success-gradient); }
+nav.bg-info      { background-image: var(--mu-info-gradient); }
+nav.bg-warning   { background-image: var(--mu-warning-gradient); }
+nav.bg-error     { background-image: var(--mu-error-gradient); }
+nav.bg-pop       { background-image: var(--mu-pop-gradient); }
+nav.bg-spark     { background-image: var(--mu-spark-gradient); }
+/* Same gradient on the parent of a navbar (e.g. header) */
+@supports selector(:has(a)) {
+	.bg-primary:has(> nav)   { background-image: var(--mu-primary-gradient); }
+	.bg-secondary:has(> nav) { background-image: var(--mu-secondary-gradient); }
+	.bg-tertiary:has(> nav)  { background-image: var(--mu-tertiary-gradient); }
+	.bg-contrast:has(> nav)  { background-image: var(--mu-contrast-gradient); }
+	.bg-accent:has(> nav)    { background-image: var(--mu-accent-gradient); }
+	.bg-success:has(> nav)   { background-image: var(--mu-success-gradient); }
+	.bg-info:has(> nav)      { background-image: var(--mu-info-gradient); }
+	.bg-warning:has(> nav)   { background-image: var(--mu-warning-gradient); }
+	.bg-error:has(> nav)     { background-image: var(--mu-error-gradient); }
+	.bg-pop:has(> nav)       { background-image: var(--mu-pop-gradient); }
+	.bg-spark:has(> nav)     { background-image: var(--mu-spark-gradient); }
 }
-:is(nav, :has(> nav)).bg-primary   { --nav-bg: var(--mu-primary); }
-:is(nav, :has(> nav)).bg-secondary { --nav-bg: var(--mu-secondary); }
-:is(nav, :has(> nav)).bg-tertiary  { --nav-bg: var(--mu-tertiary); }
-:is(nav, :has(> nav)).bg-contrast  { --nav-bg: var(--mu-contrast); }
-:is(nav, :has(> nav)).bg-accent    { --nav-bg: var(--mu-accent); }
-:is(nav, :has(> nav)).bg-success   { --nav-bg: var(--mu-success); }
-:is(nav, :has(> nav)).bg-info      { --nav-bg: var(--mu-info); }
-:is(nav, :has(> nav)).bg-warning   { --nav-bg: var(--mu-warning); }
-:is(nav, :has(> nav)).bg-error     { --nav-bg: var(--mu-error); }
-:is(nav, :has(> nav)).bg-pop       { --nav-bg: var(--mu-pop); }
-:is(nav, :has(> nav)).bg-spark     { --nav-bg: var(--mu-spark); }
 
 /*
- * Remove PicoCSS body > header padding when <header> is used solely as a
+ * Remove the body > header padding when <header> is used solely as a
  * full-width colored wrapper around <nav> (e.g. <header class="bg-primary"><nav class="container">).
- * PicoCSS adds padding-block to body > header for structural headers with text content;
+ * body > header has padding-block to body > header for structural headers with text content;
  * when the only child is a <nav>, that padding creates unwanted extra height.
  */
+/* @mu-comfort */
 body > header:has(> nav:only-child) {
-	padding-block: 0;
+	padding-top: 0;
+	padding-bottom: 0;
 }
 
-/* Remove heading margin inside nav (PicoCSS headings have margin-bottom by default) */
-nav :is(h1, h2, h3, h4, h5, h6) {
+/* Remove heading margin inside nav (headings have margin-bottom by default) */
+nav h1,
+nav h2,
+nav h3,
+nav h4,
+nav h5,
+nav h6 {
 	margin-bottom: 0;
 }
 
-/*
- * PicoCSS bugfix: Safari 18.2+ truncates dropdown text (picocss/pico#634, picocss/pico#664).
- * PicoCSS uses float:left + zero-width space on nav li::before for VoiceOver list semantics;
- * Safari 18.2 miscalculates text layout with that float, causing truncation.
- * Fix: remove the float and use a regular space instead. — remove when fixed upstream
- */
-:where(nav li)::before {
-	float: none;
-	content: " ";
-}
-
-/* PicoCSS bugfix: nav dropdown full-width on Firefox (picocss/pico#701) — remove when fixed upstream */
-nav details.dropdown {
-	display: inline-block;
-}
-
 /* Dropdown summary inside a colored navbar: blend with the background instead of looking like a form input */
-:is(nav, :has(> nav)):is(.bg-primary, .bg-secondary, .bg-tertiary, .bg-contrast,
-.bg-accent, .bg-success, .bg-info, .bg-warning,
-.bg-error, .bg-pop, .bg-spark) details.dropdown > summary:not([role]) {
+nav.bg-primary details.dropdown > summary:not([role]),
+nav.bg-secondary details.dropdown > summary:not([role]),
+nav.bg-tertiary details.dropdown > summary:not([role]),
+nav.bg-contrast details.dropdown > summary:not([role]),
+nav.bg-accent details.dropdown > summary:not([role]),
+nav.bg-success details.dropdown > summary:not([role]),
+nav.bg-info details.dropdown > summary:not([role]),
+nav.bg-warning details.dropdown > summary:not([role]),
+nav.bg-error details.dropdown > summary:not([role]),
+nav.bg-pop details.dropdown > summary:not([role]),
+nav.bg-spark details.dropdown > summary:not([role]) {
+	background-color: transparent;
+	border-color: transparent;
+	color: inherit;
+}
+/* @mu-comfort: same, when the color is on the parent of the nav */
+:has(> nav):is(.bg-primary, .bg-secondary, .bg-tertiary, .bg-contrast, .bg-accent, .bg-success, .bg-info, .bg-warning, .bg-error, .bg-pop, .bg-spark) details.dropdown > summary:not([role]) {
 	background-color: transparent;
 	border-color: transparent;
 	color: inherit;
@@ -100,14 +256,17 @@ nav .active {
 }
 
 /* Sticky/fixed nav: elevate above content */
-nav:is(.sticky-top, .fixed-top, .fixed-bottom) {
+nav.sticky-top,
+nav.fixed-top,
+nav.fixed-bottom {
 	z-index: 100;
 	box-shadow: var(--mu-box-shadow);
 }
 
 /* Mobile */
 @media (max-width: 639px) {
-	nav:has(> .navbar-burger) {
+	/* Containing block of the menu; .sticky-top and .fixed-* keep their own position */
+	nav {
 		position: relative;
 	}
 	nav > .navbar-burger {
@@ -122,7 +281,6 @@ nav:is(.sticky-top, .fixed-top, .fixed-bottom) {
 		right: 0;
 		flex-direction: column;
 		align-items: stretch;
-		min-width: fit-content;
 		margin: 0;
 		padding: 0;
 		border: var(--mu-border-width) solid var(--mu-dropdown-border-color);
@@ -133,11 +291,20 @@ nav:is(.sticky-top, .fixed-top, .fixed-bottom) {
 		white-space: nowrap;
 		list-style: none;
 	}
+	[dir=rtl] nav > .navbar-menu {
+		right: auto;
+		left: 0;
+	}
+	/* @mu-comfort: the menu is at least as wide as its items */
+	nav > .navbar-menu {
+		min-width: -moz-fit-content;
+		min-width: fit-content;
+	}
 	/* Show menu when checkbox is checked */
 	nav > .navbar-toggle:checked ~ .navbar-menu {
 		display: flex;
 	}
-	/* Dropdown item styling (mirrors PicoCSS dropdown) */
+	/* Dropdown item styling (mirrors the dropdown menu) */
 	nav > .navbar-menu > li {
 		width: 100%;
 		margin: 0;

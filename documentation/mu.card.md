@@ -50,15 +50,15 @@ Without a color class, `<article>` renders with the standard card styling:
 | `.card-secondary` | Secondary  | `--mu-secondary-background` |
 | `.card-tertiary`  | Tertiary   | `--mu-tertiary-background`  |
 | `.card-contrast`  | Contrast   | `--mu-contrast-background`  |
+| `.card-spark`     | Spark      | `--mu-spark-background`     |
 | `.card-accent`    | Accent     | `--mu-accent-background`    |
+| `.card-pop`       | Pop        | `--mu-pop-background`       |
 | `.card-success`   | Success    | `--mu-success-background`   |
 | `.card-info`      | Info       | `--mu-info-background`      |
 | `.card-warning`   | Warning    | `--mu-warning-background`   |
 | `.card-error`     | Error      | `--mu-error-background`     |
-| `.card-pop`       | Pop        | `--mu-pop-background`       |
-| `.card-spark`     | Spark      | `--mu-spark-background`     |
 
-### All 11 variants example
+### Several variants
 
 ```html
 <div class="row">
@@ -97,25 +97,17 @@ Without a color class, `<article>` renders with the standard card styling:
 
 ## Visual structure
 
-Colored cards (`article[class*="card-"]`) apply the following styles:
+A card (`<article>`) has a 1px border (`--mu-card-border-color`), a light shadow (`--mu-card-box-shadow`) and the radius of every box (`--mu-border-radius`). Its padding is `--mu-block-spacing-vertical` / `-horizontal` (`1.25rem` by default, `1rem` in the compact and comfortable [density modes](mu.density.md)). The `<header>` and `<footer>` span the full width of the card, on a slightly shaded background (`--mu-card-sectioning-background-color`), with a separator line.
 
-- **Background**: the card's light background tint.
-- **Header/footer background**: a `color-mix()` blend of 12% card color into the card background, creating a subtle shading difference.
-- **Header border-bottom / footer border-top**: `color-mix()` blend of 20% card color, providing a gentle separator.
+Colored cards apply the colors computed by the theme for their role:
 
----
+| Part | Variable |
+|------|----------|
+| Background | `--mu-{role}-background` (light tint) |
+| Header and footer background | `--mu-{role}-background-strong` (stronger tint) |
+| Border and separators | `--mu-{role}-separator` |
 
-## Implementation note
-
-µCard includes one global fix:
-
-```css
-article > *:last-child:not(header):not(footer) {
-	margin-bottom: 0;
-}
-```
-
-This removes the bottom margin on the last content element inside a card (e.g., a `<p>` tag), preventing unwanted spacing before the card's bottom edge or footer. This is necessary because the base styles apply default margins to `<p>` elements.
+The last content element of a card (e.g. a `<p>`) has no bottom margin, so the space before the bottom edge or the footer is only the card padding.
 
 ---
 
@@ -133,19 +125,19 @@ This removes the bottom margin on the last content element inside a card (e.g., 
 | `.card-warning`   | Warning color variant                            |
 | `.card-error`     | Error color variant                              |
 | `.card-pop`       | Pop color variant (lighter accent)               |
-| `.card-spark`     | Spark color variant (lighter contrast)            |
+| `.card-spark`     | Spark color variant (lighter contrast)           |
 
 ---
 
 ## Accessibility
 
-- The `<article>` element is a semantic landmark — screen readers announce it as an article.
-- Always include a heading (`<h2>`–`<h6>`) inside the card for screen reader navigation.
+- The `<article>` element is a semantic landmark: screen readers announce it as an article.
+- Always include a heading (`<h2>` to `<h6>`) inside the card for screen reader navigation.
 - Card `<header>` and `<footer>` are announced as part of the article structure.
 - For clickable cards, make the heading link the primary interactive element rather than wrapping the entire card in `<a>`.
 
 ---
 
-> See also : [µGrid](mu.grid.md) · [µHero](mu.hero.md)
+> See also: [µGrid](mu.grid.md) · [µHero](mu.hero.md)
 
 → [See example](../examples/card.html)

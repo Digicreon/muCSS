@@ -12,12 +12,7 @@ Add the `data-tooltip` attribute to any HTML element to display a tooltip on hov
 <span data-tooltip="This is a tooltip">Hover me</span>
 ```
 
-For a clear visual rendering on inline text, you can add an underline style:
-
-```html
-<span data-tooltip="This is a tooltip"
-      style="text-decoration: underline dotted; cursor: help;">this text</span>
-```
+An element with a tooltip that is not a link, a button or a field gets a dotted bottom border and a "help" cursor, so that the reader knows there is something to hover.
 
 ---
 
@@ -26,7 +21,7 @@ For a clear visual rendering on inline text, you can add an underline style:
 The `data-placement` attribute controls the tooltip position. Four positions are available:
 
 | Value | Position |
-|-------|----------|
+|---|---|
 | `top` | Above (default) |
 | `bottom` | Below |
 | `left` | To the left |
@@ -46,8 +41,8 @@ The `data-placement` attribute controls the tooltip position. Four positions are
 Tooltips work on buttons to provide additional context about the action.
 
 ```html
-<button class="btn btn-primary" data-tooltip="Save your changes">Save</button>
-<button class="btn btn-outline btn-error"
+<button data-tooltip="Save your changes">Save</button>
+<button class="btn-outline btn-error"
         data-tooltip="This action cannot be undone"
         data-placement="bottom">Delete</button>
 ```
@@ -68,13 +63,11 @@ data-placement="bottom">documentation</a>.</p>
 
 ## On form fields
 
-Tooltips can be placed on form elements to guide the user.
+Tooltips can guide the user in a form. Browsers do not draw the `::before` and `::after` pseudo-elements of an `<input>`, so put the tooltip on an element next to the field, such as a help marker in its label:
 
 ```html
-<label>Username
-    <input type="text"
-           data-tooltip="Must be 3-20 characters"
-           placeholder="Enter username">
+<label>Username <span data-tooltip="Must be 3-20 characters">(?)</span>
+    <input type="text" placeholder="Enter username">
 </label>
 ```
 
@@ -90,10 +83,18 @@ Long tooltip text wraps automatically (max-width: 20rem). You can also force exp
 
 ---
 
+## Appearance
+
+- The tooltip uses the inverted surface of the theme (`--mu-inverted-background`, `--mu-inverted-color`): dark in light mode, light in dark mode, readable whatever the theme colors. Set `--mu-tooltip-background-color` and `--mu-tooltip-color` to give the tooltips other colors.
+- An element with `data-tooltip` is displayed as `inline-block`, so that the tooltip is placed correctly in every browser.
+- A busy element (`aria-busy="true"`) shows its loading indicator instead of its tooltip (both use `::before`).
+
+---
+
 ## Attribute summary
 
 | Attribute | Required | Description |
-|-----------|----------|-------------|
+|---|---|---|
 | `data-tooltip` | Yes | Text displayed in the tooltip |
 | `data-placement` | No | Position: `top` (default), `bottom`, `left`, `right` |
 
@@ -105,6 +106,8 @@ Long tooltip text wraps automatically (max-width: 20rem). You can also force exp
 - The `data-tooltip` content is read by assistive technologies.
 - Avoid placing essential information only in a tooltip; the content should remain understandable without hover interaction.
 
-> See also : [µLink](mu.link.md)
+---
 
-> [See example](../examples/tooltip.html)
+> See also: [µLink](mu.link.md)
+
+→ [See example](../examples/tooltip.html)

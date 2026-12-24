@@ -5,7 +5,11 @@
 	<meta name="viewport" content="width=device-width, initial-scale=1">
 	<title>µCSS — Theme: Indigo</title>
 	<link rel="stylesheet" href="../dist/mu.indigo.css">
-	<style>.demo-grid [class*="col-"] > div { background: var(--mu-primary-background); color: var(--mu-primary); padding: 0.5rem; text-align: center; border-radius: 0.25rem; font-size: 0.875rem; }</style>
+	<style>
+		.demo-grid [class*="col-"] > div { background: var(--mu-primary-background); color: var(--mu-primary); padding: 0.5rem; text-align: center; border-radius: 0.25rem; font-size: 0.875rem; }
+		.swatch { display: inline-block; min-width: 2.5rem; margin-right: 0.25rem; padding: 0 0.5rem; border: 1px solid var(--mu-muted-border-color); border-radius: 0.25rem; text-align: center; }
+		.swatch + small { white-space: nowrap; }
+	</style>
 </head>
 <body>
 	<main class="container">
@@ -17,7 +21,107 @@
 		<p>
 			<a href="index.html">&larr; Back to examples</a>&nbsp;&nbsp;
 			<button class="btn btn-sm btn-secondary" onclick="document.documentElement.dataset.theme = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'">Toggle dark mode</button>
+			<button class="btn btn-sm btn-secondary" onclick="var h = document.documentElement, m = ['', 'compact', 'comfortable'], d = m[(m.indexOf(h.getAttribute('data-density') || '') + 1) % 3]; if (d) h.setAttribute('data-density', d); else h.removeAttribute('data-density'); this.textContent = 'Density: ' + (d || 'default')">Density: default</button>
 		</p>
+
+		<!-- Colors -->
+		<section>
+			<h2>Colors</h2>
+			<p>Text, fill (solid background) and tint (light background) of each role. Hex values: light mode / dark mode.</p>
+			<div class="overflow-auto">
+				<table>
+					<thead>
+						<tr><th scope="col">Role</th><th scope="col">From</th><th scope="col">Text</th><th scope="col">Fill</th><th scope="col">Tint</th></tr>
+					</thead>
+					<tbody>
+						<tr>
+							<th scope="row">primary</th>
+							<td>indigo</td>
+							<td><span class="swatch" style="color: var(--mu-primary)">Aa</span><small>#5f51d6 / #8080e0</small></td>
+							<td><span class="swatch" style="background: var(--mu-primary-fill); color: var(--mu-primary-inverse)">Aa</span><small>#5742d3</small></td>
+							<td><span class="swatch" style="background: var(--mu-primary-background); color: var(--mu-primary)">Aa</span><small>#e0e2f5 / #211a55</small></td>
+						</tr>
+						<tr>
+							<th scope="row">secondary</th>
+							<td>indigo (muted)</td>
+							<td><span class="swatch" style="color: var(--mu-secondary)">Aa</span><small>#5f6197 / #8688b1</small></td>
+							<td><span class="swatch" style="background: var(--mu-secondary-fill); color: var(--mu-secondary-inverse)">Aa</span><small>#5a5a93</small></td>
+							<td><span class="swatch" style="background: var(--mu-secondary-background); color: var(--mu-secondary)">Aa</span><small>#e2e3eb / #22233a</small></td>
+						</tr>
+						<tr>
+							<th scope="row">tertiary</th>
+							<td>neutral</td>
+							<td><span class="swatch" style="color: var(--mu-tertiary)">Aa</span><small>#3f3a48 / #c9c4d5</small></td>
+							<td><span class="swatch" style="background: var(--mu-tertiary-fill); color: var(--mu-tertiary-inverse)">Aa</span><small>#f1eff4 / #2d2935</small></td>
+							<td><span class="swatch" style="background: var(--mu-tertiary-background); color: var(--mu-tertiary)">Aa</span><small>#f1eff4 / #2d2935</small></td>
+						</tr>
+						<tr>
+							<th scope="row">contrast</th>
+							<td>pink</td>
+							<td><span class="swatch" style="color: var(--mu-contrast)">Aa</span><small>#bf2055 / #f74277</small></td>
+							<td><span class="swatch" style="background: var(--mu-contrast-fill); color: var(--mu-contrast-inverse)">Aa</span><small>#e02865</small></td>
+							<td><span class="swatch" style="background: var(--mu-contrast-background); color: var(--mu-contrast)">Aa</span><small>#fadadf / #460c1d</small></td>
+						</tr>
+						<tr>
+							<th scope="row">spark</th>
+							<td>pink (light)</td>
+							<td><span class="swatch" style="color: var(--mu-spark)">Aa</span><small>#bf2055 / #f995a7</small></td>
+							<td><span class="swatch" style="background: var(--mu-spark-fill); color: var(--mu-spark-inverse)">Aa</span><small>#f9a1b0</small></td>
+							<td><span class="swatch" style="background: var(--mu-spark-background); color: var(--mu-spark)">Aa</span><small>#fbeaec / #460c1d</small></td>
+						</tr>
+						<tr>
+							<th scope="row">accent</th>
+							<td>lime</td>
+							<td><span class="swatch" style="color: var(--mu-accent)">Aa</span><small>#38762a / #a0d20b</small></td>
+							<td><span class="swatch" style="background: var(--mu-accent-fill); color: var(--mu-accent-inverse)">Aa</span><small>#a0d20b</small></td>
+							<td><span class="swatch" style="background: var(--mu-accent-background); color: var(--mu-accent)">Aa</span><small>#c4fa48 / #1f2a05</small></td>
+						</tr>
+						<tr>
+							<th scope="row">pop</th>
+							<td>lime (light)</td>
+							<td><span class="swatch" style="color: var(--mu-pop)">Aa</span><small>#38762a / #c5fb4a</small></td>
+							<td><span class="swatch" style="background: var(--mu-pop-fill); color: var(--mu-pop-inverse)">Aa</span><small>#c6e493</small></td>
+							<td><span class="swatch" style="background: var(--mu-pop-background); color: var(--mu-pop)">Aa</span><small>#ddfca9 / #1f2a05</small></td>
+						</tr>
+						<tr>
+							<th scope="row">success</th>
+							<td>green</td>
+							<td><span class="swatch" style="color: var(--mu-success)">Aa</span><small>#32770f / #65de2a</small></td>
+							<td><span class="swatch" style="background: var(--mu-success-fill); color: var(--mu-success-inverse)">Aa</span><small>#65de2a</small></td>
+							<td><span class="swatch" style="background: var(--mu-success-background); color: var(--mu-success)">Aa</span><small>#b0fb97 / #122d07</small></td>
+						</tr>
+						<tr>
+							<th scope="row">info</th>
+							<td>cyan</td>
+							<td><span class="swatch" style="color: var(--mu-info)">Aa</span><small>#047474 / #18d8d8</small></td>
+							<td><span class="swatch" style="background: var(--mu-info-fill); color: var(--mu-info-inverse)">Aa</span><small>#18d8d8</small></td>
+							<td><span class="swatch" style="background: var(--mu-info-background); color: var(--mu-info)">Aa</span><small>#77fcfb / #062c2c</small></td>
+						</tr>
+						<tr>
+							<th scope="row">warning</th>
+							<td>amber</td>
+							<td><span class="swatch" style="color: var(--mu-warning)">Aa</span><small>#826000 / #eeb30b</small></td>
+							<td><span class="swatch" style="background: var(--mu-warning-fill); color: var(--mu-warning-inverse)">Aa</span><small>#eeb30b</small></td>
+							<td><span class="swatch" style="background: var(--mu-warning-background); color: var(--mu-warning)">Aa</span><small>#fce0a8 / #312305</small></td>
+						</tr>
+						<tr>
+							<th scope="row">error</th>
+							<td>red</td>
+							<td><span class="swatch" style="color: var(--mu-error)">Aa</span><small>#be2e20 / #f25240</small></td>
+							<td><span class="swatch" style="background: var(--mu-error-fill); color: var(--mu-error-inverse)">Aa</span><small>#dd3727</small></td>
+							<td><span class="swatch" style="background: var(--mu-error-background); color: var(--mu-error)">Aa</span><small>#f9dcd7 / #46100a</small></td>
+						</tr>
+						<tr>
+							<th scope="row">neutral</th>
+							<td>violet</td>
+							<td><span class="swatch" style="color: var(--mu-color)">Aa</span><small>#3f3a48 / #c9c4d5</small></td>
+							<td><span class="swatch" style="background: var(--mu-surface-color); color: var(--mu-color)">Aa</span><small>#f1eff4 / #2d2935</small></td>
+							<td><span class="swatch" style="background: var(--mu-background-color); color: var(--mu-color)">Aa</span><small>#ffffff / #18161e</small></td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</section>
 
 		<!-- Buttons -->
 		<section>
@@ -267,11 +371,11 @@
 					<ul><li><a href="#">Action 1</a></li><li><a href="#">Action 2</a></li></ul>
 				</details>
 				<details class="dropdown">
-					<summary role="button" class="secondary">Secondary</summary>
+					<summary role="button" class="btn-secondary">Secondary</summary>
 					<ul><li><a href="#">Action 1</a></li><li><a href="#">Action 2</a></li></ul>
 				</details>
 				<details class="dropdown">
-					<summary role="button" class="outline">Outline</summary>
+					<summary role="button" class="btn-outline">Outline</summary>
 					<ul><li><a href="#">Action 1</a></li><li><a href="#">Action 2</a></li></ul>
 				</details>
 			</div>
@@ -285,9 +389,9 @@
 				<button>Subscribe</button>
 			</div>
 			<div role="group">
-				<button class="outline">Day</button>
-				<button class="outline">Week</button>
-				<button class="outline">Month</button>
+				<button class="btn-outline">Day</button>
+				<button class="btn-outline">Week</button>
+				<button class="btn-outline">Month</button>
 			</div>
 		</section>
 
@@ -296,7 +400,7 @@
 			<h2>Loading</h2>
 			<p>
 				<button aria-busy="true">Please wait...</button>
-				<button aria-busy="true" class="secondary">Loading</button>
+				<button aria-busy="true" class="btn-secondary">Loading</button>
 			</p>
 		</section>
 

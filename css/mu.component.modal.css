@@ -1,7 +1,187 @@
 /*
- * µCSS Component: Modal
+ * µCSS: Modals (dialog)
+ *
+ * Portions derived from Pico CSS v2.1.1 (https://picocss.com)
+ * Copyright 2019-2025 Pico CSS - Licensed under MIT
  */
 
+/**
+ * Modal (<dialog>)
+ */
+:root {
+	--mu-scrollbar-width: 0px;
+}
+
+dialog {
+	display: flex;
+	z-index: 999;
+	position: fixed;
+	top: 0;
+	right: 0;
+	bottom: 0;
+	left: 0;
+	align-items: center;
+	justify-content: center;
+	width: inherit;
+	min-width: 100%;
+	height: inherit;
+	min-height: 100%;
+	padding: 0;
+	border: 0;
+	-webkit-backdrop-filter: var(--mu-modal-overlay-backdrop-filter);
+	backdrop-filter: var(--mu-modal-overlay-backdrop-filter);
+	background-color: var(--mu-modal-overlay-background-color);
+	color: var(--mu-color);
+}
+dialog > article {
+	position: relative;
+	width: 100%;
+	max-height: calc(100vh - var(--mu-spacing) * 2);
+	margin: var(--mu-spacing);
+	overflow: auto;
+}
+@media (min-width: 576px) {
+	dialog > article {
+		max-width: 510px;
+	}
+}
+@media (min-width: 768px) {
+	dialog > article {
+		max-width: 700px;
+	}
+}
+dialog > article > header > * {
+	margin-bottom: 0;
+}
+dialog > article > header .close,
+dialog > article > header a[rel=prev],
+dialog > article > header button[rel=prev] {
+	margin: 0;
+	margin-left: var(--mu-spacing);
+	padding: 0;
+	float: right;
+}
+dialog > article > footer {
+	text-align: right;
+}
+dialog > article > footer button,
+dialog > article > footer [role=button] {
+	margin-bottom: 0;
+}
+dialog > article > footer button:not(:first-of-type),
+dialog > article > footer [role=button]:not(:first-of-type) {
+	margin-left: calc(var(--mu-spacing) * 0.5);
+}
+dialog > article .close,
+dialog > article a[rel=prev],
+dialog > article button[rel=prev] {
+	display: block;
+	width: 1rem;
+	height: 1rem;
+	margin-top: calc(var(--mu-spacing) * -1);
+	margin-bottom: var(--mu-spacing);
+	margin-left: auto;
+	border: none;
+	background-image: var(--mu-icon-close);
+	background-position: center;
+	background-size: auto 1rem;
+	background-repeat: no-repeat;
+	background-color: transparent;
+	opacity: 0.5;
+	transition: opacity var(--mu-transition);
+}
+dialog > article .close[aria-current]:not([aria-current=false]),
+dialog > article .close:hover,
+dialog > article .close:active,
+dialog > article .close:focus,
+dialog > article a[rel=prev][aria-current]:not([aria-current=false]),
+dialog > article a[rel=prev]:hover,
+dialog > article a[rel=prev]:active,
+dialog > article a[rel=prev]:focus,
+dialog > article button[rel=prev][aria-current]:not([aria-current=false]),
+dialog > article button[rel=prev]:hover,
+dialog > article button[rel=prev]:active,
+dialog > article button[rel=prev]:focus {
+	opacity: 1;
+}
+[dir=rtl] dialog > article .close,
+[dir=rtl] dialog > article a[rel=prev],
+[dir=rtl] dialog > article button[rel=prev] {
+	margin-right: auto;
+	margin-left: 0;
+}
+[dir=rtl] dialog > article > header .close,
+[dir=rtl] dialog > article > header a[rel=prev],
+[dir=rtl] dialog > article > header button[rel=prev] {
+	margin-right: var(--mu-spacing);
+	margin-left: 0;
+	float: left;
+}
+[dir=rtl] dialog > article > footer {
+	text-align: left;
+}
+[dir=rtl] dialog > article > footer button:not(:first-of-type),
+[dir=rtl] dialog > article > footer [role=button]:not(:first-of-type) {
+	margin-right: calc(var(--mu-spacing) * 0.5);
+	margin-left: 0;
+}
+dialog:not([open]), dialog[open=false] {
+	display: none;
+}
+
+.modal-is-open {
+	padding-right: var(--mu-scrollbar-width, 0px);
+	overflow: hidden;
+	pointer-events: none;
+	touch-action: none;
+}
+.modal-is-open dialog {
+	pointer-events: auto;
+	touch-action: auto;
+}
+
+.modal-is-opening dialog,
+.modal-is-opening dialog > article,
+.modal-is-closing dialog,
+.modal-is-closing dialog > article {
+	animation-duration: 0.2s;
+	animation-timing-function: ease-in-out;
+	animation-fill-mode: both;
+}
+.modal-is-opening dialog,
+.modal-is-closing dialog {
+	animation-duration: 0.8s;
+	animation-name: modal-overlay;
+}
+.modal-is-opening dialog > article,
+.modal-is-closing dialog > article {
+	animation-delay: 0.2s;
+	animation-name: modal;
+}
+
+.modal-is-closing dialog,
+.modal-is-closing dialog > article {
+	animation-delay: 0s;
+	animation-direction: reverse;
+}
+
+@keyframes modal-overlay {
+	from {
+		-webkit-backdrop-filter: none;
+		backdrop-filter: none;
+		background-color: transparent;
+	}
+}
+@keyframes modal {
+	from {
+		transform: translateY(-100%);
+		opacity: 0;
+	}
+}
+
+/**
+ * Modal sizes and close button (.modal-*)
+ */
 /* Size variants */
 dialog.modal-sm > article { max-width: 400px; }
 dialog.modal-lg > article { max-width: 900px; }
@@ -26,12 +206,17 @@ dialog.modal-fullscreen > article {
 	padding: 0;
 	border: none;
 	background: transparent;
-	color: var(--mu-secondary);
+	box-shadow: none;
+	color: var(--mu-muted-color);
 	font-size: 1.25rem;
 	line-height: 1;
 	cursor: pointer;
 	opacity: 0.6;
 	transition: opacity 0.15s ease-in-out;
+}
+[dir=rtl] .modal-close {
+	right: auto;
+	left: 0;
 }
 .modal-close:hover { opacity: 1; }
 .modal-close:focus-visible {

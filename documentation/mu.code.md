@@ -9,7 +9,7 @@
 An inline code fragment uses the `<code>` tag:
 
 ```html
-<p>Utilisez <code>var(--mu-primary)</code> pour la couleur primaire.</p>
+<p>Use <code>var(--mu-primary)</code> for the primary color.</p>
 ```
 
 ---
@@ -19,9 +19,9 @@ An inline code fragment uses the `<code>` tag:
 The `<code>`, `<kbd>`, and `<samp>` elements are displayed as `inline-block` with a colored background and border-radius:
 
 ```html
-<p>La commande <code>npm install</code> installe les dependances.</p>
-<p>Appuyez sur <kbd>Ctrl</kbd> + <kbd>C</kbd> pour copier.</p>
-<p>Le programme affiche <samp>Hello World</samp>.</p>
+<p>The <code>npm install</code> command installs the dependencies.</p>
+<p>Press <kbd>Ctrl</kbd> + <kbd>C</kbd> to copy.</p>
+<p>The program prints <samp>Hello World</samp>.</p>
 ```
 
 | Element | Background | Text color |
@@ -30,7 +30,7 @@ The `<code>`, `<kbd>`, and `<samp>` elements are displayed as `inline-block` wit
 | `<samp>` | `--mu-code-background-color` | `--mu-code-color` |
 | `<kbd>` | `--mu-code-kbd-background-color` | `--mu-code-kbd-color` |
 
-The `<kbd>` element uses a dark background and light text to visually stand out as a keyboard shortcut.
+The `<kbd>` element uses inverted colors (the text color as background, the page background as text) and a bolder weight, to visually stand out as a keyboard shortcut.
 
 ---
 
@@ -55,26 +55,37 @@ All code elements use the theme's monospace font:
 
 | Property | Value |
 |----------|-------|
-| Font | `--mu-font-family` (monospace) |
+| Font | `--mu-font-family-monospace`, `0.875em` |
 | Size | `0.875em` (relative to parent) |
-| Weight | `--mu-font-weight` |
+| Weight | `--mu-font-weight` (`bolder` for `<kbd>`) |
 | Border-radius | `--mu-border-radius` |
-| Padding (inline) | `0.375rem` |
+| Padding (inline) | `0.125rem 0.375rem` |
 | Padding (block) | `var(--mu-spacing)` |
 
 ---
 
 ## Customization
 
+The background of the code elements is a theme color, written on two levels (see [µVariables](mu.variables.md)): override its light and dark values on `:root`, in a stylesheet loaded after µCSS.
+
 ```css
 :root {
-    /* Changer le fond du code inline */
-    --mu-code-background-color: #f0f0f0;
+    /* Inline code background, in light and dark modes */
+    --mu-code-background-color-light: #f0f0f0;
+    --mu-code-background-color-dark: #2a2a2a;
+}
+```
 
-    /* Changer la couleur du texte de code */
+The other code colors are derived from the page colors: `--mu-code-color` is the muted color, `<kbd>` uses `--mu-color` as background and `--mu-background-color` as text. They are set by the light and dark mode rules, so an override on `:root` has no effect: set them on the elements.
+
+```css
+/* Code text color */
+code, samp, pre {
     --mu-code-color: #333;
+}
 
-    /* Personnaliser les touches clavier */
+/* Keyboard keys */
+kbd {
     --mu-code-kbd-background-color: #333;
     --mu-code-kbd-color: #fff;
 }
@@ -82,4 +93,4 @@ All code elements use the theme's monospace font:
 
 ---
 
-> See also : [µTypography](mu.typography.md) · [µVariables](mu.variables.md)
+> See also: [µTypography](mu.typography.md) · [µVariables](mu.variables.md)

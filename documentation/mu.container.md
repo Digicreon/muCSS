@@ -10,14 +10,14 @@ Wrap the main content in an element with the `.container` class:
 
 ```html
 <main class="container">
-    <h1>Mon contenu</h1>
-    <p>Centre et contraint en largeur.</p>
+    <h1>My content</h1>
+    <p>Centered, with a constrained width.</p>
 </main>
 ```
 
 ---
 
-## `.container` — Constrained width
+## `.container`: constrained width
 
 The container is fluid (100%) on mobile, then constrained to a maximum width at each breakpoint:
 
@@ -34,13 +34,13 @@ In fluid mode (< 576px), a horizontal padding of `var(--mu-spacing)` (1rem) is a
 
 ---
 
-## `.container-fluid` — Full width
+## `.container-fluid`: full width
 
 The fluid container always occupies 100% of the width, with constant horizontal padding:
 
 ```html
 <section class="container-fluid">
-    <p>Contenu pleine largeur avec marges laterales.</p>
+    <p>Full-width content with side padding.</p>
 </section>
 ```
 
@@ -54,21 +54,21 @@ The fluid container always occupies 100% of the width, with constant horizontal 
 <body>
     <header>
         <nav class="container">
-            <ul><li><strong>Mon site</strong></li></ul>
-            <ul><li><a href="#">Lien</a></li></ul>
+            <ul><li><strong>My site</strong></li></ul>
+            <ul><li><a href="#">Link</a></li></ul>
         </nav>
     </header>
     <main class="container">
-        <h1>Titre</h1>
-        <p>Contenu principal.</p>
+        <h1>Title</h1>
+        <p>Main content.</p>
     </main>
     <footer class="container">
-        <p>Pied de page</p>
+        <p>Footer</p>
     </footer>
 </body>
 ```
 
-The `<body> > header`, `<body> > main`, and `<body> > footer` elements receive a vertical padding of `var(--mu-block-spacing-vertical)`.
+The `<body> > header`, `<body> > main`, and `<body> > footer` elements receive a vertical padding of `var(--mu-landmark-spacing-vertical)` (`1rem` in every [density mode](mu.density.md)).
 
 ---
 
@@ -84,4 +84,4 @@ The `--mu-spacing` variable (default: `1rem`) controls the horizontal padding of
 
 ---
 
-> See also : [µGrid](mu.grid.md)
+> See also: [µGrid](mu.grid.md)

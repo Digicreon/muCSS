@@ -1,0 +1,15 @@
+[
+	{"theme":{},"error":"missing key 'primary'."},
+	{"theme":{"primary":"blue","secondry":"red"},"error":"unknown key 'secondry' (expected: name, primary, secondary, tertiary, contrast, accent, success, info, warning, error, neutral, harmony)."},
+	{"theme":{"primary":"bleu"},"error":"'primary': \"bleu\" is not a palette family, a palette shade (\"red-250\") nor a hex color (\"#3a5ccc\")."},
+	{"theme":{"primary":"blue-333"},"error":"'primary': \"blue-333\" is not a palette family, a palette shade (\"red-250\") nor a hex color (\"#3a5ccc\")."},
+	{"theme":{"primary":"#12345"},"error":"'primary': \"#12345\" is not a palette family, a palette shade (\"red-250\") nor a hex color (\"#3a5ccc\")."},
+	{"theme":{"primary":12},"error":"'primary': 12 is not a palette family, a palette shade (\"red-250\") nor a hex color (\"#3a5ccc\")."},
+	{"theme":{"primary":"blue","contrast":"auto"},"error":"'contrast': \"auto\" is not a palette family, a palette shade (\"red-250\") nor a hex color (\"#3a5ccc\")."},
+	{"theme":{"primary":"blue","neutral":"transparent"},"error":"'neutral': \"transparent\" is not a palette family, a palette shade (\"red-250\") nor a hex color (\"#3a5ccc\"), nor \"auto\"."},
+	{"theme":{"primary":"blue","harmony":"tetradic"},"error":"'harmony': \"tetradic\" is not a harmony (triadic, split, complementary, analogous, monochrome) nor a pair of angles."},
+	{"theme":{"primary":"blue","harmony":[90]},"error":"'harmony': [90] is not a harmony (triadic, split, complementary, analogous, monochrome) nor a pair of angles."},
+	{"theme":{"primary":"blue","harmony":"90,-90"},"error":"'harmony': \"90,-90\" is not a harmony (triadic, split, complementary, analogous, monochrome) nor a pair of angles."},
+	{"theme":{"primary":"blue","name":"my theme"},"error":"'name': \"my theme\" is not a valid name (letters, digits, \"-\" and \"_\")."},
+	{"theme":["blue"],"error":"unknown key '0' (expected: name, primary, secondary, tertiary, contrast, accent, success, info, warning, error, neutral, harmony)."}
+]

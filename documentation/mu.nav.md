@@ -10,12 +10,12 @@ A basic responsive navigation uses `<nav>` with a brand `<ul>`, a hidden checkbo
 
 ```html
 <nav>
-    <ul><li><strong>Mon site</strong></li></ul>
+    <ul><li><strong>My site</strong></li></ul>
     <input type="checkbox" id="my-nav" class="navbar-toggle" hidden>
     <label for="my-nav" class="navbar-burger">☰</label>
     <ul class="navbar-menu">
-        <li><a href="#">Accueil</a></li>
-        <li><a href="#">A propos</a></li>
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
         <li><a href="#">Contact</a></li>
     </ul>
 </nav>
@@ -37,8 +37,8 @@ Place `<nav>` inside a `<header>` with a `.container` for a full-width navigatio
         <label for="header-nav" class="navbar-burger">☰</label>
         <ul class="navbar-menu">
             <li><a href="#">Docs</a></li>
-            <li><a href="#">Exemples</a></li>
-            <li><a href="#" role="button">Telecharger</a></li>
+            <li><a href="#">Examples</a></li>
+            <li><a href="#" role="button">Download</a></li>
         </ul>
     </nav>
 </header>
@@ -56,8 +56,8 @@ All links inside `<nav>` have no underline (including on hover), whether in the 
     <input type="checkbox" id="nav-app" class="navbar-toggle" hidden>
     <label for="nav-app" class="navbar-burger">☰</label>
     <ul class="navbar-menu">
-        <li><a href="#">Lien</a></li>
-        <li><a href="#" role="button">Bouton</a></li>
+        <li><a href="#">Link</a></li>
+        <li><a href="#" role="button">Button</a></li>
     </ul>
 </nav>
 ```
@@ -68,7 +68,7 @@ All links inside `<nav>` have no underline (including on hover), whether in the 
 
 | Variable | Default | Description |
 |----------|---------|-------------|
-| `--mu-nav-element-spacing-vertical` | `1rem` | Vertical padding of items |
+| `--mu-nav-element-spacing-vertical` | `0.5rem` (`1rem` in the comfortable [density mode](mu.density.md)) | Vertical padding of items |
 | `--mu-nav-element-spacing-horizontal` | `0.5rem` | Horizontal padding of items |
 | `--mu-nav-link-spacing-vertical` | `0.5rem` | Vertical padding of links |
 | `--mu-nav-link-spacing-horizontal` | `0.5rem` | Horizontal padding of links |
@@ -86,7 +86,7 @@ A dropdown menu can be integrated inside the `.navbar-menu` via `<details class=
     <input type="checkbox" id="nav-dd" class="navbar-toggle" hidden>
     <label for="nav-dd" class="navbar-burger">☰</label>
     <ul class="navbar-menu">
-        <li><a href="#">Accueil</a></li>
+        <li><a href="#">Home</a></li>
         <li>
             <details class="dropdown">
                 <summary>Menu</summary>
@@ -104,7 +104,7 @@ A dropdown menu can be integrated inside the `.navbar-menu` via `<details class=
 
 ## Colored navbars
 
-Use `.bg-{role}` on the `<nav>` or on a parent element (e.g. `<header>`) — a gradient (same as [µHero](mu.hero.md)) is applied automatically, and text/links switch to inverse (light) color.
+Use `.bg-{role}` on the `<nav>` or on its parent element (e.g. `<header>`): the gradient of the role (same as [µHero](mu.hero.md)) is applied over the solid background, and the text and links take the inverse color of the role.
 
 Directly on `<nav>`:
 
@@ -114,7 +114,7 @@ Directly on `<nav>`:
     <input type="checkbox" id="nav-color" class="navbar-toggle" hidden>
     <label for="nav-color" class="navbar-burger">☰</label>
     <ul class="navbar-menu">
-        <li><a href="#">Accueil</a></li>
+        <li><a href="#">Home</a></li>
         <li><a href="#">Contact</a></li>
     </ul>
 </nav>
@@ -129,14 +129,14 @@ For a full-width colored bar with a contained nav, place `.bg-{role}` on the par
         <input type="checkbox" id="nav-full" class="navbar-toggle" hidden>
         <label for="nav-full" class="navbar-burger">☰</label>
         <ul class="navbar-menu">
-            <li><a href="#">Accueil</a></li>
+            <li><a href="#">Home</a></li>
             <li><a href="#">Contact</a></li>
         </ul>
     </nav>
 </header>
 ```
 
-The gradient uses `color-mix(in oklch)` to darken the role color, ensuring good contrast with white text. On mobile, the dropdown uses standard dropdown colors (not the navbar background), so links remain readable.
+The gradient (`--mu-{role}-gradient`) is computed by the theme, so that the inverse text stays readable on it. On the parent of a nav, the gradient needs a browser that supports `:has()`; older browsers show the solid background. On mobile, the dropdown uses standard dropdown colors (not the navbar background), so links remain readable.
 
 ---
 
@@ -146,8 +146,8 @@ Add `.active` to a link to bold it, indicating the current page:
 
 ```html
 <ul class="navbar-menu">
-    <li><a href="#" class="active">Accueil</a></li>
-    <li><a href="#">A propos</a></li>
+    <li><a href="#" class="active">Home</a></li>
+    <li><a href="#">About</a></li>
     <li><a href="#">Contact</a></li>
 </ul>
 ```
@@ -164,15 +164,15 @@ Use the utility classes `.sticky-top`, `.fixed-top`, or `.fixed-bottom` on a `<n
     <input type="checkbox" id="nav-s" class="navbar-toggle" hidden>
     <label for="nav-s" class="navbar-burger">☰</label>
     <ul class="navbar-menu">
-        <li><a href="#" class="active">Accueil</a></li>
+        <li><a href="#" class="active">Home</a></li>
         <li><a href="#">Contact</a></li>
     </ul>
 </nav>
 ```
 
-- `.sticky-top` — stays in flow, sticks to the top on scroll (recommended for navbars)
-- `.fixed-top` — always fixed to the viewport top (content flows behind, add `padding-top` on body)
-- `.fixed-bottom` — fixed to the viewport bottom (useful for mobile action bars)
+- `.sticky-top`: stays in flow, sticks to the top on scroll (recommended for navbars)
+- `.fixed-top`: always fixed to the viewport top (content flows behind, add `padding-top` on body)
+- `.fixed-bottom`: fixed to the viewport bottom (useful for mobile action bars)
 
 These classes are generic utilities defined in `mu.utilities.css` and work on any element (e.g., sticky `<thead>`, sticky sidebar). See [µUtilities](mu.utilities.md).
 
@@ -181,11 +181,11 @@ These classes are generic utilities defined in `mu.utilities.css` and work on an
 ## Accessibility
 
 - Use `<nav>` as a landmark element for the main navigation.
-- Add `aria-label` to distinguish multiple `<nav>` elements on the same page (e.g., `aria-label="Navigation principale"`).
+- Add `aria-label` to distinguish multiple `<nav>` elements on the same page (e.g., `aria-label="Main navigation"`).
 - Links in the nav are keyboard-accessible with visible focus (outline + border-radius).
 - For production use, add `aria-label="Menu"` to the burger label and manage `aria-expanded` via JavaScript.
 - For breadcrumbs, use `aria-label="breadcrumb"` on the `<nav>` (see [µBreadcrumb](mu.breadcrumb.md)).
 
 ---
 
-> See also : [µBreadcrumb](mu.breadcrumb.md) · [µDropdown](mu.dropdown.md) · [µContainer](mu.container.md)
+> See also: [µBreadcrumb](mu.breadcrumb.md) · [µDropdown](mu.dropdown.md) · [µContainer](mu.container.md)

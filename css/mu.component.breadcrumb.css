@@ -6,13 +6,25 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 0;
 	padding: 0;
 	margin: 0 0 1rem 0;
 	list-style: none;
 	font-size: 0.875rem;
 	line-height: 1.5;
 }
+/* In a nav: the list fills the nav, without the negative margins of the nav lists */
+nav ul.breadcrumb,
+nav ol.breadcrumb {
+	flex-grow: 1;
+	margin-right: 0;
+	margin-left: 0;
+}
+[dir=rtl] nav ul.breadcrumb,
+[dir=rtl] nav ol.breadcrumb {
+	margin-right: 0;
+	margin-left: 0;
+}
+
 .breadcrumb li {
 	display: inline-flex;
 	align-items: center;
@@ -28,7 +40,7 @@
 	content: "/";
 	display: inline-block;
 	margin: 0 0.5rem;
-	color: var(--mu-secondary);
+	color: var(--mu-muted-color);
 	opacity: 0.6;
 }
 .breadcrumb a {
@@ -42,7 +54,7 @@
 }
 .breadcrumb li:last-child,
 .breadcrumb li[aria-current] {
-	color: var(--mu-secondary);
+	color: var(--mu-muted-color);
 }
 
 .breadcrumb-arrow li + li::before   { content: "›"; font-size: 1.1em; }
@@ -51,6 +63,6 @@
 
 .breadcrumb-boxed {
 	padding: 0.5rem 1rem;
-	background-color: var(--mu-secondary-background);
-	border-radius: 0.375rem;
+	background-color: var(--mu-surface-color);
+	border-radius: var(--mu-border-radius);
 }

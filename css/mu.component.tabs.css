@@ -7,8 +7,7 @@
 	list-style: none;
 	padding: 0;
 	margin: 0 0 1rem 0;
-	border-bottom: 2px solid var(--mu-secondary-background);
-	gap: 0;
+	border-bottom: 2px solid var(--mu-muted-border-color);
 }
 .tabs li {
 	list-style: none;
@@ -18,7 +17,7 @@
 	display: block;
 	padding: 0.625rem 1rem;
 	text-decoration: none;
-	color: var(--mu-secondary);
+	color: var(--mu-muted-color);
 	border-bottom: 2px solid transparent;
 	transition: color 0.15s, border-color 0.15s;
 }
@@ -34,21 +33,35 @@
 /* Pills variant */
 .tabs-pills {
 	border-bottom: none;
-	gap: 0.25rem;
+}
+/* Space between the pills: gap, or margins on older browsers */
+@supports (accent-color: red) {
+	.tabs-pills {
+		gap: 0.25rem;
+	}
+}
+@supports not (accent-color: red) {
+	.tabs-pills li:not(:last-child) {
+		margin-right: 0.25rem;
+	}
+	[dir=rtl] .tabs-pills li:not(:last-child) {
+		margin-right: 0;
+		margin-left: 0.25rem;
+	}
 }
 .tabs-pills li {
 	margin-bottom: 0;
 }
 .tabs-pills a {
 	border-bottom: none;
-	border-radius: 0.375rem;
+	border-radius: var(--mu-border-radius);
 }
 .tabs-pills a:hover {
-	background-color: var(--mu-secondary-background);
+	background-color: var(--mu-surface-color);
 }
 .tabs-pills a[aria-selected="true"] {
 	color: var(--mu-primary-inverse);
-	background-color: var(--mu-primary);
+	background-color: var(--mu-primary-fill);
 }
 
 /* Alignment */

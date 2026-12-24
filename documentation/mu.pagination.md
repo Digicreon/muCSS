@@ -170,8 +170,8 @@ On mobile (<640px), only `.pagination-prev`, `.pagination-next`, and `.active` i
 | Class                  | Applied to | Description                                      |
 |------------------------|------------|--------------------------------------------------|
 | `.pagination`          | `<ul>`     | Base pagination container (flex, list-style none) |
-| `.pagination-prev`     | `<li>`     | Previous page item (bold text)                   |
-| `.pagination-next`     | `<li>`     | Next page item (bold text)                       |
+| `.pagination-prev`     | `<li>`     | Previous page item (medium weight, 500)          |
+| `.pagination-next`     | `<li>`     | Next page item (medium weight, 500)              |
 | `.active`              | `<li>`     | Current page (primary bg, non-interactive)       |
 | `.disabled`            | `<li>`     | Disabled item (faded, non-interactive)           |
 | `.pagination-ellipsis` | `<li>`     | Ellipsis separator (no border)                   |
@@ -193,6 +193,6 @@ On mobile (<640px), only `.pagination-prev`, `.pagination-next`, and `.active` i
 
 ---
 
-> See also : [µNav](mu.nav.md) · [µBreadcrumb](mu.breadcrumb.md)
+> See also: [µNav](mu.nav.md) · [µBreadcrumb](mu.breadcrumb.md)
 
 → [See example](../examples/pagination.html)

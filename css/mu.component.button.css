@@ -1,221 +1,398 @@
 /*
- * µCSS Component: Button
+ * µCSS: Buttons (native buttons and .btn classes)
+ *
+ * Portions derived from Pico CSS v2.1.1 (https://picocss.com)
+ * Copyright 2019-2025 Pico CSS - Licensed under MIT
  */
 
+/**
+ * How the buttons get their colors
+ *
+ * 1. Palette: the colors of a role (primary by default, set by the .btn-{role} classes).
+ * 2. Style: what the button shows, from its palette, at rest and on hover (solid by default,
+ *    set by .btn-outline, .btn-link, .btn-cancel).
+ * 3. State: the base rules show the "rest" values, hover/focus/active switch to the "hover" values;
+ *    a disabled button uses its "rest" values for both.
+ * The rules only change variables, so a component can still set a property with a simple class
+ * (e.g. a transparent close button).
+ */
+button,
+[type=submit],
+[type=reset],
+[type=button],
+[role=button],
+.btn {
+	--mu-button-fill: var(--mu-primary-fill);
+	--mu-button-fill-hover: var(--mu-primary-fill-hover);
+	--mu-button-inverse: var(--mu-primary-inverse);
+	--mu-button-inverse-filter: var(--mu-primary-inverse-filter);
+	--mu-button-text: var(--mu-primary);
+	--mu-button-text-hover: var(--mu-primary-hover);
+	--mu-button-focus: var(--mu-primary-focus);
+	--mu-button-border-fill: var(--mu-button-fill);
+	--mu-button-border-fill-hover: var(--mu-button-fill-hover);
+	/* style: solid */
+	--mu-button-bg: var(--mu-button-fill);
+	--mu-button-bg-hover: var(--mu-button-fill-hover);
+	--mu-button-bd: var(--mu-button-border-fill);
+	--mu-button-bd-hover: var(--mu-button-border-fill-hover);
+	--mu-button-fg: var(--mu-button-inverse);
+	--mu-button-fg-hover: var(--mu-button-inverse);
+	--mu-button-icon: var(--mu-button-inverse-filter);
+	--mu-button-icon-hover: var(--mu-button-inverse-filter);
+}
+
+/**
+ * Button
+ */
+button {
+	margin: 0;
+	overflow: visible;
+	font-family: inherit;
+	text-transform: none;
+	-webkit-appearance: button;
+}
+
+/* <button> and .btn: same size, border, radius and weight */
+button,
+[type=submit],
+[type=reset],
+[type=button],
+[role=button],
+.btn {
+	--mu-background-color: var(--mu-button-bg);
+	--mu-border-color: var(--mu-button-bd);
+	--mu-color: var(--mu-button-fg);
+	--mu-icon-filter: var(--mu-button-icon);
+	--mu-box-shadow: var(--mu-button-box-shadow, 0 0 0 rgba(0, 0, 0, 0));
+	padding: var(--mu-form-element-spacing-vertical) var(--mu-form-element-spacing-horizontal);
+	border: var(--mu-border-width) solid var(--mu-border-color);
+	border-radius: var(--mu-border-radius);
+	outline: none;
+	background-color: var(--mu-background-color);
+	box-shadow: var(--mu-box-shadow);
+	color: var(--mu-color);
+	font-weight: var(--mu-button-font-weight);
+	font-size: 1rem;
+	line-height: var(--mu-line-height);
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	user-select: none;
+	transition: background-color var(--mu-transition), border-color var(--mu-transition), color var(--mu-transition), box-shadow var(--mu-transition);
+}
+button[aria-current]:not([aria-current=false]),
+button:hover,
+button:active,
+button:focus,
+[type=submit][aria-current]:not([aria-current=false]),
+[type=submit]:hover,
+[type=submit]:active,
+[type=submit]:focus,
+[type=reset][aria-current]:not([aria-current=false]),
+[type=reset]:hover,
+[type=reset]:active,
+[type=reset]:focus,
+[type=button][aria-current]:not([aria-current=false]),
+[type=button]:hover,
+[type=button]:active,
+[type=button]:focus,
+[role=button][aria-current]:not([aria-current=false]),
+[role=button]:hover,
+[role=button]:active,
+[role=button]:focus {
+	--mu-background-color: var(--mu-button-bg-hover);
+	--mu-border-color: var(--mu-button-bd-hover);
+	--mu-color: var(--mu-button-fg-hover);
+	--mu-icon-filter: var(--mu-button-icon-hover);
+	--mu-box-shadow: var(--mu-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0));
+}
+button:focus,
+button[aria-current]:not([aria-current=false]):focus,
+[type=submit]:focus,
+[type=submit][aria-current]:not([aria-current=false]):focus,
+[type=reset]:focus,
+[type=reset][aria-current]:not([aria-current=false]):focus,
+[type=button]:focus,
+[type=button][aria-current]:not([aria-current=false]):focus,
+[role=button]:focus,
+[role=button][aria-current]:not([aria-current=false]):focus,
+.btn:focus,
+.btn[aria-current]:not([aria-current=false]):focus {
+	--mu-box-shadow: var(--mu-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0)), 0 0 0 var(--mu-outline-width) var(--mu-button-focus);
+}
+
+[type=submit],
+[type=reset],
+[type=button] {
+	margin-bottom: var(--mu-spacing);
+}
+
+/* @mu-comfort: button of the file fields, in its own rules (an unknown pseudo-element invalidates the whole list) */
+[type=file]::file-selector-button {
+	--mu-background-color: var(--mu-secondary-fill);
+	--mu-border-color: var(--mu-secondary-fill);
+	--mu-color: var(--mu-secondary-inverse);
+	--mu-box-shadow: var(--mu-button-box-shadow, 0 0 0 rgba(0, 0, 0, 0));
+	padding: var(--mu-form-element-spacing-vertical) var(--mu-form-element-spacing-horizontal);
+	border: var(--mu-border-width) solid var(--mu-border-color);
+	border-radius: var(--mu-border-radius);
+	outline: none;
+	background-color: var(--mu-background-color);
+	box-shadow: var(--mu-box-shadow);
+	color: var(--mu-color);
+	font-weight: var(--mu-button-font-weight);
+	font-size: 1rem;
+	line-height: var(--mu-line-height);
+	text-align: center;
+	text-decoration: none;
+	cursor: pointer;
+	-webkit-user-select: none;
+	-moz-user-select: none;
+	user-select: none;
+	transition: background-color var(--mu-transition), border-color var(--mu-transition), color var(--mu-transition), box-shadow var(--mu-transition);
+}
+/* @mu-comfort */
+[type=file]::file-selector-button:hover,
+[type=file]::file-selector-button:active,
+[type=file]::file-selector-button:focus {
+	--mu-background-color: var(--mu-secondary-fill-hover);
+	--mu-border-color: var(--mu-secondary-fill-hover);
+}
+/* @mu-comfort */
+[type=file]::file-selector-button:focus {
+	--mu-box-shadow: var(--mu-button-hover-box-shadow, 0 0 0 rgba(0, 0, 0, 0)), 0 0 0 var(--mu-outline-width) var(--mu-secondary-focus);
+}
+@supports not (accent-color: red) {
+	[type=file]::-webkit-file-upload-button {
+		margin-right: calc(var(--mu-spacing) / 2);
+		padding: calc(var(--mu-form-element-spacing-vertical) * 0.5) var(--mu-form-element-spacing-horizontal);
+		border: var(--mu-border-width) solid var(--mu-secondary-fill);
+		border-radius: var(--mu-border-radius);
+		background-color: var(--mu-secondary-fill);
+		color: var(--mu-secondary-inverse);
+		font-size: 1rem;
+		line-height: var(--mu-line-height);
+		cursor: pointer;
+	}
+	[dir=rtl] [type=file]::-webkit-file-upload-button {
+		margin-right: 0;
+		margin-left: calc(var(--mu-spacing) / 2);
+	}
+}
+
+
+/**
+ * Button classes (.btn, .btn-*)
+ */
+/* .btn gives the look of a button to another element (a link...); it is not needed on <button> */
 .btn {
 	display: inline-flex;
 	align-items: center;
 	justify-content: center;
-	gap: 0.5em;
-	padding: 0.5rem 1rem;
-	font-size: 1rem;
-	font-weight: 600;
-	line-height: 1.5;
 	white-space: nowrap;
 	vertical-align: middle;
-	text-decoration: none;
-	border: 1px solid transparent;
-	border-radius: 0.375rem;
-	cursor: pointer;
-	transition: background-color 0.15s ease-in-out, border-color 0.15s ease-in-out, color 0.15s ease-in-out;
 }
-.btn:focus-visible {
-	outline: 2px solid var(--mu-primary-focus);
-	outline-offset: 2px;
+.btn[aria-current]:not([aria-current=false]),
+.btn:hover,
+.btn:active,
+.btn:focus {
+	--mu-background-color: var(--mu-button-bg-hover);
+	--mu-border-color: var(--mu-button-bd-hover);
+	--mu-color: var(--mu-button-fg-hover);
+	--mu-icon-filter: var(--mu-button-icon-hover);
+}
+/* Space between an icon and the text: gap, or margins on older browsers */
+@supports (accent-color: red) {
+	.btn {
+		gap: 0.5em;
+	}
+}
+@supports not (accent-color: red) {
+	.btn > * {
+		margin-right: 0.25em;
+		margin-left: 0.25em;
+	}
 }
 
-/* Sizes */
+/* Sizes, derived from the field spacings of the density mode */
 .btn-sm {
-	padding: 0.375rem 0.625rem;
+	padding: calc(var(--mu-form-element-spacing-vertical) * 0.5) calc(var(--mu-form-element-spacing-horizontal) * 0.625);
 	font-size: 0.8125rem;
 }
 .btn-lg {
-	padding: 0.75rem 1.25rem;
+	padding: calc(var(--mu-form-element-spacing-vertical) * var(--mu-form-element-lg-scale)) calc(var(--mu-form-element-spacing-horizontal) * 1.25);
 	font-size: 1.125rem;
 }
 
-/* Roles — filled */
-.btn-primary {
-	background-color: var(--mu-primary);
-	border-color: var(--mu-primary);
-	color: var(--mu-primary-inverse);
+/* Styles: outline (transparent, filled on hover), cancel (secondary outline, also [type=reset]), link */
+.btn-outline,
+.btn-cancel,
+[type=reset] {
+	--mu-button-bg: transparent;
+	--mu-button-bd: var(--mu-button-text);
+	--mu-button-fg: var(--mu-button-text);
+	--mu-button-icon: none;
+	--mu-button-bd-hover: var(--mu-button-fill);
 }
-.btn-primary:hover {
-	background-color: var(--mu-primary-hover);
-	border-color: var(--mu-primary-hover);
+.btn-cancel,
+[type=reset] {
+	--mu-button-fill: var(--mu-secondary-fill);
+	--mu-button-fill-hover: var(--mu-secondary-fill-hover);
+	--mu-button-inverse: var(--mu-secondary-inverse);
+	--mu-button-inverse-filter: var(--mu-secondary-inverse-filter);
+	--mu-button-text: var(--mu-secondary);
+	--mu-button-text-hover: var(--mu-secondary-hover);
+	--mu-button-focus: var(--mu-secondary-focus);
 }
-.btn-primary:focus-visible { outline-color: var(--mu-primary-focus); }
-
-.btn-secondary {
-	background-color: var(--mu-secondary);
-	border-color: var(--mu-secondary);
-	color: var(--mu-secondary-inverse);
-}
-.btn-secondary:hover {
-	background-color: var(--mu-secondary-hover);
-	border-color: var(--mu-secondary-hover);
-}
-.btn-secondary:focus-visible { outline-color: var(--mu-secondary-focus); }
-
-.btn-tertiary {
-	background-color: var(--mu-tertiary);
-	border-color: var(--mu-tertiary);
-	color: var(--mu-tertiary-inverse);
-}
-.btn-tertiary:hover {
-	background-color: var(--mu-tertiary-hover);
-	border-color: var(--mu-tertiary-hover);
-}
-.btn-tertiary:focus-visible { outline-color: var(--mu-tertiary-focus); }
-
-.btn-contrast {
-	background-color: var(--mu-contrast);
-	border-color: var(--mu-contrast);
-	color: var(--mu-contrast-inverse);
-}
-.btn-contrast:hover {
-	background-color: var(--mu-contrast-hover);
-	border-color: var(--mu-contrast-hover);
-}
-.btn-contrast:focus-visible { outline-color: var(--mu-contrast-focus); }
-
-.btn-success {
-	background-color: var(--mu-success);
-	border-color: var(--mu-success);
-	color: var(--mu-success-inverse);
-}
-.btn-success:hover {
-	background-color: var(--mu-success-hover);
-	border-color: var(--mu-success-hover);
-}
-.btn-success:focus-visible { outline-color: var(--mu-success-focus); }
-
-.btn-info {
-	background-color: var(--mu-info);
-	border-color: var(--mu-info);
-	color: var(--mu-info-inverse);
-}
-.btn-info:hover {
-	background-color: var(--mu-info-hover);
-	border-color: var(--mu-info-hover);
-}
-.btn-info:focus-visible { outline-color: var(--mu-info-focus); }
-
-.btn-warning {
-	background-color: var(--mu-warning);
-	border-color: var(--mu-warning);
-	color: var(--mu-warning-inverse);
-}
-.btn-warning:hover {
-	background-color: var(--mu-warning-hover);
-	border-color: var(--mu-warning-hover);
-}
-.btn-warning:focus-visible { outline-color: var(--mu-warning-focus); }
-
-.btn-error {
-	background-color: var(--mu-error);
-	border-color: var(--mu-error);
-	color: var(--mu-error-inverse);
-}
-.btn-error:hover {
-	background-color: var(--mu-error-hover);
-	border-color: var(--mu-error-hover);
-}
-.btn-error:focus-visible { outline-color: var(--mu-error-focus); }
-
-.btn-accent {
-	background-color: var(--mu-accent);
-	border-color: var(--mu-accent);
-	color: var(--mu-accent-inverse);
-}
-.btn-accent:hover {
-	background-color: var(--mu-accent-hover);
-	border-color: var(--mu-accent-hover);
-}
-.btn-accent:focus-visible { outline-color: var(--mu-accent-focus); }
-
-.btn-pop {
-	background-color: var(--mu-pop);
-	border-color: var(--mu-pop);
-	color: var(--mu-pop-inverse);
-}
-.btn-pop:hover {
-	background-color: var(--mu-pop-hover);
-	border-color: var(--mu-pop-hover);
-}
-.btn-pop:focus-visible { outline-color: var(--mu-pop-focus); }
-
-.btn-spark {
-	background-color: var(--mu-spark);
-	border-color: var(--mu-spark);
-	color: var(--mu-spark-inverse);
-}
-.btn-spark:hover {
-	background-color: var(--mu-spark-hover);
-	border-color: var(--mu-spark-hover);
-}
-.btn-spark:focus-visible { outline-color: var(--mu-spark-focus); }
-
-/* Outline — transparent background, visible border, colored text */
-.btn-outline {
-	background-color: transparent;
-}
-.btn-outline.btn-primary   { color: var(--mu-primary);   border-color: var(--mu-primary); }
-.btn-outline.btn-secondary { color: var(--mu-secondary); border-color: var(--mu-secondary); }
-.btn-outline.btn-tertiary  { color: var(--mu-tertiary);  border-color: var(--mu-tertiary); }
-.btn-outline.btn-contrast  { color: var(--mu-contrast);  border-color: var(--mu-contrast); }
-.btn-outline.btn-success   { color: var(--mu-success);   border-color: var(--mu-success); }
-.btn-outline.btn-info      { color: var(--mu-info);      border-color: var(--mu-info); }
-.btn-outline.btn-warning   { color: var(--mu-warning);   border-color: var(--mu-warning); }
-.btn-outline.btn-error     { color: var(--mu-error);     border-color: var(--mu-error); }
-.btn-outline.btn-accent    { color: var(--mu-accent);    border-color: var(--mu-accent); }
-.btn-outline.btn-pop       { color: var(--mu-pop);       border-color: var(--mu-pop); }
-.btn-outline.btn-spark     { color: var(--mu-spark);     border-color: var(--mu-spark); }
-.btn-outline.btn-primary:hover   { background-color: var(--mu-primary);   color: var(--mu-primary-inverse); }
-.btn-outline.btn-secondary:hover { background-color: var(--mu-secondary); color: var(--mu-secondary-inverse); }
-.btn-outline.btn-tertiary:hover  { background-color: var(--mu-tertiary);  color: var(--mu-tertiary-inverse); }
-.btn-outline.btn-contrast:hover  { background-color: var(--mu-contrast);  color: var(--mu-contrast-inverse); }
-.btn-outline.btn-success:hover   { background-color: var(--mu-success);   color: var(--mu-success-inverse); }
-.btn-outline.btn-info:hover      { background-color: var(--mu-info);      color: var(--mu-info-inverse); }
-.btn-outline.btn-warning:hover   { background-color: var(--mu-warning);   color: var(--mu-warning-inverse); }
-.btn-outline.btn-error:hover     { background-color: var(--mu-error);     color: var(--mu-error-inverse); }
-.btn-outline.btn-accent:hover    { background-color: var(--mu-accent);    color: var(--mu-accent-inverse); }
-.btn-outline.btn-pop:hover       { background-color: var(--mu-pop);       color: var(--mu-pop-inverse); }
-.btn-outline.btn-spark:hover     { background-color: var(--mu-spark);     color: var(--mu-spark-inverse); }
-
-/* Link — looks like a link, no background, no border */
 .btn-link {
-	background-color: transparent;
-	border-color: transparent;
-	color: var(--mu-primary);
+	--mu-button-bg: transparent;
+	--mu-button-bg-hover: transparent;
+	--mu-button-bd: transparent;
+	--mu-button-bd-hover: transparent;
+	--mu-button-fg: var(--mu-button-text);
+	--mu-button-fg-hover: var(--mu-button-text-hover);
+	--mu-button-icon: none;
+	--mu-button-icon-hover: none;
 	text-decoration: underline;
 	text-underline-offset: 2px;
 }
-.btn-link:hover {
-	color: var(--mu-primary-hover);
+
+/* Roles */
+.btn-primary {
+	--mu-button-fill: var(--mu-primary-fill);
+	--mu-button-fill-hover: var(--mu-primary-fill-hover);
+	--mu-button-inverse: var(--mu-primary-inverse);
+	--mu-button-inverse-filter: var(--mu-primary-inverse-filter);
+	--mu-button-text: var(--mu-primary);
+	--mu-button-text-hover: var(--mu-primary-hover);
+	--mu-button-focus: var(--mu-primary-focus);
+}
+.btn-secondary {
+	--mu-button-fill: var(--mu-secondary-fill);
+	--mu-button-fill-hover: var(--mu-secondary-fill-hover);
+	--mu-button-inverse: var(--mu-secondary-inverse);
+	--mu-button-inverse-filter: var(--mu-secondary-inverse-filter);
+	--mu-button-text: var(--mu-secondary);
+	--mu-button-text-hover: var(--mu-secondary-hover);
+	--mu-button-focus: var(--mu-secondary-focus);
+}
+.btn-tertiary {
+	--mu-button-fill: var(--mu-tertiary-fill);
+	--mu-button-fill-hover: var(--mu-tertiary-fill-hover);
+	--mu-button-inverse: var(--mu-tertiary-inverse);
+	--mu-button-inverse-filter: var(--mu-tertiary-inverse-filter);
+	--mu-button-text: var(--mu-tertiary);
+	--mu-button-text-hover: var(--mu-tertiary-hover);
+	--mu-button-focus: var(--mu-tertiary-focus);
+}
+.btn-contrast {
+	--mu-button-fill: var(--mu-contrast-fill);
+	--mu-button-fill-hover: var(--mu-contrast-fill-hover);
+	--mu-button-inverse: var(--mu-contrast-inverse);
+	--mu-button-inverse-filter: var(--mu-contrast-inverse-filter);
+	--mu-button-text: var(--mu-contrast);
+	--mu-button-text-hover: var(--mu-contrast-hover);
+	--mu-button-focus: var(--mu-contrast-focus);
+}
+.btn-spark {
+	--mu-button-fill: var(--mu-spark-fill);
+	--mu-button-fill-hover: var(--mu-spark-fill-hover);
+	--mu-button-inverse: var(--mu-spark-inverse);
+	--mu-button-inverse-filter: var(--mu-spark-inverse-filter);
+	--mu-button-text: var(--mu-spark);
+	--mu-button-text-hover: var(--mu-spark-hover);
+	--mu-button-focus: var(--mu-spark-focus);
+}
+.btn-accent {
+	--mu-button-fill: var(--mu-accent-fill);
+	--mu-button-fill-hover: var(--mu-accent-fill-hover);
+	--mu-button-inverse: var(--mu-accent-inverse);
+	--mu-button-inverse-filter: var(--mu-accent-inverse-filter);
+	--mu-button-text: var(--mu-accent);
+	--mu-button-text-hover: var(--mu-accent-hover);
+	--mu-button-focus: var(--mu-accent-focus);
+}
+.btn-pop {
+	--mu-button-fill: var(--mu-pop-fill);
+	--mu-button-fill-hover: var(--mu-pop-fill-hover);
+	--mu-button-inverse: var(--mu-pop-inverse);
+	--mu-button-inverse-filter: var(--mu-pop-inverse-filter);
+	--mu-button-text: var(--mu-pop);
+	--mu-button-text-hover: var(--mu-pop-hover);
+	--mu-button-focus: var(--mu-pop-focus);
+}
+.btn-success {
+	--mu-button-fill: var(--mu-success-fill);
+	--mu-button-fill-hover: var(--mu-success-fill-hover);
+	--mu-button-inverse: var(--mu-success-inverse);
+	--mu-button-inverse-filter: var(--mu-success-inverse-filter);
+	--mu-button-text: var(--mu-success);
+	--mu-button-text-hover: var(--mu-success-hover);
+	--mu-button-focus: var(--mu-success-focus);
+}
+.btn-info {
+	--mu-button-fill: var(--mu-info-fill);
+	--mu-button-fill-hover: var(--mu-info-fill-hover);
+	--mu-button-inverse: var(--mu-info-inverse);
+	--mu-button-inverse-filter: var(--mu-info-inverse-filter);
+	--mu-button-text: var(--mu-info);
+	--mu-button-text-hover: var(--mu-info-hover);
+	--mu-button-focus: var(--mu-info-focus);
+}
+.btn-warning {
+	--mu-button-fill: var(--mu-warning-fill);
+	--mu-button-fill-hover: var(--mu-warning-fill-hover);
+	--mu-button-inverse: var(--mu-warning-inverse);
+	--mu-button-inverse-filter: var(--mu-warning-inverse-filter);
+	--mu-button-text: var(--mu-warning);
+	--mu-button-text-hover: var(--mu-warning-hover);
+	--mu-button-focus: var(--mu-warning-focus);
+}
+.btn-error {
+	--mu-button-fill: var(--mu-error-fill);
+	--mu-button-fill-hover: var(--mu-error-fill-hover);
+	--mu-button-inverse: var(--mu-error-inverse);
+	--mu-button-inverse-filter: var(--mu-error-inverse-filter);
+	--mu-button-text: var(--mu-error);
+	--mu-button-text-hover: var(--mu-error-hover);
+	--mu-button-focus: var(--mu-error-focus);
+}
+/* tertiary: light neutral background, with a light border to stand out from the page */
+.btn-tertiary {
+	--mu-button-border-fill: var(--mu-table-bordered-border-color);
+	--mu-button-border-fill-hover: var(--mu-table-bordered-border-color);
 }
 
-/*
- * Grouped outline buttons: fix double border at junction.
- * PicoCSS uses margin-left: calc(border-width * -1) to overlap adjacent borders,
- * but user-agent button margins can prevent exact overlap.
- * Fix: reset margins on all group children, and remove the inner left border
- * on non-first outline buttons (both PicoCSS .outline and µCSS .btn-outline).
+/**
+ * Disabled: 65% opacity, "not allowed" cursor, no hover effect.
+ * Native elements keep their pointer events (a disabled <button> never fires a click); links cannot be disabled,
+ * so .btn[aria-disabled=true] has no pointer events (and no "not allowed" cursor).
  */
-[role=group] > :is(button, [type=submit], [type=button], [type=reset], [role=button]) {
-	margin: 0;
+button[disabled],
+[type=submit][disabled],
+[type=reset][disabled],
+[type=button][disabled],
+[role=button][disabled],
+[role=button][aria-disabled=true],
+.btn[disabled],
+.btn[aria-disabled=true],
+fieldset[disabled] button,
+fieldset[disabled] [type=submit],
+fieldset[disabled] [type=button],
+fieldset[disabled] [type=reset],
+fieldset[disabled] [role=button] {
+	--mu-button-bg-hover: var(--mu-button-bg);
+	--mu-button-bd-hover: var(--mu-button-bd);
+	--mu-button-fg-hover: var(--mu-button-fg);
+	--mu-button-icon-hover: var(--mu-button-icon);
+	--mu-button-hover-box-shadow: var(--mu-button-box-shadow, 0 0 0 rgba(0, 0, 0, 0));
+	opacity: var(--mu-form-element-disabled-opacity);
+	cursor: not-allowed;
 }
-[role=group] > :not(:first-child):is(.outline, .btn-outline) {
-	border-left-width: 0;
-}
-/* Filled buttons in groups: add subtle separator (border-color matches background by default) */
-[role=group] > :not(:first-child):is(button, [type=submit], [type=button], [type=reset], [role=button], .btn):not(.outline):not(.btn-outline):not(.btn-link) {
-	border-left-color: rgba(0, 0, 0, 0.2);
-}
-
-/* Disabled */
-.btn[aria-disabled="true"] {
-	opacity: 0.5;
+a.btn[aria-disabled=true],
+a[role=button][aria-disabled=true] {
 	pointer-events: none;
-	cursor: default;
 }

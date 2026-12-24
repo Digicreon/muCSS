@@ -6,10 +6,37 @@
 	display: flex;
 	flex-wrap: wrap;
 	align-items: center;
-	gap: 0.25rem;
 	padding: 0;
 	margin: 0 0 1rem 0;
 	list-style: none;
+}
+
+/* In a nav: the list fills the nav (and the alignment classes work), without the negative margins of the nav lists */
+nav ul.pagination,
+nav ol.pagination {
+	flex-grow: 1;
+	margin-right: 0;
+	margin-left: 0;
+}
+[dir=rtl] nav ul.pagination,
+[dir=rtl] nav ol.pagination {
+	margin-right: 0;
+	margin-left: 0;
+}
+/* Space between the items: gap, or margins on older browsers */
+@supports (accent-color: red) {
+	.pagination {
+		gap: 0.25rem;
+	}
+}
+@supports not (accent-color: red) {
+	.pagination {
+		margin-top: -0.125rem;
+		margin-bottom: 0.875rem;
+	}
+	.pagination li {
+		margin: 0.125rem;
+	}
 }
 .pagination li a,
 .pagination li span {
@@ -22,8 +49,8 @@
 	font-size: 0.875rem;
 	line-height: 1;
 	text-decoration: none;
-	border: 1px solid var(--mu-secondary-background);
-	border-radius: 0.25rem;
+	border: 1px solid var(--mu-muted-border-color);
+	border-radius: var(--mu-border-radius);
 	color: var(--mu-primary);
 	background-color: transparent;
 	transition: color 0.15s ease-in-out,
@@ -42,23 +69,23 @@
 .pagination li.active a,
 .pagination li.active a:hover {
 	color: var(--mu-primary-inverse);
-	background-color: var(--mu-primary);
-	border-color: var(--mu-primary);
+	background-color: var(--mu-primary-fill);
+	border-color: var(--mu-primary-fill);
 	cursor: default;
 	pointer-events: none;
 }
 .pagination li.disabled a,
 .pagination li.disabled span,
 .pagination li.disabled a:hover {
-	color: var(--mu-secondary);
+	color: var(--mu-muted-color);
 	opacity: 0.5;
 	background-color: transparent;
-	border-color: var(--mu-secondary-background);
+	border-color: var(--mu-muted-border-color);
 	cursor: not-allowed;
 	pointer-events: none;
 }
 
-.pagination-ellipsis span { border-color: transparent; color: var(--mu-secondary); cursor: default; }
+.pagination-ellipsis span { border-color: transparent; color: var(--mu-muted-color); cursor: default; }
 .pagination-prev a, .pagination-next a { font-weight: 500; }
 
 .pagination-centered { justify-content: center; }

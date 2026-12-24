@@ -4,47 +4,58 @@
 
 /* --- Color variants (bridge pattern) --- */
 .hero-primary {
-	--hero-color: var(--mu-primary);
+	--hero-color: var(--mu-primary-fill);
+	--hero-gradient: var(--mu-primary-gradient);
 	--hero-text: var(--mu-primary-inverse);
 }
 .hero-secondary {
-	--hero-color: var(--mu-secondary);
+	--hero-color: var(--mu-secondary-fill);
+	--hero-gradient: var(--mu-secondary-gradient);
 	--hero-text: var(--mu-secondary-inverse);
 }
 .hero-tertiary {
-	--hero-color: var(--mu-tertiary);
+	--hero-color: var(--mu-tertiary-fill);
+	--hero-gradient: var(--mu-tertiary-gradient);
 	--hero-text: var(--mu-tertiary-inverse);
 }
 .hero-contrast {
-	--hero-color: var(--mu-contrast);
+	--hero-color: var(--mu-contrast-fill);
+	--hero-gradient: var(--mu-contrast-gradient);
 	--hero-text: var(--mu-contrast-inverse);
 }
 .hero-success {
-	--hero-color: var(--mu-success);
+	--hero-color: var(--mu-success-fill);
+	--hero-gradient: var(--mu-success-gradient);
 	--hero-text: var(--mu-success-inverse);
 }
 .hero-info {
-	--hero-color: var(--mu-info);
+	--hero-color: var(--mu-info-fill);
+	--hero-gradient: var(--mu-info-gradient);
 	--hero-text: var(--mu-info-inverse);
 }
 .hero-warning {
-	--hero-color: var(--mu-warning);
+	--hero-color: var(--mu-warning-fill);
+	--hero-gradient: var(--mu-warning-gradient);
 	--hero-text: var(--mu-warning-inverse);
 }
 .hero-error {
-	--hero-color: var(--mu-error);
+	--hero-color: var(--mu-error-fill);
+	--hero-gradient: var(--mu-error-gradient);
 	--hero-text: var(--mu-error-inverse);
 }
 .hero-accent {
-	--hero-color: var(--mu-accent);
+	--hero-color: var(--mu-accent-fill);
+	--hero-gradient: var(--mu-accent-gradient);
 	--hero-text: var(--mu-accent-inverse);
 }
 .hero-pop {
-	--hero-color: var(--mu-pop);
+	--hero-color: var(--mu-pop-fill);
+	--hero-gradient: var(--mu-pop-gradient);
 	--hero-text: var(--mu-pop-inverse);
 }
 .hero-spark {
-	--hero-color: var(--mu-spark);
+	--hero-color: var(--mu-spark-fill);
+	--hero-gradient: var(--mu-spark-gradient);
 	--hero-text: var(--mu-spark-inverse);
 }
 
@@ -52,7 +63,8 @@
 .hero {
 	text-align: center;
 	padding: 4rem 0 3rem;
-	background: linear-gradient(135deg, color-mix(in oklch, var(--hero-color) 80%, #000) 0%, color-mix(in oklch, var(--hero-color) 50%, #000) 100%);
+	background-color: var(--hero-color);
+	background-image: var(--hero-gradient);
 	color: var(--hero-text);
 }
 
@@ -63,12 +75,19 @@
 	margin-bottom: 0.25rem;
 	letter-spacing: -0.02em;
 }
-/* Inherit hero text color on text containers — PicoCSS sets color directly on p, pre, table, ul. */
-.hero :is(p, pre, table, ul) {
+/* Inherit hero text color on text containers; the typography rules set color directly on p, pre, table, ul. */
+.hero p,
+.hero pre,
+.hero table,
+.hero ul {
 	color: inherit;
 }
 /* Defensive reset: prevent outside heading styles (borders, backgrounds) from leaking into the hero. */
-.hero :is(h2, h3, h4, h5, h6) {
+.hero h2,
+.hero h3,
+.hero h4,
+.hero h5,
+.hero h6 {
 	color: inherit;
 	background: none;
 	border: none;
@@ -93,7 +112,6 @@
 .hero-badges {
 	display: flex;
 	justify-content: center;
-	gap: 1rem;
 	margin-bottom: 2rem;
 	flex-wrap: wrap;
 }
@@ -101,6 +119,7 @@
 	background: rgba(255, 255, 255, 0.2);
 	color: inherit;
 	border-color: transparent;
+	-webkit-backdrop-filter: blur(4px);
 	backdrop-filter: blur(4px);
 }
 
@@ -108,7 +127,6 @@
 .hero-actions {
 	display: flex;
 	justify-content: center;
-	gap: 1rem;
 	flex-wrap: wrap;
 }
 .hero-actions .btn-primary {
@@ -128,12 +146,34 @@
 	background-color: rgba(255, 255, 255, 0.25);
 }
 
+/* Space between the badges and between the actions: gap, or margins on older browsers */
+@supports (accent-color: red) {
+	.hero-badges,
+	.hero-actions {
+		gap: 1rem;
+	}
+}
+@supports not (accent-color: red) {
+	.hero-badges,
+	.hero-actions {
+		margin: -0.5rem;
+	}
+	.hero-badges {
+		margin-bottom: 1.5rem;
+	}
+	.hero-badges > *,
+	.hero-actions > * {
+		margin: 0.5rem;
+	}
+}
+
 /* --- Modifiers --- */
 .hero.hero-flat {
-	background: var(--hero-color);
+	background-image: none;
 }
 .hero.hero-start {
 	text-align: left;
+	text-align: start;
 }
 .hero.hero-start .hero-badges,
 .hero.hero-start .hero-actions {

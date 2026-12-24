@@ -8,7 +8,7 @@
 
 ### Basic usage
 
-Wrap each `<input type="checkbox">` inside a `<label>` for proper styling and accessibility. Use a `<fieldset>` with `<legend>` to group related checkboxes.
+Wrap each `<input type="checkbox">` inside a `<label>` for proper styling and accessibility. Use a `<fieldset>` with `<legend>` to group related checkboxes. A checked box takes the solid color of the primary role (`--mu-primary-fill`). In recent browsers, the label is only as wide as its text, so a click beside it does nothing.
 
 ```html
 <fieldset>
@@ -18,6 +18,14 @@ Wrap each `<input type="checkbox">` inside a `<label>` for proper styling and ac
     <label><input type="checkbox"> Marketing</label>
     <label><input type="checkbox" disabled> Disabled option</label>
 </fieldset>
+```
+
+### Label after the box
+
+The box can also be placed before its label, linked by `id` and `for`. A label that follows a checkbox or a radio button is shown inline, with a pointer cursor; labels that follow each other are separated by `1em`.
+
+```html
+<input type="checkbox" id="newsletter"> <label for="newsletter">Newsletter</label>
 ```
 
 ### Indeterminate state
@@ -46,7 +54,7 @@ Use `aria-invalid` to visually indicate valid or invalid checkboxes.
 
 ### Basic usage
 
-Radio buttons use `<input type="radio">` with a shared `name` attribute to form a mutually exclusive group. Wrap them in a `<fieldset>` with `<legend>`.
+Radio buttons use `<input type="radio">` with a shared `name` attribute to form a mutually exclusive group. Wrap them in a `<fieldset>` with `<legend>`. A checked radio button shows a thick ring in the primary color.
 
 ```html
 <fieldset>
@@ -96,13 +104,13 @@ Checkboxes and radio buttons can be combined inside a card (`<article>`) for str
 
 ## States reference
 
-| Attribute          | Effect                                           |
-|--------------------|--------------------------------------------------|
-| `checked`          | Sets the default checked state                   |
-| `disabled`         | Prevents interaction, muted visual style         |
-| `required`         | Marks the field as mandatory for form submission |
-| `aria-invalid="false"` | Green/success visual indicator              |
-| `aria-invalid="true"`  | Red/error visual indicator                  |
+| Attribute | Effect |
+|---|---|
+| `checked` | Sets the default checked state |
+| `disabled` | Prevents interaction, 65% opacity on the control (`--mu-form-element-disabled-opacity`); add `aria-disabled="true"` on the `<label>` to dim its text too |
+| `required` | Marks the field as mandatory for form submission |
+| `aria-invalid="false"` | Success color on the border (and the fill when checked) |
+| `aria-invalid="true"` | Error color on the border (and the fill when checked) |
 | `indeterminate` (JS) | Partially checked visual state (checkbox only) |
 
 ---
@@ -118,6 +126,6 @@ Checkboxes and radio buttons can be combined inside a card (`<article>`) for str
 
 ---
 
-> See also : [µSwitch](mu.switch.md) · [µForms](mu.forms.md)
+> See also: [µSwitch](mu.switch.md) · [µForms](mu.forms.md)
 
 → [See example](../examples/checkbox-radio.html)

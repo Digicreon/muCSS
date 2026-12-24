@@ -1,31 +1,82 @@
 /*
- * µCSS Component: Table
+ * µCSS: Tables
+ *
+ * Portions derived from Pico CSS v2.1.1 (https://picocss.com)
+ * Copyright 2019-2025 Pico CSS - Licensed under MIT
  */
 
+/**
+ * Table
+ */
+thead th,
+thead td,
+tfoot th,
+tfoot td {
+	--mu-font-weight: 600;
+}
+/* Column headers: smaller, muted */
+thead th,
+thead td {
+	--mu-color: var(--mu-muted-color);
+	font-size: 0.8125rem;
+}
+
+table {
+	width: 100%;
+	border-collapse: collapse;
+	border-spacing: 0;
+	text-indent: 0;
+	/* figures of the same width, aligned in columns */
+	font-variant-numeric: tabular-nums;
+}
+
+th,
+td {
+	padding: var(--mu-table-cell-spacing-vertical) var(--mu-table-cell-spacing-horizontal);
+	border-bottom: var(--mu-border-width) solid var(--mu-table-border-color);
+	background-color: var(--mu-background-color);
+	color: var(--mu-color);
+	font-weight: var(--mu-font-weight);
+	text-align: left;
+	text-align: start;
+}
+
+tfoot th,
+tfoot td {
+	border-top: var(--mu-border-width) solid var(--mu-table-border-color);
+	border-bottom: 0;
+}
+
+/**
+ * Table classes (.table-*)
+ */
 /*
- * Striped rows: two selectors for progressive enhancement.
- * 1) Basic fallback — works on all browsers.
- * 2) Modern selector — uses "of S" filtering (Chrome 111+, Firefox 113+, Safari 16.4+)
- *    to skip hidden rows ([hidden]) so the odd/even alternation stays correct
- *    when rows are dynamically shown/hidden.
- *    Older browsers ignore this rule and fall back to (1).
+ * Striped rows. Where ":nth-child(... of ...)" is known, the hidden rows ([hidden]) are skipped, so that the
+ * alternation stays correct.
  */
 .table-striped tbody tr:nth-child(odd) th,
 .table-striped tbody tr:nth-child(odd) td {
-	background-color: color-mix(in srgb, var(--mu-secondary-background) 50%, transparent);
+	background-color: var(--mu-table-row-stripped-background-color);
 }
-.table-striped tbody tr:nth-child(odd of :not([hidden])) th,
-.table-striped tbody tr:nth-child(odd of :not([hidden])) td {
-	background-color: color-mix(in srgb, var(--mu-secondary-background) 50%, transparent);
+@supports selector(:nth-child(odd of :where(a))) {
+	.table-striped tbody tr:nth-child(odd) th,
+	.table-striped tbody tr:nth-child(odd) td {
+		background-color: var(--mu-background-color);
+	}
+	/* :where(): same specificity as .table-hover */
+	.table-striped tbody tr:nth-child(odd of :where(:not([hidden]))) th,
+	.table-striped tbody tr:nth-child(odd of :where(:not([hidden]))) td {
+		background-color: var(--mu-table-row-stripped-background-color);
+	}
 }
 .table-hover tbody tr:hover th,
 .table-hover tbody tr:hover td {
-	background-color: var(--mu-secondary-background);
+	background-color: var(--mu-table-row-hover-background-color);
 }
 .table-bordered,
 .table-bordered th,
 .table-bordered td {
-	border: 1px solid color-mix(in srgb, var(--mu-muted-color) 30%, var(--mu-muted-border-color));
+	border: 1px solid var(--mu-table-bordered-border-color);
 }
 .table-compact th,
 .table-compact td {
@@ -33,7 +84,7 @@
 }
 thead th,
 thead td {
-	background-color: color-mix(in srgb, var(--mu-secondary) 8%, transparent);
+	background-color: var(--mu-table-head-background-color);
 }
 .table-bordered thead th,
 .table-bordered thead td {
