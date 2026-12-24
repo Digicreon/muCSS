@@ -1,6 +1,6 @@
 {
 	"name": "@digicreon/mucss",
-	"version": "1.4.9",
+	"version": "2.0.0",
 	"description": "µCSS — Full-featured themeable CSS framework.",
 	"main": "dist/mu.css",
 	"style": "dist/mu.css",

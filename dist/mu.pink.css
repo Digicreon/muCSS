@@ -1,5 +1,5 @@
 /*!
- * µCSS v1.4.9 - https://mucss.org - MIT License
+ * µCSS v2.0.0 - https://mucss.org - MIT License
  * Portions based on Pico CSS v2.1.1 (https://picocss.com), Copyright 2019-2025 Pico CSS, MIT License
  */
 
@@ -5083,7 +5083,7 @@ nav ol.pagination {
 	cursor: pointer;
 }
 
-/*! µCSS v1.4.9 theme colors: pink */
+/*! µCSS v2.0.0 theme colors: pink */
 /*
  * Theme colors, computed from build/mu.rules.json:
  * primary pink, secondary pink (muted), tertiary neutral, contrast azure, spark azure (light), accent lime, pop
