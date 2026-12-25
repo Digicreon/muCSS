@@ -111,6 +111,44 @@ function findChrome() {
 	process.exit(2);
 }
 
+// Chrome runs in its own process group, to stop and wait for all its processes (not on Windows)
+const group = (process.platform !== 'win32');
+
+/**
+ * Stop Chrome and its child processes.
+ * @param	{ChildProcess}	child	Chrome process.
+ */
+function killGroup(child) {
+	try {
+		if (group) {
+			process.kill(-child.pid, 'SIGTERM');
+		} else {
+			child.kill();
+		}
+	} catch (e) {
+		// already stopped
+	}
+}
+
+/**
+ * Wait until no process of a group is left.
+ * @param	{number}	pid		Process group ID (the Chrome process).
+ * @param	{number}	limit		Time after which it stops waiting.
+ * @param	{Function}	callback	Called once the group is empty, or at the limit.
+ */
+function waitGroup(pid, limit, callback) {
+	try {
+		if (group && Date.now() < limit) {
+			process.kill(-pid, 0);
+			setTimeout(() => waitGroup(pid, limit, callback), 50);
+			return;
+		}
+	} catch (e) {
+		// no process left in the group
+	}
+	callback();
+}
+
 /**
  * Run the computations (run() of mu-theme-run.mjs) in headless Chrome. A local server gives Chrome a page that
  * imports the module, the modules of the generator, and the input; the page sends back the output.
@@ -140,16 +178,28 @@ function runInChrome(input, chrome) {
 		let child = null;
 		const done = (error, result) => {
 			clearTimeout(timer);
-			child?.kill();
+			process.removeListener('SIGINT', interrupt);
 			server.close();
-			rmSync(profile, { recursive: true, force: true });
-			if (error) {
-				console.error(`Browser: ${error}`);
-				process.exit(2);
+			// Chrome and its child processes write to the profile until they exit: remove it only then
+			const finish = () => {
+				rmSync(profile, { recursive: true, force: true, maxRetries: 5 });
+				if (error) {
+					console.error(`Browser: ${error}`);
+					process.exit(2);
+				}
+				resolve(result);
+			};
+			if (child && child.pid !== undefined && child.exitCode === null && child.signalCode === null) {
+				child.once('exit', () => waitGroup(child.pid, Date.now() + 5000, finish));
+				killGroup(child);
+			} else {
+				finish();
 			}
-			resolve(result);
 		};
 		const timer = setTimeout(() => done('no result after 60 s'), 60000);
+		// Chrome is not in the group of the terminal: stop it on Ctrl-C
+		const interrupt = () => done('interrupted');
+		process.once('SIGINT', interrupt);
 		const server = createServer((req, res) => {
 			const url = new URL(req.url, 'http://127.0.0.1');
 			if (req.method === 'POST' && url.pathname === '/result') {
@@ -185,7 +235,7 @@ function runInChrome(input, chrome) {
 		server.listen(0, '127.0.0.1', () => {
 			const url = `http://127.0.0.1:${server.address().port}/`;
 			child = spawn(chrome, ['--headless=new', '--disable-gpu', '--no-first-run', '--no-default-browser-check',
-			                          `--user-data-dir=${profile}`, url], { stdio: 'ignore' });
+			                          `--user-data-dir=${profile}`, url], { stdio: 'ignore', detached: group });
 			child.on('error', (e) => done(`cannot run ${chrome}: ${e.message}`));
 		});
 	});
